@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>華語互動閱讀教學平台 - 全功能智慧版</title>
+  <title>華語互動閱讀教學平台 - 台灣教育部標準標音版</title>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,38 +26,44 @@
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
 
-    // --- Pinyin to Zhuyin Converter ---
+    // --- Standard Taiwan MOE Pinyin to Zhuyin Converter ---
     const TONE_VOWEL_MAP = {
-      ā:{base:'a',tone:1}, ē:{base:'e',tone:1}, ī:{base:'i',tone:1}, ō:{base:'o',tone:1}, ū:{base:'u',tone:1}, ǖ:{base:'v',tone:1},
-      á:{base:'a',tone:2}, é:{base:'e',tone:2}, í:{base:'i',tone:2}, ó:{base:'o',tone:2}, ú:{base:'u',tone:2}, ǘ:{base:'v',tone:2},
-      ǎ:{base:'a',tone:3}, ě:{base:'e',tone:3}, ǐ:{base:'i',tone:3}, ǒ:{base:'o',tone:3}, ǔ:{base:'u',tone:3}, ǚ:{base:'v',tone:3},
-      à:{base:'a',tone:4}, è:{base:'e',tone:4}, ì:{base:'i',tone:4}, ò:{base:'o',tone:4}, ù:{base:'u',tone:4}, ǜ:{base:'v',tone:4},
-      ü:{base:'v',tone:5}
+      ā:{base:'a',tone:1}, ē:{base:'e',tone:1}, ī:{base:'i',tone:1}, ō:{base:'o',tone:1}, ū:{base:'u',tone:1}, ǖ:{base:'ü',tone:1},
+      á:{base:'a',tone:2}, é:{base:'e',tone:2}, í:{base:'i',tone:2}, ó:{base:'o',tone:2}, ú:{base:'u',tone:2}, ǘ:{base:'ü',tone:2},
+      ǎ:{base:'a',tone:3}, ě:{base:'e',tone:3}, ǐ:{base:'i',tone:3}, ǒ:{base:'o',tone:3}, ǔ:{base:'u',tone:3}, ǚ:{base:'ü',tone:3},
+      à:{base:'a',tone:4}, è:{base:'e',tone:4}, ì:{base:'i',tone:4}, ò:{base:'o',tone:4}, ù:{base:'u',tone:4}, ǜ:{base:'ü',tone:4},
+      ü:{base:'ü',tone:5}, v:{base:'ü',tone:5}
     };
     const ZHUYIN_TONES = { 1:'', 2:'ˊ', 3:'ˇ', 4:'ˋ', 5:'˙' };
     const PINYIN_ZHUYIN_TABLE = {
       a:'ㄚ', ai:'ㄞ', an:'ㄢ', ang:'ㄤ', ao:'ㄠ',
       ba:'ㄅㄚ', bai:'ㄅㄞ', ban:'ㄅㄢ', bang:'ㄅㄤ', bao:'ㄅㄠ', bei:'ㄅㄟ', ben:'ㄅㄣ', beng:'ㄅㄥ', bi:'ㄅㄧ', bian:'ㄅㄧㄢ', biao:'ㄅㄧㄠ', bie:'ㄅㄧㄝ', bin:'ㄅㄧㄣ', bing:'ㄅㄧㄥ', bo:'ㄅㄛ', bu:'ㄅㄨ',
       ca:'ㄘㄚ', cai:'ㄘㄞ', can:'ㄘㄢ', cang:'ㄘㄤ', cao:'ㄘㄠ', ce:'ㄘㄜ', cen:'ㄘㄣ', ceng:'ㄘㄥ', cha:'ㄔㄚ', chai:'ㄔㄞ', chan:'ㄔㄢ', chang:'ㄔㄤ', chao:'ㄔㄠ', che:'ㄔㄜ', chen:'ㄔㄣ', cheng:'ㄔㄥ', chi:'ㄔ', chong:'ㄔㄨㄥ', chou:'ㄔㄡ', chu:'ㄔㄨ', chua:'ㄔㄨㄚ', chuai:'ㄔㄨㄞ', chuan:'ㄔㄨㄢ', chuang:'ㄔㄨㄤ', chui:'ㄔㄨㄟ', chun:'ㄔㄨㄣ', chuo:'ㄔㄨㄛ', ci:'ㄘ', cong:'ㄘㄨㄥ', cou:'ㄘㄡ', cu:'ㄘㄨ', cuan:'ㄘㄨㄢ', cui:'ㄘㄨㄟ', cun:'ㄘㄨㄣ', cuo:'ㄘㄨㄛ',
-      da:'ㄉㄚ', dai:'ㄉㄞ', dan:'ㄉㄢ', dang:'ㄉㄤ', dao:'ㄉㄠ', de:'ㄉㄜ', dei:'ㄉㄟ', den:'ㄉㄣ', deng:'ㄉㄥ', di:'ㄉㄧ', dian:'ㄉㄧㄢ', diao:'ㄉㄧㄠ', die:'ㄉㄧㄝ', ding:'ㄉㄧㄥ', diu:'ㄉㄧㄡ', dong:'ㄉㄨㄥ', dou:'ㄉㄡ', du:'ㄉㄨ', duan:'ㄉㄨㄢ', dui:'ㄉㄨㄟ', dun:'ㄉㄨㄣ', duo:'ㄉㄨㄛ',
+      da:'ㄉㄚ', dai:'ㄉㄞ', dan:'ㄉㄢ', dang:'ㄉㄤ', dao:'ㄉㄠ', de:'ㄉㄜ', dei:'ㄉㄟ', den:'ㄉㄣ', deng:'ㄉㄥ', di:'ㄉㄧ', dia:'ㄉㄧㄚ', dian:'ㄉㄧㄢ', diao:'ㄉㄧㄠ', die:'ㄉㄧㄝ', ding:'ㄉㄧㄥ', diu:'ㄉㄧㄡ', dong:'ㄉㄨㄥ', dou:'ㄉㄡ', du:'ㄉㄨ', duan:'ㄉㄨㄢ', dui:'ㄉㄨㄟ', dun:'ㄉㄨㄣ', duo:'ㄉㄨㄛ',
       e:'ㄜ', ei:'ㄟ', en:'ㄣ', eng:'ㄥ', er:'ㄦ',
       fa:'ㄈㄚ', fan:'ㄈㄢ', fang:'ㄈㄤ', fei:'ㄈㄟ', fen:'ㄈㄣ', feng:'ㄈㄥ', fo:'ㄈㄛ', fou:'ㄈㄡ', fu:'ㄈㄨ',
       ga:'ㄍㄚ', gai:'ㄍㄞ', gan:'ㄍㄢ', gang:'ㄍㄤ', gao:'ㄍㄠ', ge:'ㄍㄜ', gei:'ㄍㄟ', gen:'ㄍㄣ', geng:'ㄍㄥ', gong:'ㄍㄨㄥ', gou:'ㄍㄡ', gu:'ㄍㄨ', gua:'ㄍㄨㄚ', guai:'ㄍㄨㄞ', guan:'ㄍㄨㄢ', guang:'ㄍㄨㄤ', gui:'ㄍㄨㄟ', gun:'ㄍㄨㄣ', guo:'ㄍㄨㄛ',
       ha:'ㄏㄚ', hai:'ㄏㄞ', han:'ㄏㄢ', hang:'ㄏㄤ', hao:'ㄏㄠ', he:'ㄏㄜ', hei:'ㄏㄟ', hen:'ㄏㄣ', heng:'ㄏㄥ', hong:'ㄏㄨㄥ', hou:'ㄏㄡ', hu:'ㄏㄨ', hua:'ㄏㄨㄚ', huai:'ㄏㄨㄞ', huan:'ㄏㄨㄢ', huang:'ㄏㄨㄤ', hui:'ㄏㄨㄟ', hun:'ㄏㄨㄣ', huo:'ㄏㄨㄛ',
-      ji:'ㄐㄧ', jia:'ㄐㄧㄚ', jian:'ㄐㄧㄢ', jiang:'ㄐㄧㄤ', jiao:'ㄐㄧㄠ', jie:'ㄐㄧㄝ', jin:'ㄐㄧㄣ', jing:'ㄐㄧㄥ', jiong:'ㄐㄩㄥ', jiu:'ㄐㄧㄡ', ju:'ㄐㄩ', juan:'ㄐㄩㄢ', jue:'ㄐㄩㄝ', jun:'ㄐㄩㄣ',
+      ji:'ㄐㄧ', jia:'ㄐㄧㄚ', jian:'ㄐㄧㄢ', jiang:'ㄐㄧㄤ', jiao:'ㄐㄧㄠ', jie:'ㄐㄧㄝ', jin:'ㄐㄧㄣ', jing:'ㄐㄧㄥ', jiong:'ㄐㄩㄥ', jiu:'ㄐㄧㄡ',
+      ju:'ㄐㄩ', jü:'ㄐㄩ', jv:'ㄐㄩ', juan:'ㄐㄩㄢ', jüan:'ㄐㄩㄢ', jvan:'ㄐㄩㄢ', jue:'ㄐㄩㄝ', jüe:'ㄐㄩㄝ', jve:'ㄐㄩㄝ', jun:'ㄐㄩㄣ', jün:'ㄐㄩㄣ', jvn:'ㄐㄩㄣ',
       ka:'ㄎㄚ', kai:'ㄎㄞ', kan:'ㄎㄢ', kang:'ㄎㄤ', kao:'ㄎㄠ', ke:'ㄎㄜ', ken:'ㄎㄣ', keng:'ㄎㄥ', kong:'ㄎㄨㄥ', kou:'ㄎㄡ', ku:'ㄎㄨ', kua:'ㄎㄨㄚ', kuai:'ㄎㄨㄞ', kuan:'ㄎㄨㄢ', kuang:'ㄎㄨㄤ', kui:'ㄎㄨㄟ', kun:'ㄎㄨㄣ', kuo:'ㄎㄨㄛ',
-      la:'ㄌㄚ', lai:'ㄌㄞ', lan:'ㄌㄢ', lang:'ㄌㄤ', lao:'ㄌㄠ', le:'ㄌㄜ', lei:'ㄌㄟ', leng:'ㄌㄥ', li:'ㄌㄧ', lia:'ㄌㄧㄚ', lian:'ㄌㄧㄢ', liang:'ㄌㄧㄤ', liao:'ㄌㄧㄠ', lie:'ㄌㄧㄝ', lin:'ㄌㄧㄣ', ling:'ㄌㄧㄥ', liu:'ㄌㄧㄡ', lo:'ㄌㄛ', long:'ㄌㄨㄥ', lou:'ㄌㄡ', lu:'ㄌㄨ', lv:'ㄌㄩ', lü:'ㄌㄩ', luan:'ㄌㄨㄢ', lve:'ㄌㄩㄝ', lüe:'ㄌㄩㄝ', lun:'ㄌㄨㄣ', luo:'ㄌㄨㄛ',
+      la:'ㄌㄚ', lai:'ㄌㄞ', lan:'ㄌㄢ', lang:'ㄌㄤ', lao:'ㄌㄠ', le:'ㄌㄜ', lei:'ㄌㄟ', leng:'ㄌㄥ', li:'ㄌㄧ', lia:'ㄌㄧㄚ', lian:'ㄌㄧㄢ', liang:'ㄌㄧㄤ', liao:'ㄌㄧㄠ', lie:'ㄌㄧㄝ', lin:'ㄌㄧㄣ', ling:'ㄌㄧㄥ', liu:'ㄌㄧㄡ', lo:'ㄌㄛ', long:'ㄌㄨㄥ', lou:'ㄌㄡ', lu:'ㄌㄨ', luan:'ㄌㄨㄢ', lun:'ㄌㄨㄣ', luo:'ㄌㄨㄛ',
+      lü:'ㄌㄩ', lv:'ㄌㄩ', lüe:'ㄌㄩㄝ', lve:'ㄌㄩㄝ',
       ma:'ㄇㄚ', mai:'ㄇㄞ', man:'ㄇㄢ', mang:'ㄇㄤ', mao:'ㄇㄠ', me:'ㄇㄜ', mei:'ㄇㄟ', men:'ㄇㄣ', meng:'ㄇㄥ', mi:'ㄇㄧ', mian:'ㄇㄧㄢ', miao:'ㄇㄧㄠ', mie:'ㄇㄧㄝ', min:'ㄇㄧㄣ', ming:'ㄇㄧㄥ', miu:'ㄇㄧㄡ', mo:'ㄇㄛ', mou:'ㄇㄡ', mu:'ㄇㄨ',
-      na:'ㄋㄚ', nai:'ㄋㄞ', nan:'ㄋㄢ', nang:'ㄋㄤ', nao:'ㄋㄠ', ne:'ㄋㄜ', nei:'ㄋㄟ', nen:'ㄋㄣ', neng:'ㄋㄥ', ni:'ㄋㄧ', nian:'ㄋㄧㄢ', niang:'ㄋㄧㄤ', niao:'ㄋㄧㄠ', nie:'ㄋㄧㄝ', nin:'ㄋㄧㄣ', ning:'ㄋㄧㄥ', niu:'ㄋㄧㄡ', nong:'ㄋㄨㄥ', nou:'ㄋㄡ', nu:'ㄋㄨ', nv:'ㄋㄩ', nü:'ㄋㄩ', nuan:'ㄋㄨㄢ', nve:'ㄋㄩㄝ', nüe:'ㄋㄩㄝ', nuo:'ㄋㄨㄛ',
+      na:'ㄋㄚ', nai:'ㄋㄞ', nan:'ㄋㄢ', nang:'ㄋㄤ', nao:'ㄋㄠ', ne:'ㄋㄜ', nei:'ㄋㄟ', nen:'ㄋㄣ', neng:'ㄋㄥ', ni:'ㄋㄧ', nian:'ㄋㄧㄢ', niang:'ㄋㄧㄤ', niao:'ㄋㄧㄠ', nie:'ㄋㄧㄝ', nin:'ㄋㄧㄣ', ning:'ㄋㄧㄥ', niu:'ㄋㄧㄡ', nong:'ㄋㄨㄥ', nou:'ㄋㄡ', nu:'ㄋㄨ', nuan:'ㄋㄨㄢ', nuo:'ㄋㄨㄛ',
+      nü:'ㄋㄩ', nv:'ㄋㄩ', nüe:'ㄋㄩㄝ', nve:'ㄋㄩㄝ',
       o:'ㄛ', ou:'ㄡ',
       pa:'ㄆㄚ', pai:'ㄆㄞ', pan:'ㄆㄢ', pang:'ㄆㄤ', pao:'ㄆㄠ', pei:'ㄆㄟ', pen:'ㄆㄣ', peng:'ㄆㄥ', pi:'ㄆㄧ', pian:'ㄆㄧㄢ', piao:'ㄆㄧㄠ', pie:'ㄆㄧㄝ', pin:'ㄆㄧㄣ', ping:'ㄆㄧㄥ', po:'ㄆㄛ', pou:'ㄆㄡ', pu:'ㄆㄨ',
-      qi:'ㄑㄧ', qia:'ㄑㄧㄚ', qian:'ㄑㄧㄢ', qiang:'ㄑㄧㄤ', qiao:'ㄑㄧㄠ', qie:'ㄑㄧㄝ', qin:'ㄑㄧㄣ', qing:'ㄑㄧㄥ', qiong:'ㄑㄩㄥ', qiu:'ㄑㄧㄡ', qu:'ㄑㄩ', quan:'ㄑㄩㄢ', que:'ㄑㄩㄝ', qun:'ㄑㄩㄣ',
+      qi:'ㄑㄧ', qia:'ㄑㄧㄚ', qian:'ㄑㄧㄢ', qiang:'ㄑㄧㄤ', qiao:'ㄑㄧㄠ', qie:'ㄑㄧㄝ', qin:'ㄑㄧㄣ', qing:'ㄑㄧㄥ', qiong:'ㄑㄩㄥ', qiu:'ㄑㄧㄡ',
+      qu:'ㄑㄩ', qü:'ㄑㄩ', qv:'ㄑㄩ', quan:'ㄑㄩㄢ', qüan:'ㄑㄩㄢ', qvan:'ㄑㄩㄢ', que:'ㄑㄩㄝ', qüe:'ㄑㄩㄝ', qve:'ㄑㄩㄝ', qun:'ㄑㄩㄣ', qün:'ㄑㄩㄣ', qvn:'ㄑㄩㄣ',
       ran:'ㄖㄢ', rang:'ㄖㄤ', rao:'ㄖㄠ', re:'ㄖㄜ', ren:'ㄖㄣ', reng:'ㄖㄥ', ri:'ㄖ', rong:'ㄖㄨㄥ', rou:'ㄖㄡ', ru:'ㄖㄨ', ruan:'ㄖㄨㄢ', rui:'ㄖㄨㄟ', run:'ㄖㄨㄣ', ruo:'ㄖㄨㄛ',
       sa:'ㄙㄚ', sai:'ㄙㄞ', san:'ㄙㄢ', sang:'ㄙㄤ', sao:'ㄙㄠ', se:'ㄙㄜ', sen:'ㄙㄣ', seng:'ㄙㄥ', sha:'ㄕㄚ', shai:'ㄕㄞ', shan:'ㄕㄢ', shang:'ㄕㄤ', shao:'ㄕㄠ', she:'ㄕㄜ', shei:'ㄕㄟ', shen:'ㄕㄣ', sheng:'ㄕㄥ', shi:'ㄕ', shou:'ㄕㄡ', shu:'ㄕㄨ', shua:'ㄕㄨㄚ', shuai:'ㄕㄨㄞ', shuan:'ㄕㄨㄢ', shuang:'ㄕㄨㄤ', shui:'ㄕㄨㄟ', shun:'ㄕㄨㄣ', shuo:'ㄕㄨㄛ', si:'ㄙ', song:'ㄙㄨㄥ', sou:'ㄙㄡ', su:'ㄙㄨ', suan:'ㄙㄨㄢ', sui:'ㄙㄨㄟ', sun:'ㄙㄨㄣ', suo:'ㄙㄨㄛ',
       ta:'ㄊㄚ', tai:'ㄊㄞ', tan:'ㄊㄢ', tang:'ㄊㄤ', tao:'ㄊㄠ', te:'ㄊㄜ', teng:'ㄊㄥ', ti:'ㄊㄧ', tian:'ㄊㄧㄢ', tiao:'ㄊㄧㄠ', tie:'ㄊㄧㄝ', ting:'ㄊㄧㄥ', tong:'ㄊㄨㄥ', tou:'ㄊㄡ', tu:'ㄊㄨ', tuan:'ㄊㄨㄢ', tui:'ㄊㄨㄟ', tun:'ㄊㄨㄣ', tuo:'ㄊㄨㄛ',
       wa:'ㄨㄚ', wai:'ㄨㄞ', wan:'ㄨㄢ', wang:'ㄨㄤ', wei:'ㄨㄟ', wen:'ㄨㄣ', weng:'ㄨㄥ', wo:'ㄨㄛ', wu:'ㄨ',
-      xi:'ㄒㄧ', xia:'ㄒㄧㄚ', xian:'ㄒㄧㄢ', xiang:'ㄒㄧㄤ', xiao:'ㄒㄧㄠ', xie:'ㄒㄧㄝ', xin:'ㄒㄧㄣ', xing:'ㄒㄧㄥ', xiong:'ㄒㄩㄥ', xiu:'ㄒㄧㄡ', xu:'ㄒㄩ', xuan:'ㄒㄩㄢ', xue:'ㄒㄩㄝ', xun:'ㄒㄩㄣ',
-      ya:'ㄧㄚ', yan:'ㄧㄢ', yang:'ㄧㄤ', yao:'ㄧㄠ', ye:'ㄧㄝ', yi:'ㄧ', yin:'ㄧㄣ', ying:'ㄧㄥ', yo:'ㄧㄛ', yong:'ㄩㄥ', you:'ㄧㄡ', yu:'ㄩ', yuan:'ㄩㄢ', yue:'ㄩㄝ', yun:'ㄩㄣ',
+      xi:'ㄒㄧ', xia:'ㄒㄧㄚ', xian:'ㄒㄧㄢ', xiang:'ㄒㄧㄤ', xiao:'ㄒㄧㄠ', xie:'ㄒㄧㄝ', xin:'ㄒㄧㄣ', xing:'ㄒㄧㄥ', xiong:'ㄒㄩㄥ', xiu:'ㄒㄧㄡ',
+      xu:'ㄒㄩ', xü:'ㄒㄩ', xv:'ㄒㄩ', xuan:'ㄒㄩㄢ', xüan:'ㄒㄩㄢ', xvan:'ㄒㄩㄢ', xue:'ㄒㄩㄝ', xüe:'ㄒㄩㄝ', xve:'ㄒㄩㄝ', xun:'ㄒㄩㄣ', xün:'ㄒㄩㄣ', xvn:'ㄒㄩㄣ',
+      ya:'ㄧㄚ', yan:'ㄧㄢ', yang:'ㄧㄤ', yao:'ㄧㄠ', ye:'ㄧㄝ', yi:'ㄧ', yin:'ㄧㄣ', ying:'ㄧㄥ', yo:'ㄧㄛ', yong:'ㄩㄥ', you:'ㄧㄡ',
+      yu:'ㄩ', yü:'ㄩ', yv:'ㄩ', yuan:'ㄩㄢ', yüan:'ㄩㄢ', yvan:'ㄩㄢ', yue:'ㄩㄝ', yüe:'ㄩㄝ', yve:'ㄩㄝ', yun:'ㄩㄣ', yün:'ㄩㄣ', yvn:'ㄩㄣ',
       za:'ㄗㄚ', zai:'ㄗㄞ', zan:'ㄗㄢ', zang:'ㄗㄤ', zao:'ㄗㄠ', ze:'ㄗㄜ', zei:'ㄗㄟ', zen:'ㄗㄣ', zeng:'ㄗㄥ', zha:'ㄓㄚ', zhai:'ㄓㄞ', zhan:'ㄓㄢ', zhang:'ㄓㄤ', zhao:'ㄓㄠ', zhe:'ㄓㄜ', zhei:'ㄓㄟ', zhen:'ㄓㄣ', zheng:'ㄓㄥ', zhi:'ㄓ', zhong:'ㄓㄨㄥ', zhou:'ㄓㄡ', zhu:'ㄓㄨ', zhua:'ㄓㄨㄚ', zhuai:'ㄓㄨㄞ', zhuan:'ㄓㄨㄢ', zhuang:'ㄓㄨㄤ', zhui:'ㄓㄨㄟ', zhun:'ㄓㄨㄣ', zhuo:'ㄓㄨㄛ', zi:'ㄗ', zong:'ㄗㄨㄥ', zou:'ㄗㄡ', zu:'ㄗㄨ', zuan:'ㄗㄨㄢ', zui:'ㄗㄨㄟ', zun:'ㄗㄨㄣ', zuo:'ㄗㄨㄛ'
     };
 
@@ -87,9 +93,10 @@
       '短':'duǎn', '大':'dà', '小':'xiǎo', '多':'duō', '少':'shǎo', '美':'měi', '麗':'lì',
       '新':'xīn', '舊':'jiù', '早':'zǎo', '晚':'wǎn', '晴':'qíng', '陰':'yīn', '真':'zhēn',
       '晨':'chén', '陽':'yáng', '光':'guāng', '認':'rèn', '知':'zhī', '懂':'dǒng', '明':'míng',
-      '白':'bái', '覺':'jué', '長':'zhǎng', '創':'chuàng', '造':'zào', '變':'biàn', '希望':'xī wàng'
+      '白':'bái', '覺':'jué', '子':'zi'
     };
 
+    // Context-accurate Vocabulary Knowledge Base (Strictly MOE Taiwan Mandarin)
     const VOCABULARY_KNOWLEDGE_BASE = {
       '龜兔賽跑': {
         pinyin: 'guī tù sài pǎo',
@@ -144,6 +151,90 @@
         explanation: '閉上眼睛進入睡眠狀態以恢復身體活力。',
         english: 'to sleep / go to bed',
         example: '充足的睡覺能讓我們精神充沛。'
+      },
+      '覺得': {
+        pinyin: 'jué de',
+        explanation: '產生某種主觀的看法、感受或體會。',
+        english: 'to feel / to think',
+        example: '我覺得這本故事書非常生動有趣。'
+      },
+      '自己': {
+        pinyin: 'zì jǐ',
+        explanation: '指自身本人。',
+        english: 'oneself / self',
+        example: '我們要學會自己照顧自己的生活。'
+      },
+      '一定': {
+        pinyin: 'yī dìng',
+        explanation: '必定、必然，表示毫無疑問。',
+        english: 'definitely / certainly',
+        example: '只要全力以赴，我們一定能完成任務。'
+      },
+      '樹下': {
+        pinyin: 'shù xià',
+        explanation: '樹木遮蔽的下方陰涼處。',
+        english: 'under the tree',
+        example: '孩子們在樹下乘涼玩耍。'
+      },
+      '雖然': {
+        pinyin: 'suī rán',
+        explanation: '連詞，承認某事實以引出轉折。',
+        english: 'although / even though',
+        example: '雖然天氣很冷，但他依然堅持晨跑。'
+      },
+      '但是': {
+        pinyin: 'dàn shì',
+        explanation: '連詞，表示語意的轉折。',
+        english: 'but / however',
+        example: '這道題目很難，但是他沒有放棄。'
+      },
+      '不停地': {
+        pinyin: 'bù tíng de',
+        explanation: '連綿不斷、持續進行而不中斷。',
+        english: 'incessantly / non-stop',
+        example: '窗外不停地下著綿綿細雨。'
+      },
+      '最後': {
+        pinyin: 'zuì hòu',
+        explanation: '在時間、順序或過程上的最末端。',
+        english: 'finally / in the end',
+        example: '經過長時間努力，他最後獲得了勝利。'
+      },
+      '到了': {
+        pinyin: 'dào le',
+        explanation: '抵達目的地或某特定時間點。',
+        english: 'arrived / reached',
+        example: '火車準時到了車站。'
+      },
+      '終點': {
+        pinyin: 'zhōng diǎn',
+        explanation: '路程或比賽等過程的最後目的地。',
+        english: 'finish line / destination',
+        example: '選手們奮力向終點衝刺。'
+      },
+      '贏得了': {
+        pinyin: 'yíng de le',
+        explanation: '在較量中獲得勝利或榮譽。',
+        english: 'won / triumphed',
+        example: '球隊經過苦戰贏得了冠軍。'
+      },
+      '這個': {
+        pinyin: 'zhè ge',
+        explanation: '指示代詞，指稱較近的事物。',
+        english: 'this / this one',
+        example: '這個問題需要大家共同討論。'
+      },
+      '故事': {
+        pinyin: 'gù shì',
+        explanation: '具有情節發展的真實或虛構敘事。',
+        english: 'story / tale',
+        example: '爺爺常為我們講述精彩的民間故事。'
+      },
+      '告訴': {
+        pinyin: 'gào sù',
+        explanation: '使他人知道某事或表明某道理。',
+        english: 'to tell / inform',
+        example: '老師告訴我們要保持誠實善良。'
       },
       '堅持到底': {
         pinyin: 'jiān chí dào dǐ',
@@ -226,24 +317,32 @@
       return 'zì';
     }
 
+    function singlePinyinToZhuyin(syllable) {
+      if (!syllable || !syllable.trim()) return '';
+      let cleaned = syllable.trim().toLowerCase().replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüv1-5]/g, '');
+      if (!cleaned) return syllable;
+      let tone = 5;
+      let base = '';
+      const trailing = cleaned.match(/(\d)$/);
+      if (trailing) { tone = parseInt(trailing[1], 10); cleaned = cleaned.slice(0, -1); }
+      for (let i = 0; i < cleaned.length; i++) {
+        const c = cleaned[i];
+        if (TONE_VOWEL_MAP[c]) { tone = TONE_VOWEL_MAP[c].tone; base += TONE_VOWEL_MAP[c].base; }
+        else base += c;
+      }
+      let zh = PINYIN_ZHUYIN_TABLE[base] ||
+               PINYIN_ZHUYIN_TABLE[base.replace(/ü/g, 'v')] ||
+               PINYIN_ZHUYIN_TABLE[base.replace(/ü/g, 'u')] ||
+               PINYIN_ZHUYIN_TABLE[base.replace(/v/g, 'u')];
+      if (!zh) return syllable;
+      return tone === 5 ? `${zh}˙` : `${zh}${ZHUYIN_TONES[tone] || ''}`;
+    }
+
     function pinyinToZhuyin(str) {
       if (!str) return '';
       return str.split(/([ \t\n,.'!?-]+)/).map(part => {
         if (!part.trim() || /^[ \t\n,.'!?-]+$/.test(part)) return part;
-        let cleaned = part.trim().toLowerCase().replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü1-5]/g, '');
-        if (!cleaned) return part;
-        let tone = 5;
-        let base = '';
-        const trailing = cleaned.match(/(\d)$/);
-        if (trailing) { tone = parseInt(trailing[1], 10); cleaned = cleaned.slice(0, -1); }
-        for (let i = 0; i < cleaned.length; i++) {
-          const c = cleaned[i];
-          if (TONE_VOWEL_MAP[c]) { tone = TONE_VOWEL_MAP[c].tone; base += TONE_VOWEL_MAP[c].base; }
-          else base += c;
-        }
-        base = base.replace(/v/g, 'u').replace(/ü/g, 'u');
-        const zh = PINYIN_ZHUYIN_TABLE[base] || part;
-        return tone === 5 ? `${zh}˙` : `${zh}${ZHUYIN_TONES[tone] || ''}`;
+        return singlePinyinToZhuyin(part);
       }).join('');
     }
 
@@ -295,7 +394,13 @@
           if (matchedEntry && matchedEntry.pinyin) {
             pinyin = matchedEntry.pinyin;
           } else {
-            const syllables = matchedWord.split('').map(c => getCharPinyin(c));
+            const syllables = matchedWord.split('').map((c, cIdx) => {
+              if (c === '得' && cIdx > 0) return 'de';
+              if (c === '地' && cIdx > 0) return 'de';
+              if (c === '子' && cIdx > 0) return 'zi';
+              if (c === '們' && cIdx > 0) return 'men';
+              return getCharPinyin(c);
+            });
             pinyin = syllables.join(' ').trim();
           }
 
@@ -330,23 +435,7 @@
         category: '寓言故事',
         author: '伊索寓言',
         content: '有一天，兔子和烏龜比賽跑步。兔子跑得很快，烏龜爬得很慢。兔子覺得自己一定會贏，就在樹下睡覺。烏龜雖然慢，但是不停地爬。最後，烏龜先到了終點，贏得了比賽。這個故事告訴我們，堅持到底就會成功。',
-        words: autoSegmentChinese('有一天，兔子和烏龜比賽跑步。兔子跑得很快，烏龜爬得很慢。兔子覺得自己一定會贏，就在樹下睡覺。烏龜雖然慢，但是不停地爬。最後，烏龜先到了終點，贏得了比賽。這個故事告訴我們，堅持到底就會成功。'),
-        quiz: {
-          questions: [
-            {
-              question: '在故事中，兔子為什麼最後輸掉了跑步比賽？',
-              options: ['兔子受傷走不動', '兔子覺得一定會贏所以在樹下睡覺', '烏龜偷偷坐車去終點', '天氣太熱兔子放棄了'],
-              correctIndex: 1,
-              explanation: '兔子因為自滿輕敵而在樹下睡著了，因此被堅持不懈的烏龜超越。'
-            },
-            {
-              question: '這個寓言故事主要告訴我們什麼道理？',
-              options: ['跑步快的人一定能贏', '烏龜比兔子更聰明', '堅持到底、努力不懈就會成功', '睡覺比跑步更重要'],
-              correctIndex: 2,
-              explanation: '核心寓意是「堅持到底就會成功」，即便步伐緩慢，只要不放棄就能抵達目標。'
-            }
-          ]
-        }
+        words: autoSegmentChinese('有一天，兔子和烏龜比賽跑步。兔子跑得很快，烏龜爬得很慢。兔子覺得自己一定會贏，就在樹下睡覺。烏龜雖然慢，但是不停地爬。最後，烏龜先到了終點，贏得了比賽。這個故事告訴我們，堅持到底就會成功。')
       }
     ];
 
@@ -363,7 +452,7 @@
     function App() {
       const [mode, setMode] = useState('student'); // 'student' | 'teacher'
       const [articles, setArticles] = useState(() => {
-        const saved = localStorage.getItem('zh_reading_articles_v5');
+        const saved = localStorage.getItem('zh_reading_articles_v6');
         return saved ? JSON.parse(saved) : INITIAL_ARTICLES;
       });
       const [activeArticleId, setActiveArticleId] = useState(() => articles[0]?.id || 'art-1');
@@ -383,18 +472,15 @@
       const [selectedWord, setSelectedWord] = useState(null);
       const [isWordModalOpen, setIsWordModalOpen] = useState(false);
       const [isVocabModalOpen, setIsVocabModalOpen] = useState(false);
-      const [isQuizModalOpen, setIsQuizModalOpen] = useState(false);
       const [isArticleListOpen, setIsArticleListOpen] = useState(false);
       const [isSettingsOpen, setIsSettingsOpen] = useState(false);
       const [apiKey, setApiKey] = useState(localStorage.getItem('zh_reading_gemini_api_key') || '');
-      const [quizAnswers, setQuizAnswers] = useState({});
-      const [quizSubmitted, setQuizSubmitted] = useState(false);
       const [flashcardFlipped, setFlashcardFlipped] = useState(false);
       const [flashcardIndex, setFlashcardIndex] = useState(0);
 
       // Auto-save articles to localStorage on change
       useEffect(() => {
-        localStorage.setItem('zh_reading_articles_v5', JSON.stringify(articles));
+        localStorage.setItem('zh_reading_articles_v6', JSON.stringify(articles));
       }, [articles]);
 
       const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0] || INITIAL_ARTICLES[0];
@@ -418,7 +504,7 @@
         }
         const segmented = autoSegmentChinese(activeArticle.content);
         updateActiveArticle({ words: segmented });
-        triggerSaveSuccess(`⚡ 已依全文自動更新 ${segmented.length} 個分詞與詞庫！可在下方表格自由修改。`);
+        triggerSaveSuccess(`⚡ 已依教育部審音標準完成 ${segmented.length} 個分詞與詞庫！可在下方表格自由修改。`);
       };
 
       // Add New Article in Teacher Mode
@@ -435,12 +521,7 @@
           category: '自訂教材',
           author: '授課教師',
           content: defaultContent,
-          words: initialWords,
-          quiz: {
-            questions: [
-              { question: '本篇課文的主題是什麼？', options: ['自訂課文練習', '歷史故事', '自然科學', '數學計算'], correctIndex: 0, explanation: '本篇為教師新增的自訂閱讀課文。' }
-            ]
-          }
+          words: initialWords
         };
 
         const newArticlesList = [newArt, ...articles];
@@ -448,16 +529,15 @@
         setActiveArticleId(newId);
         setMode('teacher');
         setIsArticleListOpen(false);
-        triggerSaveSuccess('✨ 已新增課文！AI 已自動完成斷詞、拼音/注音、繁體解釋與造句生成。');
+        triggerSaveSuccess('✨ 已新增課文！AI 已依標準完成斷詞、拼音/注音、繁體解釋與造句生成。');
       };
 
-      // Explicit Confirm & Save Button Action (Ensures segmentation & dictionary are updated from content)
+      // Explicit Confirm & Save Button Action
       const handleConfirmSaveArticle = () => {
         let currentWords = activeArticle.words;
         const cleanContent = (activeArticle.content || '').replace(/[\s\r\n\t]/g, '');
         const cleanWords = (activeArticle.words || []).map(w => w.text).join('').replace(/[\s\r\n\t]/g, '');
         
-        // If words is empty or does not match content, re-segment automatically
         if (!currentWords || currentWords.length === 0 || cleanContent !== cleanWords) {
           currentWords = autoSegmentChinese(activeArticle.content);
         }
@@ -470,11 +550,10 @@
 
         const newArticles = articles.map(a => a.id === updated.id ? updated : a);
         setArticles(newArticles);
-        localStorage.setItem('zh_reading_articles_v5', JSON.stringify(newArticles));
+        localStorage.setItem('zh_reading_articles_v6', JSON.stringify(newArticles));
         triggerSaveSuccess('✓ 確定儲存成功！分詞與詞庫已依全文最新內容自動更新並保存。');
       };
 
-      // Save & View in Student Mode
       const handleSaveAndPreviewStudent = () => {
         handleConfirmSaveArticle();
         setMode('student');
@@ -618,7 +697,7 @@
                   <div className="flex items-center gap-2">
                     <h1 className="font-bold text-base sm:text-lg font-serif">華語互動閱讀教學平台</h1>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-mono">
-                      全功能版
+                      標準審音版
                     </span>
                   </div>
                   <p className="text-[11px] text-stone-400">
@@ -655,25 +734,17 @@
                 )}
 
                 {mode === 'student' && (
-                  <>
-                    <button
-                      onClick={() => { setIsVocabModalOpen(true); setFlashcardFlipped(false); setFlashcardIndex(0); }}
-                      className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 text-xs font-medium border border-stone-700 transition flex items-center gap-1.5"
-                    >
-                      <span>★ 生詞本</span>
-                      {favorites.length > 0 && (
-                        <span className="bg-amber-500 text-stone-950 font-bold px-1.5 py-0.2 rounded-full text-[10px]">
-                          {favorites.length}
-                        </span>
-                      )}
-                    </button>
-                    <button
-                      onClick={() => { setIsQuizModalOpen(true); setQuizSubmitted(false); setQuizAnswers({}); }}
-                      className="px-3 py-1.5 rounded-xl bg-sky-900/60 hover:bg-sky-800 text-sky-300 text-xs font-medium border border-sky-700 transition"
-                    >
-                      📝 測驗
-                    </button>
-                  </>
+                  <button
+                    onClick={() => { setIsVocabModalOpen(true); setFlashcardFlipped(false); setFlashcardIndex(0); }}
+                    className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 text-xs font-medium border border-stone-700 transition flex items-center gap-1.5"
+                  >
+                    <span>★ 生詞本</span>
+                    {favorites.length > 0 && (
+                      <span className="bg-amber-500 text-stone-950 font-bold px-1.5 py-0.2 rounded-full text-[10px]">
+                        {favorites.length}
+                      </span>
+                    )}
+                  </button>
                 )}
 
                 <button
@@ -795,10 +866,10 @@
                 </div>
               </div>
 
-              {/* Interactive Reading Canvas */}
+              {/* Interactive Reading Canvas with Accurate Taiwan MOE Phonetics */}
               <div className="bg-white rounded-3xl p-6 sm:p-12 border border-stone-200 shadow-xl min-h-[350px]">
                 <div className="mb-6 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-between text-xs text-emerald-900">
-                  <span>💡 點選下方任何中文詞語，即可查看完整發音、注音、雙語釋義與造句朗讀。</span>
+                  <span>💡 點選下方任何中文詞語，即可查看完整教育部標準發音、注音、雙語釋義與造句朗讀。</span>
                   <span className="font-mono text-emerald-700 font-bold">
                     {phoneticMode === 'zhuyin' ? '國語注音符號模式' : phoneticMode === 'pinyin' ? '漢語拼音模式' : '純漢字閱讀'}
                   </span>
@@ -860,7 +931,7 @@
                     <h2 className="text-xl font-bold font-serif">教師教學管理後台</h2>
                   </div>
                   <p className="text-xs text-amber-100 mt-1">
-                    AI 主動為您分詞並生成詞庫釋義與造句，教師可隨時於下方表格點擊 ✏️ 自由修改！
+                    AI 依教育部審音標準主動為您分詞並生成詞庫釋義與造句，教師可隨時於下方表格點擊 ✏️ 自由修改！
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -975,11 +1046,11 @@
                 </div>
               </div>
 
-              {/* 2. Visual Segmentation Chips (合併、拆分、刪除) */}
+              {/* 2. Visual Segmentation Chips */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div>
-                    <h3 className="text-base font-bold font-serif text-stone-900">🧩 視覺化分詞微調 (AI 主動分詞完成)</h3>
+                    <h3 className="text-base font-bold font-serif text-stone-900">🧩 視覺化分詞微調 (精準審音標準)</h3>
                     <p className="text-xs text-stone-500">點擊任一詞語標籤，教師可自由進行「合併後詞」、「拆為單字」或「刪除」</p>
                   </div>
                   <span className="text-xs bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-xl">
@@ -1044,8 +1115,8 @@
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div>
-                    <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格 (AI 主動生成)</h3>
-                    <p className="text-xs text-stone-500">AI 已自動生成拼音/注音、釋義、英文翻譯與例句。點擊右側 ✏️ 教師可自由修改！</p>
+                    <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格 (教育部標準審音)</h3>
+                    <p className="text-xs text-stone-500">已自動精準標註拼音/注音、釋義、英文翻譯與例句。點擊右側 ✏️ 教師可自由修改！</p>
                   </div>
                   <button
                     onClick={handleConfirmSaveArticle}
@@ -1417,67 +1488,6 @@
             </div>
           )}
 
-          {/* Quiz Modal */}
-          {isQuizModalOpen && activeArticle.quiz && (
-            <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-stone-200 overflow-hidden">
-                <div className="p-6 bg-stone-900 text-white flex items-center justify-between">
-                  <div className="font-bold text-lg font-serif">課文閱讀測驗：《{activeArticle.title}》</div>
-                  <button onClick={() => setIsQuizModalOpen(false)} className="text-stone-400 hover:text-white">✕</button>
-                </div>
-                <div className="p-6 overflow-y-auto flex-1 space-y-6">
-                  {activeArticle.quiz.questions.map((q, qIdx) => (
-                    <div key={qIdx} className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-3 text-xs">
-                      <div className="font-bold text-stone-900 text-sm font-serif">{qIdx + 1}. {q.question}</div>
-                      <div className="space-y-1.5">
-                        {q.options.map((opt, optIdx) => {
-                          const isSelected = quizAnswers[qIdx] === optIdx;
-                          const isCorrect = quizSubmitted && optIdx === q.correctIndex;
-                          const isWrong = quizSubmitted && isSelected && optIdx !== q.correctIndex;
-                          return (
-                            <button
-                              key={optIdx}
-                              disabled={quizSubmitted}
-                              onClick={() => setQuizAnswers({ ...quizAnswers, [qIdx]: optIdx })}
-                              className={`w-full p-2.5 rounded-xl text-left border transition ${
-                                isCorrect ? 'bg-emerald-100 border-emerald-500 font-bold text-emerald-950' :
-                                isWrong ? 'bg-rose-100 border-rose-500 line-through text-rose-950' :
-                                isSelected ? 'bg-sky-100 border-sky-400 font-bold text-sky-950' :
-                                'bg-white border-stone-200 text-stone-700'
-                              }`}
-                            >
-                              {String.fromCharCode(65 + optIdx)}. {opt}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {quizSubmitted && q.explanation && (
-                        <div className="p-2.5 bg-white rounded-xl border border-stone-200 text-stone-600">
-                          💡 <b>解析：</b>{q.explanation}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-                <div className="p-4 bg-stone-50 border-t border-stone-200 flex justify-end">
-                  {!quizSubmitted ? (
-                    <button
-                      disabled={Object.keys(quizAnswers).length < activeArticle.quiz.questions.length}
-                      onClick={() => setQuizSubmitted(true)}
-                      className="px-6 py-2 bg-emerald-600 text-white font-bold rounded-xl text-xs disabled:opacity-40"
-                    >
-                      提交答案
-                    </button>
-                  ) : (
-                    <button onClick={() => setIsQuizModalOpen(false)} className="px-6 py-2 bg-stone-900 text-white font-bold rounded-xl text-xs">
-                      完成
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* Settings Modal */}
           {isSettingsOpen && (
             <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur flex items-center justify-center p-4">
@@ -1486,7 +1496,7 @@
                   <h3 className="font-bold text-base font-serif text-stone-900">Gemini API 設定</h3>
                   <button onClick={() => setIsSettingsOpen(false)}>✕</button>
                 </div>
-                <p className="text-stone-600">在此輸入您的 Gemini API Key，即可在純前端/GitHub Pages 上啟用 AI 自動分詞與測驗生成。</p>
+                <p className="text-stone-600">在此輸入您的 Gemini API Key，即可在純前端/GitHub Pages 上啟用 AI 自動擴充輔助。</p>
                 <input
                   type="password"
                   value={apiKey}

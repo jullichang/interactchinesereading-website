@@ -267,14 +267,6 @@ export default function App() {
         }}
       />
 
-      {/* AI Reading Comprehension Quiz Modal */}
-      <QuizModal
-        isOpen={isQuizModalOpen}
-        onClose={() => setIsQuizModalOpen(false)}
-        article={activeArticle}
-        onSaveQuiz={handleSaveQuiz}
-      />
-
       {/* Gemini API Settings Modal */}
       <SettingsModal
         isOpen={isSettingsModalOpen}

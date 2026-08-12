@@ -20,24 +20,16 @@ import { isWordFavorite, toggleFavoriteWord } from '../services/storage';
 
 interface StudentReaderProps {
   article: Article;
-  mode: AppMode;
   onSelectWord: (word: SegmentedWord) => void;
-  onOpenArticleList: () => void;
-  onOpenQuiz: () => void;
   onOpenVocabulary: () => void;
   favoritesCount: number;
-  onRefreshFavorites: () => void;
 }
 
 export const StudentReader: React.FC<StudentReaderProps> = ({
   article,
-  mode,
   onSelectWord,
-  onOpenArticleList,
-  onOpenQuiz,
   onOpenVocabulary,
   favoritesCount,
-  onRefreshFavorites,
 }) => {
   const [phoneticMode, setPhoneticMode] = useState<PhoneticDisplayMode>('zhuyin');
   const [isPlaying, setIsPlaying] = useState(false);
@@ -379,7 +371,7 @@ export const StudentReader: React.FC<StudentReaderProps> = ({
             onClick={() => setPhoneticMode(phoneticMode === 'zhuyin' ? 'pinyin' : 'zhuyin')}
             className="bg-white p-4 rounded-3xl border border-stone-200 flex items-center gap-3 cursor-pointer hover:border-emerald-300 transition-all shadow-sm group"
           >
-            <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold font-serif text-lg group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold font-serif text-lg group-hover:scale-105 transition-transform">
               注
             </div>
             <div>
@@ -402,15 +394,15 @@ export const StudentReader: React.FC<StudentReaderProps> = ({
           </div>
 
           <div
-            onClick={onOpenQuiz}
-            className="bg-white p-4 rounded-3xl border border-stone-200 flex items-center gap-3 cursor-pointer hover:border-sky-300 transition-all shadow-sm group"
+            onClick={handleReadFullText}
+            className="bg-white p-4 rounded-3xl border border-stone-200 flex items-center gap-3 cursor-pointer hover:border-teal-300 transition-all shadow-sm group"
           >
-            <div className="w-10 h-10 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-lg group-hover:scale-105 transition-transform">
-              測
+            <div className="w-10 h-10 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-lg group-hover:scale-105 transition-transform">
+              🔊
             </div>
             <div>
-              <div className="text-sm font-bold text-stone-900">AI 課文閱讀測驗</div>
-              <div className="text-xs text-stone-500">互動選擇題與詳解即時回饋</div>
+              <div className="text-sm font-bold text-stone-900">課文語音朗讀</div>
+              <div className="text-xs text-stone-500">點擊播放全文真人語音教學</div>
             </div>
           </div>
         </div>

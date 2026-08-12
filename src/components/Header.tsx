@@ -9,7 +9,6 @@ interface HeaderProps {
   onOpenArticleList: () => void;
   onOpenNewArticle: () => void;
   onOpenVocabulary: () => void;
-  onOpenQuiz: () => void;
   onOpenSettings: () => void;
   favoritesCount: number;
 }
@@ -21,7 +20,6 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenArticleList,
   onOpenNewArticle,
   onOpenVocabulary,
-  onOpenQuiz,
   onOpenSettings,
   favoritesCount,
 }) => {
@@ -45,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({
             <p className="text-[11px] text-stone-400">
               {mode === 'student'
                 ? '學生互動閱讀（點選詞語聽發音、注音/拼音標註、生詞本）'
-                : '教師教學管理（AI 自動分詞、批量詞庫編撰與測驗命題）'}
+                : '教師教學管理（AI 自動分詞、批量詞庫編撰與雙語釋義）'}
             </p>
           </div>
         </div>
@@ -68,30 +66,19 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Quick Tools in Student Mode */}
           {mode === 'student' && (
-            <>
-              <button
-                onClick={onOpenVocabulary}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 text-xs font-medium border border-stone-700 transition-colors shadow-sm"
-                title="查看生詞本"
-              >
-                <Star className="w-3.5 h-3.5 fill-current text-amber-400" />
-                <span>生詞本</span>
-                {favoritesCount > 0 && (
-                  <span className="bg-amber-500 text-stone-950 font-bold px-1.5 py-0.2 rounded-full text-[10px]">
-                    {favoritesCount}
-                  </span>
-                )}
-              </button>
-
-              <button
-                onClick={onOpenQuiz}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-sky-900/60 text-sky-300 text-xs font-medium border border-stone-700 hover:border-sky-700 transition-colors shadow-sm"
-                title="課文測驗"
-              >
-                <HelpCircle className="w-3.5 h-3.5 text-sky-400" />
-                <span>測驗</span>
-              </button>
-            </>
+            <button
+              onClick={onOpenVocabulary}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 text-xs font-medium border border-stone-700 transition-colors shadow-sm"
+              title="查看生詞本"
+            >
+              <Star className="w-3.5 h-3.5 fill-current text-amber-400" />
+              <span>生詞本</span>
+              {favoritesCount > 0 && (
+                <span className="bg-amber-500 text-stone-950 font-bold px-1.5 py-0.2 rounded-full text-[10px]">
+                  {favoritesCount}
+                </span>
+              )}
+            </button>
           )}
 
           {/* New Article in Teacher Mode */}
