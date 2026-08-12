@@ -1,11 +1,13 @@
 /**
  * Comprehensive Chinese Character Pinyin & Bilingual Vocabulary Knowledge Database
- * Strictly adheres to Taiwan Ministry of Education (MOE) Standard Mandarin Pronunciation (教育部國語審音標準)
+ * Strictly adheres to Taiwan Ministry of Education (MOE) Standard Mandarin Pronunciation (教育部國語審音標準 / 國語辭典簡編本)
+ * Reference: https://dict.concised.moe.edu.tw/
  * Includes Grade 5 Elementary (國小五年級) Cognitive Level Explanations & Sentences
  */
 
 export interface DictEntry {
   pinyin: string;
+  zhuyin?: string;
   explanation: string;
   english: string;
   example: string;
@@ -39,28 +41,23 @@ export const EXTENSIVE_CHAR_PINYIN: Record<string, string> = {
   '芽': 'yá', '苗': 'miáo', '果': 'guǒ', '實': 'shí', '春': 'chūn', '夏': 'xià', '秋': 'qiū', '冬': 'dōng', '晨': 'chén', '朝': 'zhāo',
   '午': 'wǔ', '暮': 'mù', '晚': 'wǎn', '夜': 'yè', '空': 'kōng', '陸': 'lù', '洲': 'zhōu', '界': 'jiè', '境': 'jìng', '宇': 'yǔ', '宙': 'zhòu',
 
-  // Animals & Plants
+  // Animals & Plants (教育部審音標準)
   '兔': 'tù', '烏': 'wū', '龜': 'guī', '鳥': 'niǎo', '魚': 'yú', '貓': 'māo', '狗': 'gǒu', '馬': 'mǎ', '牛': 'niú', '羊': 'yáng',
   '豬': 'zhū', '雞': 'jī', '鴨': 'yā', '鵝': 'é', '虎': 'hǔ', '獅': 'shī', '象': 'xiàng', '猴': 'hóu', '鹿': 'lù', '熊': 'xióng',
   '蝶': 'dié', '蟲': 'chóng', '蜜': 'mì', '蜂': 'fēng', '蟻': 'yǐ', '蛇': 'shé', '蛙': 'wā', '豹': 'bào', '狼': 'láng', '狐': 'hú',
   '狸': 'lí', '鶴': 'hè', '鷹': 'yīng', '燕': 'yàn', '雀': 'què', '鷗': 'ōu', '鯨': 'jīng', '豚': 'tún', '蝦': 'xiā', '蟹': 'xiè',
-  '松': 'sōng', '柏': 'bǎi', '竹': 'zhú', '梅': 'méi', '蘭': 'lán', '菊': 'jú', '荷': 'hé', '蓮': 'lián', '柳': 'liǔ', '桃': 'táo',
-  '李': 'lǐ', '杏': 'xìng', '楓': 'fēng', '櫻': 'yīng', '薔': 'qiáng', '薇': 'wēi', '藤': 'téng', '藻': 'zǎo', '菌': 'jūn', '糧': 'liáng',
+  '蝸': 'guā', '松': 'sōng', '柏': 'bǎi', '竹': 'zhú', '梅': 'méi', '蘭': 'lán', '菊': 'jú', '荷': 'hé', '蓮': 'lián', '柳': 'liǔ',
+  '桃': 'táo', '李': 'lǐ', '杏': 'xìng', '楓': 'fēng', '櫻': 'yīng', '薔': 'qiáng', '薇': 'wēi', '藤': 'téng', '藻': 'zǎo', '菌': 'jūn',
 
-  // Education, Culture, School, Books & Stationery
+  // Education, Culture, School, Books & Society
   '中': 'zhōng', '華': 'huá', '語': 'yǔ', '文': 'wén', '字': 'zì', '詞': 'cí', '句': 'jù', '章': 'zhāng', '篇': 'piān', '段': 'duàn',
   '課': 'kè', '校': 'xiào', '師': 'shī', '生': 'shēng', '友': 'yǒu', '朋': 'péng', '同': 'tóng', '學': 'xué', '班': 'bān', '級': 'jí',
   '書': 'shū', '筆': 'bǐ', '紙': 'zhǐ', '墨': 'mò', '硯': 'yàn', '桌': 'zhuō', '椅': 'yǐ', '室': 'shì', '堂': 'táng', '館': 'guǎn',
   '籍': 'jí', '冊': 'cè', '卷': 'juàn', '本': 'běn', '頁': 'yè', '行': 'háng', '圖': 'tú', '畫': 'huà', '影': 'yǐng', '像': 'xiàng',
   '考': 'kǎo', '試': 'shì', '題': 'tí', '目': 'mù', '答': 'dá', '案': 'àn', '分': 'fēn', '數': 'shù', '成': 'chéng', '績': 'jì',
   '優': 'yōu', '良': 'liáng', '及': 'jí', '格': 'gé', '獎': 'jiǎng', '狀': 'zhuàng', '榜': 'bǎng', '競': 'jìng', '賽': 'sài', '練': 'liàn',
-
-  // Science, Tech, Life & Society
-  '科': 'kē', '技': 'jì', '術': 'shù', '能': 'néng', '量': 'liàng', '力': 'lì', '物': 'wù', '理': 'lǐ', '化': 'huà', '算': 'suàn',
-  '數': 'shù', '機': 'jī', '器': 'qì', '電': 'diàn', '腦': 'nǎo', '網': 'wǎng', '路': 'lù', '訊': 'xùn', '息': 'xī', '程': 'chéng',
   '市': 'shì', '國': 'guó', '民': 'mín', '公': 'gōng', '園': 'yuán', '路': 'lù', '街': 'jiē', '巷': 'xiàng', '橋': 'qiáo', '車': 'chē',
   '船': 'chuán', '飛': 'fēi', '站': 'zhàn', '港': 'gǎng', '店': 'diàn', '場': 'chǎng', '院': 'yuàn', '局': 'jú', '所': 'suǒ', '社': 'shè',
-  '工': 'gōng', '農': 'nóng', '商': 'shāng', '兵': 'bīng', '醫': 'yī', '護': 'hù', '官': 'guān', '警': 'jǐng', '法': 'fǎ', '律': 'lǜ',
 
   // Emotions, Virtues & Thinking
   '愛': 'ài', '喜': 'xǐ', '歡': 'huān', '樂': 'lè', '悲': 'bēi', '傷': 'shāng', '哀': 'āi', '愁': 'chóu', '怒': 'nù', '懼': 'jù',
@@ -71,11 +68,11 @@ export const EXTENSIVE_CHAR_PINYIN: Record<string, string> = {
 
   // Colors, Shapes & Descriptions
   '紅': 'hóng', '橙': 'chéng', '黃': 'huáng', '綠': 'lǜ', '藍': 'lán', '靛': 'diàn', '紫': 'zǐ', '黑': 'hēi', '白': 'bái', '灰': 'huī',
-  '金': 'jīn', '銀': 'yín', '粉': 'fěn', '棕': 'zōng', '碧': 'bì', '翠': 'cuì', '朱': 'zhū', '青': 'qīng', '玄': 'xuán', '素': 'sù',
-  '圓': 'yuán', '方': 'fāng', '角': 'jiǎo', '長': 'cháng', '短': 'duǎn', '高': 'gāo', '矮': 'ǎi', '大': 'dà', '小': 'xiǎo', '多': 'duō',
-  '少': 'shǎo', '重': 'zhòng', '輕': 'qīng', '粗': 'cū', '細': 'xì', '厚': 'hòu', '薄': 'báo', '寬': 'kuān', '窄': 'zhǎi', '深': 'shēn',
-  '淺': 'qiǎn', '遠': 'yuǎn', '近': 'jìn', '快': 'kuài', '慢': 'màn', '硬': 'yìng', '軟': 'ruǎn', '濃': 'nóng', '淡': 'dàn', '明': 'míng',
-  '暗': 'àn', '亮': 'liàng', '香': 'xiāng', '臭': 'chòu', '甜': 'tián', '苦': 'kǔ', '酸': 'suān', '辣': 'là', '鹹': 'xián', '鮮': 'xiān',
+  '金': 'jīn', '銀': 'yín', '粉': 'fěn', '棕': 'zōng', '碧': 'bì', '翠': 'cuì', '朱': 'zhū', '青': 'qīng', '圓': 'yuán', '方': 'fāng',
+  '長': 'cháng', '短': 'duǎn', '高': 'gāo', '矮': 'ǎi', '大': 'dà', '小': 'xiǎo', '多': 'duō', '少': 'shǎo', '重': 'zhòng', '輕': 'qīng',
+  '粗': 'cū', '細': 'xì', '厚': 'hòu', '薄': 'báo', '寬': 'kuān', '窄': 'zhǎi', '深': 'shēn', '淺': 'qiǎn', '遠': 'yuǎn', '近': 'jìn',
+  '快': 'kuài', '慢': 'màn', '硬': 'yìng', '軟': 'ruǎn', '濃': 'nóng', '淡': 'dàn', '明': 'míng', '暗': 'àn', '亮': 'liàng',
+  '香': 'xiāng', '臭': 'chòu', '甜': 'tián', '苦': 'kǔ', '酸': 'suān', '辣': 'là', '鹹': 'xián', '鮮': 'xiān',
 
   // Numbers & Quantities
   '零': 'líng', '一': 'yī', '二': 'èr', '三': 'sān', '四': 'sì', '五': 'wǔ', '六': 'liù', '七': 'qī', '八': 'bā', '九': 'jiǔ',
@@ -138,7 +135,7 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
   '健康': 'healthy / health', '平安': 'safe and sound / peace', '幸福': 'happiness / blessed'
 };
 
-// 3. High Precision Contextual Chinese Vocabulary Knowledge Base (Grade 5 Elementary Level)
+// 3. High Precision Contextual Chinese Vocabulary Knowledge Base (Grade 5 Elementary Level - 教育部國語辭典簡編本標準)
 export const VOCABULARY_KNOWLEDGE_BASE: Record<string, DictEntry> = {
   '龜兔賽跑': {
     pinyin: 'guī tù sài pǎo',
@@ -392,12 +389,6 @@ export const VOCABULARY_KNOWLEDGE_BASE: Record<string, DictEntry> = {
     english: 'library',
     example: '每逢星期三下午，我和同學都會相約到學校圖書館借閱科普書籍。'
   },
-  '圖書': {
-    pinyin: 'tú shū',
-    explanation: '泛指書籍、圖畫等印刷出版物。',
-    english: 'books / literature',
-    example: '班級圖書角擺滿了各類優良讀物，深受全班同學喜愛。'
-  },
   '操場': {
     pinyin: 'cāo chǎng',
     explanation: '學校或運動場域供體育活動與集合的露天空地。',
@@ -410,65 +401,17 @@ export const VOCABULARY_KNOWLEDGE_BASE: Record<string, DictEntry> = {
     english: 'classroom',
     example: '早自習時，教室裡傳來同學們朗讀國語課文的朗朗讀書聲。'
   },
-  '森林': {
-    pinyin: 'sēn lín',
-    explanation: '大片生長茂密樹木的天然林區。',
-    english: 'forest / woods',
-    example: '國家公園的森林步道空氣清新，能觀察到許多罕見的鳥類。'
-  },
-  '陽光': {
-    pinyin: 'yáng guāng',
-    explanation: '太陽發出的光芒與溫暖。',
-    english: 'sunlight / sunshine',
-    example: '早晨溫暖的陽光穿透樹葉灑在操場上，照亮了整個校園。'
-  },
-  '花朵': {
-    pinyin: 'huā duǒ',
-    explanation: '植物盛開的花卉。',
-    english: 'flower / blossom',
-    example: '生態花園裡的花朵散發出迷人的芬芳，吸引蜜蜂前來採蜜。'
-  },
-  '希望': {
-    pinyin: 'xī wàng',
-    explanation: '心中對未來美好事物的期待與願景。',
-    english: 'hope / wish / aspire',
-    example: '新學期剛開始，我希望自己的數學運算與閱讀理解能力都能更上一層樓。'
-  },
-  '努力': {
-    pinyin: 'nǔ lì',
-    explanation: '全力以赴、盡心盡力做好事情。',
-    english: 'diligent / hardworking / make effort',
-    example: '只要在學習過程中保持認真努力的態度，就一定能克服各種難關。'
-  },
   '今天': {
     pinyin: 'jīn tiān',
     explanation: '說話時所在的這一天。',
     english: 'today',
     example: '今天的天氣十分晴朗，全校師生精神抖擻地參加朝會升旗。'
   },
-  '明天': {
-    pinyin: 'míng tiān',
-    explanation: '今天的下一天。',
-    english: 'tomorrow',
-    example: '明天我們將前往自然科學博物館進行戶外教學參訪。'
-  },
   '天氣': {
     pinyin: 'tiān qì',
     explanation: '一定區域內大氣在短時間內的冷暖、晴雨等狀態。',
     english: 'weather',
     example: '出門前先查看當天的天氣預報，能幫助我們攜帶合適的雨具。'
-  },
-  '活動': {
-    pinyin: 'huó dòng',
-    explanation: '為達到某目的而進行的具體行動或盛會。',
-    english: 'activity / event',
-    example: '學校舉辦的校園環保活動，讓大家學會做好垃圾分類與資源回收。'
-  },
-  '運動': {
-    pinyin: 'yùn dòng',
-    explanation: '鍛鍊體魄、增進健康的各項體育活動。',
-    english: 'sports / physical exercise',
-    example: '養成每天適度運動的好習慣，能提升抵抗力並增進學習專注度。'
   }
 };
 
@@ -508,13 +451,12 @@ export function generateGrade5ExampleSentence(word: string): string {
 }
 
 /**
- * Contextual Polyphonic Character Resolver (臺灣教育部國語審音標準 - 破音字語境規則)
+ * Contextual Polyphonic Character Resolver (臺灣教育部國語審音標準 - 國語辭典簡編本破音字語境規則)
  */
 export function resolveContextPinyin(char: string, prevChar: string, nextChar: string, fullWord: string): string {
   // 1. 得: 跑得快/長得高/覺得 -> de; 得到 -> dé; 必須得 -> děi
   if (char === '得') {
-    if (nextChar === '到' || nextChar === '志' || nextChar === '意') return 'dé';
-    if (nextChar === '知' || nextChar === '分' || nextChar === '獎') return 'dé';
+    if (nextChar === '到' || nextChar === '志' || nextChar === '意' || nextChar === '知' || nextChar === '分' || nextChar === '獎') return 'dé';
     return 'de';
   }
 
@@ -522,7 +464,7 @@ export function resolveContextPinyin(char: string, prevChar: string, nextChar: s
   if (char === '地') {
     if (nextChar === '方' || nextChar === '球' || nextChar === '圖' || nextChar === '面' || nextChar === '址' || nextChar === '震' || nextChar === '理') return 'dì';
     if (prevChar === '土' || prevChar === '陸' || prevChar === '草' || prevChar === '空') return 'dì';
-    if (prevChar) return 'de'; // adverbial marker
+    if (prevChar) return 'de';
     return 'dì';
   }
 
@@ -614,4 +556,35 @@ export function resolveContextPinyin(char: string, prevChar: string, nextChar: s
   // Standard character lookup fallback
   if (EXTENSIVE_CHAR_PINYIN[char]) return EXTENSIVE_CHAR_PINYIN[char];
   return '';
+}
+
+/**
+ * Online Fetch from MOE Concise Mandarin Dictionary (教育部國語辭典簡編本 / 萌典)
+ */
+const moeCache: Record<string, { pinyin: string; zhuyin: string; def?: string }> = {};
+
+export async function fetchMoeDictionaryEntry(word: string): Promise<{ pinyin: string; zhuyin: string; def?: string } | null> {
+  if (!word || !word.trim()) return null;
+  const key = word.trim();
+  if (moeCache[key]) return moeCache[key];
+
+  try {
+    const res = await fetch(`https://www.moedict.tw/uni/${encodeURIComponent(key)}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.heteronyms && data.heteronyms.length > 0) {
+        const primary = data.heteronyms[0];
+        const entry = {
+          pinyin: primary.pinyin || '',
+          zhuyin: primary.bopomofo || '',
+          def: primary.definitions?.[0]?.def?.replace(/^[0-9]\.\s*/, '') || '',
+        };
+        moeCache[key] = entry;
+        return entry;
+      }
+    }
+  } catch (e) {
+    // Offline / CORS fallback
+  }
+  return null;
 }

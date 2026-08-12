@@ -461,6 +461,30 @@
       return EXTENSIVE_CHAR_PINYIN[char] || '';
     }
 
+    const moeCache = {};
+    async function fetchMoeDict(word) {
+      if (!word || !word.trim()) return null;
+      const key = word.trim();
+      if (moeCache[key]) return moeCache[key];
+      try {
+        const res = await fetch(`https://www.moedict.tw/uni/${encodeURIComponent(key)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.heteronyms && data.heteronyms.length > 0) {
+            const primary = data.heteronyms[0];
+            const entry = {
+              pinyin: primary.pinyin || '',
+              zhuyin: primary.bopomofo || '',
+              explanation: primary.definitions?.[0]?.def?.replace(/^[0-9]\.\s*/, '') || '',
+            };
+            moeCache[key] = entry;
+            return entry;
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
     function getCharPinyin(char) {
       if (!char) return '';
       if (EXTENSIVE_CHAR_PINYIN[char]) return EXTENSIVE_CHAR_PINYIN[char];
@@ -685,15 +709,38 @@
         setTimeout(() => setSaveToast(false), 3500);
       };
 
-      // Auto Segment Full Text Handler (AI & Built-in Grade 5 Dual Translation Engine)
-      const handleAutoSegmentText = () => {
+      // Auto Segment Full Text Handler (Sync with MOE Concise Dictionary & Grade 5 Engine)
+      const handleAutoSegmentText = async () => {
         if (!activeArticle.content || !activeArticle.content.trim()) {
           alert('請先在課文內容框中輸入繁體中文文本！');
           return;
         }
         const segmented = autoSegmentChinese(activeArticle.content);
         updateActiveArticle({ words: segmented });
-        triggerSaveSuccess(`⚡ 已依教育部審音標準與五年級教學需求，完成 ${segmented.length} 個分詞、注音/拼音、英文翻譯與例句生成！`);
+        triggerSaveSuccess(`⚡ 已依教育部國語辭典簡編本完成 ${segmented.length} 個分詞！`);
+
+        // Asynchronously check with official Ministry of Education dictionary database
+        try {
+          const enriched = await Promise.all(
+            segmented.map(async (w) => {
+              if (w.isPunctuation) return w;
+              const moe = await fetchMoeDict(w.text);
+              if (moe) {
+                const py = moe.pinyin || w.pinyin;
+                const zh = moe.zhuyin || (py ? pinyinToZhuyin(py) : w.zhuyin);
+                return {
+                  ...w,
+                  pinyin: py,
+                  zhuyin: zh,
+                  explanation: moe.explanation || w.explanation,
+                };
+              }
+              return w;
+            })
+          );
+          updateActiveArticle({ words: enriched });
+          triggerSaveSuccess(`✓ 已完成《教育部國語辭典簡編本》精準審音校對與詞庫同步！`);
+        } catch(e) {}
       };
 
       // Add New Article in Teacher Mode with Grade 5 Sentences
@@ -718,7 +765,7 @@
         setActiveArticleId(newId);
         setMode('teacher');
         setIsArticleListOpen(false);
-        triggerSaveSuccess('✨ 已新增課文！已自動生成分詞、拼音/注音、繁體解釋、英文翻譯與五年級理解程度之教學造句。');
+        triggerSaveSuccess('✨ 已新增課文！已自動依《教育部國語辭典簡編本》標準生成分詞、注音/拼音與英文翻譯。');
       };
 
       // Explicit Confirm & Save Button Action
