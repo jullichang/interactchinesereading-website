@@ -75,6 +75,9 @@ export const EXTENSIVE_CHAR_PINYIN: Record<string, string> = {
   '香': 'xiāng', '臭': 'chòu', '甜': 'tián', '苦': 'kǔ', '酸': 'suān', '辣': 'là', '鹹': 'xián', '鮮': 'xiān',
 
   // Numbers & Quantities
+  '徑': 'jìng', '潤': 'rùn', '炫': 'xuàn', '耀': 'yào', '淨': 'jìng', '塵': 'chén', '垢': 'gòu', '膽': 'dǎn', '怯': 'qiè', '菊': 'jú',
+  '瓣': 'bàn', '綻': 'zhàn', '透': 'tòu', '抖': 'dǒu', '珠': 'zhū', '鳳': 'fèng', '蝶': 'dié', '兒': 'ér', '飾': 'shì', '彩': 'cǎi',
+  '曝': 'pù', '赤': 'chì', '腳': 'jiǎo', '攜': 'xié', '踏': 'tà', '涉': 'shè', '霾': 'mái', '暈': 'yùn', '皺': 'zhòu', '跡': 'jì',
   '零': 'líng', '一': 'yī', '二': 'èr', '三': 'sān', '四': 'sì', '五': 'wǔ', '六': 'liù', '七': 'qī', '八': 'bā', '九': 'jiǔ',
   '十': 'shí', '百': 'bǎi', '千': 'qiān', '萬': 'wàn', '億': 'yì', '兆': 'zhào', '第': 'dì', '幾': 'jǐ', '雙': 'shuāng', '對': 'duì',
   '隻': 'zhī', '支': 'zhī', '條': 'tiáo', '張': 'zhāng', '把': 'bǎ', '座': 'zuò', '棟': 'dòng', '輛': 'liàng', '艘': 'sōu', '架': 'jià'
@@ -136,7 +139,204 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
 };
 
 // 3. High Precision Contextual Chinese Vocabulary Knowledge Base (Grade 5 Elementary Level - 教育部國語辭典簡編本標準)
-export const VOCABULARY_KNOWLEDGE_BASE: Record<string, DictEntry> = {
+  '小徑': {
+    pinyin: 'xiǎo jìng',
+    explanation: '狹窄細長的小路。',
+    english: 'path / pathway / trail',
+    example: '我們沿著校園後方清幽的小徑散步，享受微風吹拂。'
+  },
+  '走走': {
+    pinyin: 'zǒu zǒu',
+    explanation: '步行漫步，放鬆心情。',
+    english: 'to take a walk / stroll',
+    example: '放學後到公園走走，能讓整天學習的疲憊頓時消失。'
+  },
+  '泥路': {
+    pinyin: 'ní lù',
+    explanation: '未經鋪設柏油或水泥的泥土道路。',
+    english: 'muddy road / dirt path',
+    example: '下過大雨後的鄉間泥路雖然有些濕滑，卻散發著青草的泥土香氣。'
+  },
+  '涼爽': {
+    pinyin: 'liáng shuǎng',
+    explanation: '清涼舒適而不寒冷。',
+    english: 'cool and refreshing',
+    example: '秋天涼爽的微風吹過操場，令人感到格外舒適。'
+  },
+  '溫柔': {
+    pinyin: 'wēn róu',
+    explanation: '溫和柔順、給人舒適溫暖的感覺。',
+    english: 'gentle and soft',
+    example: '晨曦中溫柔的陽光灑進教室，開啟美好的一天。'
+  },
+  '炫耀': {
+    pinyin: 'xuàn yào',
+    explanation: '刻意展現自己的長處或美好特色。',
+    english: 'to show off / display proudly',
+    example: '孔雀展開斑斕的羽毛，在陽光下盡情炫耀牠的美麗。'
+  },
+  '新綠': {
+    pinyin: 'xīn lǜ',
+    explanation: '春天植物剛長出的鮮嫩翠綠色澤。',
+    english: 'fresh green / new green foliage',
+    example: '春天來臨，校園的大樹冒出了一層嫩嫩的新綠。'
+  },
+  '小草': {
+    pinyin: 'xiǎo cǎo',
+    explanation: '細小而生命力堅韌的草本植物。',
+    english: 'grass / small green plants',
+    example: '即使石縫環境險峻，小草依然堅韌地迎向陽光生長。'
+  },
+  '一下子': {
+    pinyin: 'yī xià zi',
+    explanation: '短暫的時間內、轉眼之間。',
+    english: 'in a moment / suddenly / in a flash',
+    example: '下課鐘聲一響，操場上一下子就聚集了許多運動的同學。'
+  },
+  '洗淨': {
+    pinyin: 'xǐ jìng',
+    explanation: '沖洗乾淨、去除髒污。',
+    english: 'to wash clean / cleanse',
+    example: '大雨洗淨了葉片上的灰塵，讓整座森林煥然一新。'
+  },
+  '塵垢': {
+    pinyin: 'chén gòu',
+    explanation: '灰塵與污垢。',
+    english: 'dust and dirt / grime',
+    example: '週末大掃除時，全家一起擦去窗戶與書架上的塵垢。'
+  },
+  '不再': {
+    pinyin: 'bù zài',
+    explanation: '不再重複或不再維持原有狀態。',
+    english: 'no longer / no more',
+    example: '經過老師的鼓勵，他不再膽小，主動上台發表心得。'
+  },
+  '膽怯': {
+    pinyin: 'dǎn qiè',
+    explanation: '膽小害怕、缺乏勇氣。',
+    english: 'timid / cowardly / shy',
+    example: '五年級的我們要勇敢面對挑戰，不要在困難面前膽怯退縮。'
+  },
+  '小白菊': {
+    pinyin: 'xiǎo bái jú',
+    explanation: '開著純白花瓣的小型菊花。',
+    english: 'small white daisy / chrysanthemum',
+    example: '草地上盛開的小白菊在陽光照耀下顯得格外清新可愛。'
+  },
+  '抬起': {
+    pinyin: 'tái qǐ',
+    explanation: '向上舉起或仰起。',
+    english: 'to lift up / raise',
+    example: '同學們抬起頭專注地看著黑板上的自然科學圖解。'
+  },
+  '綻透': {
+    pinyin: 'zhàn tòu',
+    explanation: '花朵完全盛開舒展。',
+    english: 'to bloom fully / burst into full blossom',
+    example: '春風吹拂下，花園裡的花苞一朵朵綻透開來。'
+  },
+  '水珠': {
+    pinyin: 'shuǐ zhū',
+    explanation: '凝聚成圓形的小水滴。',
+    english: 'water drop / dew drop',
+    example: '荷葉上的晶瑩水珠在晨光中閃爍著美麗的光澤。'
+  },
+  '鳳蝶兒': {
+    pinyin: 'fèng dié er',
+    explanation: '體型優美、翅膀花紋斑斕的大型蝴蝶。',
+    english: 'swallowtail butterfly',
+    example: '色彩繽紛的鳳蝶兒在花叢間輕盈地翩翩起舞。'
+  },
+  '木葉': {
+    pinyin: 'mù yè',
+    explanation: '樹木的葉子。',
+    english: 'tree leaves / foliage',
+    example: '微風吹過樹梢，木葉發出沙沙的悅耳聲響。'
+  },
+  '自在': {
+    pinyin: 'zì zài',
+    explanation: '安閒舒適、不受任何拘束。',
+    english: 'free and comfortable / at ease',
+    example: '假日坐在樹蔭下閱讀課外書籍，心情十分自在。'
+  },
+  '閒遊': {
+    pinyin: 'xián yóu',
+    explanation: '悠閒漫步遊覽。',
+    english: 'to stroll leisurely / wander around',
+    example: '我們在風景優美的湖畔悠閒閒遊，欣賞湖光山色。'
+  },
+  '飾彩': {
+    pinyin: 'shì cǎi',
+    explanation: '裝飾著繽紛多彩的花紋顏色。',
+    english: 'colorful ornaments / adorned with colors',
+    example: '蝴蝶翅膀上飾彩斑斕的花紋，是大自然巧妙的傑作。'
+  },
+  '智慧': {
+    pinyin: 'zhì huì',
+    explanation: '聰明有洞察力，能辨別是非、解決問題的能力。',
+    english: 'wisdom / intelligence',
+    example: '多讀好書能豐富我們的知識，啟發生活中的大智慧。'
+  },
+  '書頁': {
+    pinyin: 'shū yè',
+    explanation: '書籍中的每一張頁面。',
+    english: 'page of a book / book leaf',
+    example: '他輕輕翻開散發墨香的書頁，沉浸在精彩的故事中。'
+  },
+  '陽光': {
+    pinyin: 'yáng guāng',
+    explanation: '日光、太陽所發出的光芒。',
+    english: 'sunlight / sunshine',
+    example: '溫暖的陽光穿透樹梢灑在走廊上，感覺十分舒適。'
+  },
+  '陰霾': {
+    pinyin: 'yīn mái',
+    explanation: '天空中沉悶昏暗的雲霧，亦比喻沉重的心緒。',
+    english: 'haze / gloom / dark clouds',
+    example: '溫暖的陽光驅散了天空的陰霾，大地重現明朗生機。'
+  },
+  '溪水': {
+    pinyin: 'xī shuǐ',
+    explanation: '小溪中流動的清泉水。',
+    english: 'brook water / stream water',
+    example: '夏天時，清涼的溪水給人帶來無比的暢快感受。'
+  },
+  '溫風': {
+    pinyin: 'wēn fēng',
+    explanation: '和暖宜人的微風。',
+    english: 'warm breeze / gentle wind',
+    example: '春天的溫風輕撫過臉龐，讓人感到十分舒服放鬆。'
+  },
+  '暈皺': {
+    pinyin: 'yùn zhòu',
+    explanation: '水面上因微風吹拂而泛起層層細密漣漪。',
+    english: 'rippling / stirred with gentle ripples',
+    example: '一陣微風吹過平靜的池塘，水面上頓時暈皺起圈圈波紋。'
+  },
+  '山間': {
+    pinyin: 'shān jiān',
+    explanation: '群山之中的空間或區域。',
+    english: 'among the mountains / in the mountains',
+    example: '山間空氣格外清新，四周環繞著翠綠的樹木。'
+  },
+  '移動': {
+    pinyin: 'yí dòng',
+    explanation: '改變原有的位置而位移。',
+    english: 'to move / shift position',
+    example: '抬頭望向天空，可以看到白雲正緩緩向東邊移動。'
+  },
+  '暗綠': {
+    pinyin: 'àn lǜ',
+    explanation: '深沉濃郁的綠色。',
+    english: 'dark green / deep green',
+    example: '遠處茂密的山林在陰影下呈現出迷人的暗綠色調。'
+  },
+  '腳跡': {
+    pinyin: 'jiǎo jì',
+    explanation: '走過後留下的足跡痕跡。',
+    english: 'footprints / tracks / traces',
+    example: '雪地上留下了小鳥覓食後的一串串可愛腳跡。'
+  },
   '龜兔賽跑': {
     pinyin: 'guī tù sài pǎo',
     explanation: '經典的寓言故事，說明做事踏實、堅持到底才能獲得最後成功。',
