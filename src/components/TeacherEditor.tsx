@@ -6,6 +6,7 @@ import { WordDictionaryTable } from './teacher/WordDictionaryTable';
 import { AiAssistantPanel } from './teacher/AiAssistantPanel';
 import { Trash2, RotateCcw, Sparkles, BookOpen } from 'lucide-react';
 import { pinyinToZhuyin } from '../utils/pinyinToZhuyin';
+import { autoSegmentChineseText } from '../utils/chineseTokenizer';
 import { generateId } from '../services/storage';
 import { analyzeArticle, batchWordDetails, generateSingleWordDetail, generateQuiz } from '../services/aiService';
 
@@ -357,6 +358,19 @@ export const TeacherEditor: React.FC<TeacherEditorProps> = ({
     setSelectedWordIndex(null);
   };
 
+  // Quick Offline Auto Segmentation
+  const handleQuickAutoSegment = () => {
+    if (!content.trim()) {
+      alert('請先輸入課文全文內容！');
+      return;
+    }
+    const segmented = autoSegmentChineseText(content);
+    setWords(segmented);
+    const updated = buildCurrentArticle(segmented);
+    onSaveArticle(updated);
+    setAiMessage(`✨ 已成功依全文自動生成 ${segmented.length} 個分詞與標音！您可以在下方表格中自由編輯。`);
+  };
+
   const handleUpdateSingleWord = (index: number, updatedWord: SegmentedWord) => {
     const updated = [...words];
     updated[index] = updatedWord;
@@ -437,6 +451,7 @@ export const TeacherEditor: React.FC<TeacherEditorProps> = ({
           setAuthor={setAuthor}
           content={content}
           setContent={setContent}
+          onAutoSegment={handleQuickAutoSegment}
         />
 
         {/* 2. AI Assistant Control Panel */}

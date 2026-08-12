@@ -20,6 +20,7 @@ import { QuizModal } from './components/QuizModal';
 import { SettingsModal } from './components/SettingsModal';
 import { useFavorites } from './hooks/useFavorites';
 import { pinyinToZhuyin } from './utils/pinyinToZhuyin';
+import { autoSegmentChineseText } from './utils/chineseTokenizer';
 
 export default function App() {
   // 1. Application Mode: 'student' or 'teacher'
@@ -121,15 +122,18 @@ export default function App() {
 
   // Handle Add New Article in Teacher Mode
   const handleAddNewArticle = () => {
+    const defaultContent = '在美麗的大自然中，我們每天認真學習中文，快樂地閱讀與成長。';
+    const initialWords = autoSegmentChineseText(defaultContent);
     const newArticle: Article = {
       id: generateId('art'),
-      title: '新課文',
-      titlePinyin: 'xīn kè wén',
-      titleZhuyin: 'ㄒㄧㄣ ㄎㄜˋ ㄨㄣˊ',
+      title: '新自編課文',
+      titlePinyin: 'xīn zì biān kè wén',
+      titleZhuyin: 'ㄒㄧㄣ ㄗˋ ㄅㄧㄢ ㄎㄜˋ ㄨㄣˊ',
       level: '初級',
       category: '自訂課文',
-      content: '在此處輸入要閱讀與教學的繁體中文文本...',
-      words: [],
+      author: '授課教師',
+      content: defaultContent,
+      words: initialWords,
       createdAt: new Date().toISOString().split('T')[0],
       updatedAt: new Date().toISOString().split('T')[0],
     };

@@ -55,11 +55,45 @@
       ran:'ㄖㄢ', rang:'ㄖㄤ', rao:'ㄖㄠ', re:'ㄖㄜ', ren:'ㄖㄣ', reng:'ㄖㄥ', ri:'ㄖ', rong:'ㄖㄨㄥ', rou:'ㄖㄡ', ru:'ㄖㄨ', ruan:'ㄖㄨㄢ', rui:'ㄖㄨㄟ', run:'ㄖㄨㄣ', ruo:'ㄖㄨㄛ',
       sa:'ㄙㄚ', sai:'ㄙㄞ', san:'ㄙㄢ', sang:'ㄙㄤ', sao:'ㄙㄠ', se:'ㄙㄜ', sen:'ㄙㄣ', seng:'ㄙㄥ', sha:'ㄕㄚ', shai:'ㄕㄞ', shan:'ㄕㄢ', shang:'ㄕㄤ', shao:'ㄕㄠ', she:'ㄕㄜ', shei:'ㄕㄟ', shen:'ㄕㄣ', sheng:'ㄕㄥ', shi:'ㄕ', shou:'ㄕㄡ', shu:'ㄕㄨ', shua:'ㄕㄨㄚ', shuai:'ㄕㄨㄞ', shuan:'ㄕㄨㄢ', shuang:'ㄕㄨㄤ', shui:'ㄕㄨㄟ', shun:'ㄕㄨㄣ', shuo:'ㄕㄨㄛ', si:'ㄙ', song:'ㄙㄨㄥ', sou:'ㄙㄡ', su:'ㄙㄨ', suan:'ㄙㄨㄢ', sui:'ㄙㄨㄟ', sun:'ㄙㄨㄣ', suo:'ㄙㄨㄛ',
       ta:'ㄊㄚ', tai:'ㄊㄞ', tan:'ㄊㄢ', tang:'ㄊㄤ', tao:'ㄊㄠ', te:'ㄊㄜ', teng:'ㄊㄥ', ti:'ㄊㄧ', tian:'ㄊㄧㄢ', tiao:'ㄊㄧㄠ', tie:'ㄊㄧㄝ', ting:'ㄊㄧㄥ', tong:'ㄊㄨㄥ', tou:'ㄊㄡ', tu:'ㄊㄨ', tuan:'ㄊㄨㄢ', tui:'ㄊㄨㄟ', tun:'ㄊㄨㄣ', tuo:'ㄊㄨㄛ',
-      wa:'ㄨㄚ', wai:'ㄨㄞ', wan:'ㄨㄢ', wang:'ㄨㄤ', wei:'ㄨㄟ', wen:'ㄨㄣ', weng:'ㄨㄥ', wo:'ㄨㄛ', wu:'ㄨ',
+      wa:'ㄨㄚ', wai:'ㄨㄞ', run:'ㄖㄨㄣ', wan:'ㄨㄢ', wang:'ㄨㄤ', wei:'ㄨㄟ', wen:'ㄨㄣ', weng:'ㄨㄥ', wo:'ㄨㄛ', wu:'ㄨ',
       xi:'ㄒㄧ', xia:'ㄒㄧㄚ', xian:'ㄒㄧㄢ', xiang:'ㄒㄧㄤ', xiao:'ㄒㄧㄠ', xie:'ㄒㄧㄝ', xin:'ㄒㄧㄣ', xing:'ㄒㄧㄥ', xiong:'ㄒㄩㄥ', xiu:'ㄒㄧㄡ', xu:'ㄒㄩ', xuan:'ㄒㄩㄢ', xue:'ㄒㄩㄝ', xun:'ㄒㄩㄣ',
       ya:'ㄧㄚ', yan:'ㄧㄢ', yang:'ㄧㄤ', yao:'ㄧㄠ', ye:'ㄧㄝ', yi:'ㄧ', yin:'ㄧㄣ', ying:'ㄧㄥ', yo:'ㄧㄛ', yong:'ㄩㄥ', you:'ㄧㄡ', yu:'ㄩ', yuan:'ㄩㄢ', yue:'ㄩㄝ', yun:'ㄩㄣ',
       za:'ㄗㄚ', zai:'ㄗㄞ', zan:'ㄗㄢ', zang:'ㄗㄤ', zao:'ㄗㄠ', ze:'ㄗㄜ', zei:'ㄗㄟ', zen:'ㄗㄣ', zeng:'ㄗㄥ', zha:'ㄓㄚ', zhai:'ㄓㄞ', zhan:'ㄓㄢ', zhang:'ㄓㄤ', zhao:'ㄓㄠ', zhe:'ㄓㄜ', zhei:'ㄓㄟ', zhen:'ㄓㄣ', zheng:'ㄓㄥ', zhi:'ㄓ', zhong:'ㄓㄨㄥ', zhou:'ㄓㄡ', zhu:'ㄓㄨ', zhua:'ㄓㄨㄚ', zhuai:'ㄓㄨㄞ', zhuan:'ㄓㄨㄢ', zhuang:'ㄓㄨㄤ', zhui:'ㄓㄨㄟ', zhun:'ㄓㄨㄣ', zhuo:'ㄓㄨㄛ', zi:'ㄗ', zong:'ㄗㄨㄥ', zou:'ㄗㄡ', zu:'ㄗㄨ', zuan:'ㄗㄨㄢ', zui:'ㄗㄨㄟ', zun:'ㄗㄨㄣ', zuo:'ㄗㄨㄛ'
     };
+
+    const CHAR_PINYIN_MAP = {
+      的:'de', 一:'yī', 是:'shì', 不:'bù', 了:'le', 在:'zài', 人:'rén', 有:'yǒu', 我:'wǒ', 他:'tā', 這:'zhè',
+      個:'gè', 們:'men', 中:'zhōng', 來:'lái', 上:'shàng', 大:'dà', 為:'wèi', 和:'hé', 國:'guó', 地:'dì',
+      到:'dào', 以:'yǐ', 說:'shuō', 時:'shí', 要:'yào', 就:'jiù', 出:'chū', 會:'huì', 可:'kě', 也:'yě',
+      妳:'nǐ', 你:'nǐ', 對:'duì', 生:'shēng', 能:'néng', 而:'ér', 子:'zǐ', 那:'nà', 得:'de', 於:'yú',
+      著:'zhe', 下:'xià', 自:'zì', 之:'zhī', 年:'nián', 過:'guò', 發:'fā', 後:'hòu', 作:'zuò', 裡:'lǐ',
+      用:'yòng', 道:'dào', 行:'xíng', 所:'suǒ', 然:'rán', 家:'jiā', 種:'zhǒng', 事:'shì', 成:'chéng', 方:'fāng',
+      多:'duō', 經:'jīng', 麼:'me', 去:'qù', 法:'fǎ', 學:'xué', 如:'rú', 都:'dōu', 同:'tóng', 現:'xiàn',
+      當:'dāng', 沒:'méi', 動:'dòng', 面:'miàn', 起:'qǐ', 看:'kàn', 定:'dìng', 天:'tiān', 分:'fēn', 還:'hái',
+      進:'jìn', 好:'hǎo', 小:'xiǎo', 部:'bù', 其:'qí', 些:'xiē', 主:'zhǔ', 樣:'yàng', 理:'lǐ', 心:'xīn',
+      她:'tā', 本:'běn', 前:'qián', 開:'kāi', 但:'dàn', 因:'yīn', 只:'zhǐ', 從:'cóng', 想:'xiǎng', 實:'shí',
+      日:'rì', 軍:'jūn', 者:'zhě', 意:'yì', 無:'wú', 力:'lì', 它:'tā', 與:'yǔ', 長:'cháng', 把:'bǎ',
+      機:'jī', 十:'shí', 民:'mín', 第:'dì', 公:'gōng', 此:'cǐ', 已:'yǐ', 工:'gōng', 使:'shǐ', 情:'qíng',
+      明:'míng', 性:'xìng', 知:'zhī', 全:'quán', 三:'sān', 又:'yòu', 關:'guān', 點:'diǎn', 正:'zhèng', 重:'zhòng',
+      兔:'tù', 烏:'wū', 龜:'guī', 跑:'pǎo', 步:'bù', 快:'kuài', 慢:'màn', 比:'bǐ', 賽:'sài', 贏:'yíng',
+      輸:'shū', 睡:'shuì', 覺:'jiào', 樹:'shù', 終:'zhōng', 結:'jié', 果:'guǒ', 故:'gù', 告:'gào', 訴:'sù',
+      持:'chí', 續:'xù', 功:'gōng', 堅:'jiān', 課:'kè', 讀:'dú', 寫:'xiě', 字:'zì', 詞:'cí', 語:'yǔ',
+      音:'yīn', 注:'zhù', 拼:'pīn', 漢:'hàn', 華:'huá', 師:'shī', 教:'jiào', 愛:'ài', 朋:'péng', 友:'yǒu',
+      玩:'wán', 樂:'lè', 高:'gāo', 興:'xìng', 早:'zǎo', 晚:'wǎn', 吃:'chī', 飯:'fàn', 喝:'hē', 水:'shuǐ',
+      草:'cǎo', 花:'huā', 山:'shān', 海:'hǎi', 風:'fēng', 雨:'yǔ', 雪:'xuě', 晴:'qíng', 陰:'yīn', 鳥:'niǎo',
+      美:'měi', 麗:'lì', 習:'xí', 練:'liàn', 晨:'chén', 陽:'yáng', 光:'guāng', 飛:'fēi', 翔:'xiáng', 處:'chù'
+    };
+
+    const COMMON_WORDS = [
+      '有一天', '龜兔賽跑', '堅持到底', '就會成功', '跑得很快', '爬得很慢',
+      '兔子', '烏龜', '比賽', '跑步', '睡覺', '成功', '故事', '告訴', '雖然',
+      '但是', '最後', '終點', '贏得', '覺得', '自己', '一定', '樹下', '不停',
+      '我們', '他們', '她們', '朋友', '學校', '老師', '同學', '學生', '教室',
+      '課文', '中文', '華語', '漢語', '拼音', '注音', '閱讀', '寫字', '說話',
+      '喜歡', '高興', '快樂', '美麗', '可愛', '認真', '努力', '練習', '太陽',
+      '花草', '樹木', '動物', '公園', '森林', '大自然', '每天', '早上', '晚上',
+      '學習', '成長', '自編', '新課文'
+    ];
 
     function pinyinToZhuyin(str) {
       if (!str) return '';
@@ -80,6 +114,60 @@
         const zh = PINYIN_ZHUYIN_TABLE[base] || part;
         return tone === 5 ? `${zh}˙` : `${zh}${ZHUYIN_TONES[tone] || ''}`;
       }).join('');
+    }
+
+    // Built-in intelligent Chinese text tokenizer
+    function autoSegmentChinese(text) {
+      if (!text || !text.trim()) return [];
+      const punctuationRegex = /([，。！？、；：「」『』（）《》\n\r\t \-\.,!?]+)/g;
+      const rawParts = text.split(punctuationRegex).filter(Boolean);
+      const result = [];
+      let tokenIdx = 0;
+
+      for (const part of rawParts) {
+        if (punctuationRegex.test(part)) {
+          result.push({
+            id: 'p_' + Date.now() + '_' + tokenIdx++,
+            text: part,
+            isPunctuation: true
+          });
+          continue;
+        }
+
+        let i = 0;
+        while (i < part.length) {
+          let matchedWord = '';
+          for (let len = 4; len >= 2; len--) {
+            if (i + len <= part.length) {
+              const sub = part.substring(i, i + len);
+              if (COMMON_WORDS.includes(sub)) {
+                matchedWord = sub;
+                break;
+              }
+            }
+          }
+          if (!matchedWord) {
+            matchedWord = part[i];
+          }
+
+          const charPinyins = matchedWord.split('').map(c => CHAR_PINYIN_MAP[c] || '');
+          const pinyin = charPinyins.join(' ').trim();
+
+          result.push({
+            id: 'w_' + Date.now() + '_' + tokenIdx++,
+            text: matchedWord,
+            pinyin: pinyin,
+            explanation: '',
+            english: '',
+            example: '',
+            examplePinyin: '',
+            isPunctuation: false
+          });
+
+          i += matchedWord.length;
+        }
+      }
+      return result;
     }
 
     const INITIAL_ARTICLES = [
@@ -142,10 +230,12 @@
     function App() {
       const [mode, setMode] = useState('student'); // 'student' | 'teacher'
       const [articles, setArticles] = useState(() => {
-        const saved = localStorage.getItem('zh_reading_articles_preview');
+        const saved = localStorage.getItem('zh_reading_articles_v3');
         return saved ? JSON.parse(saved) : INITIAL_ARTICLES;
       });
-      const [activeArticleId, setActiveArticleId] = useState(() => articles[0]?.id || 'art-1');
+      const [activeArticleId, setActiveArticleId] = useState(() => {
+        return articles[0]?.id || 'art-1';
+      });
       const [phoneticMode, setPhoneticMode] = useState('zhuyin'); // 'zhuyin' | 'pinyin' | 'none'
       const [fontSize, setFontSize] = useState('large');
       const [isPlaying, setIsPlaying] = useState(false);
@@ -171,12 +261,13 @@
       const [flashcardFlipped, setFlashcardFlipped] = useState(false);
       const [flashcardIndex, setFlashcardIndex] = useState(0);
 
-      // Save to localStorage
+      // Auto-save articles to localStorage on change
       useEffect(() => {
-        localStorage.setItem('zh_reading_articles_preview', JSON.stringify(articles));
+        localStorage.setItem('zh_reading_articles_v3', JSON.stringify(articles));
       }, [articles]);
 
-      const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0];
+      // Always retrieve the latest active article object
+      const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0] || INITIAL_ARTICLES[0];
 
       // Update current active article helper
       const updateActiveArticle = (updatedFields) => {
@@ -186,53 +277,63 @@
       };
 
       // Show Save Toast
-      const triggerSaveSuccess = (message = '✨ 已確定儲存文章修改！') => {
+      const triggerSaveSuccess = (message = '✨ 已確定儲存！') => {
         setSaveToast(message);
-        setTimeout(() => setSaveToast(false), 3000);
+        setTimeout(() => setSaveToast(false), 3500);
       };
 
-      // Add New Article
+      // Auto Segment Full Text Handler
+      const handleAutoSegmentText = () => {
+        if (!activeArticle.content || !activeArticle.content.trim()) {
+          alert('請先在課文內容框中輸入繁體中文文本！');
+          return;
+        }
+        const segmented = autoSegmentChinese(activeArticle.content);
+        updateActiveArticle({ words: segmented });
+        triggerSaveSuccess(`⚡ 已依全文自動產生 ${segmented.length} 個分詞與標音！可在下方表格自由修改。`);
+      };
+
+      // Add New Article in Teacher Mode
       const handleAddNewArticle = () => {
         const newId = 'art-' + Date.now();
+        const defaultContent = '在美麗的大自然中，我們每天認真學習中文，快樂地閱讀與成長。';
+        const initialWords = autoSegmentChinese(defaultContent);
+        
         const newArt = {
           id: newId,
-          title: '新課文',
-          titlePinyin: 'xīn kè wén',
+          title: '新自編課文',
+          titlePinyin: 'xīn zì biān kè wén',
           level: '初級',
-          category: '自訂課文',
-          author: '自編',
-          content: '在此處輸入要閱讀與教學的繁體中文課文內容...',
-          words: [
-            { id: 'nw1', text: '在', pinyin: 'zài', explanation: '表示時間、處所等。', english: 'at / in' },
-            { id: 'nw2', text: '此處', pinyin: 'cǐ chù', explanation: '這個地方。', english: 'here / this place' },
-            { id: 'nw3', text: '輸入', pinyin: 'shū rù', explanation: '將文字資料鍵入。', english: 'to input / enter' },
-            { id: 'nw4', text: '中文', pinyin: 'zhōng wén', explanation: '漢語的語言文字。', english: 'Chinese language' }
-          ],
+          category: '自訂教材',
+          author: '授課教師',
+          content: defaultContent,
+          words: initialWords,
           quiz: {
             questions: [
               { question: '本篇課文的主題是什麼？', options: ['自訂課文練習', '歷史故事', '自然科學', '數學計算'], correctIndex: 0, explanation: '本篇為教師新增的自訂閱讀課文。' }
             ]
           }
         };
-        setArticles([newArt, ...articles]);
+
+        const newArticlesList = [newArt, ...articles];
+        setArticles(newArticlesList);
         setActiveArticleId(newId);
         setMode('teacher');
         setIsArticleListOpen(false);
-        triggerSaveSuccess('✨ 已成功新增課文！請在下方編輯標題、內容與詞語，完成後點擊「確定儲存」。');
+        triggerSaveSuccess('✨ 已成功新增課文！已自動完成全文分詞與標音，您可直接編輯或點擊「確定」。');
       };
 
       // Explicit Confirm & Save Button Action
       const handleConfirmSaveArticle = () => {
-        // Save current article to localStorage
-        localStorage.setItem('zh_reading_articles_preview', JSON.stringify(articles));
-        triggerSaveSuccess('✓ 確定儲存成功！文章、詞庫與拼音設定均已保存。');
+        localStorage.setItem('zh_reading_articles_v3', JSON.stringify(articles));
+        triggerSaveSuccess('✓ 確定儲存成功！課文、詞庫與標音已同步保存。');
       };
 
       // Save & View in Student Mode
       const handleSaveAndPreviewStudent = () => {
-        localStorage.setItem('zh_reading_articles_preview', JSON.stringify(articles));
+        localStorage.setItem('zh_reading_articles_v3', JSON.stringify(articles));
         setMode('student');
-        triggerSaveSuccess('✓ 已儲存！已為您切換至「學生閱讀模式」進行課文預覽與發音。');
+        triggerSaveSuccess('✓ 已儲存！已為您切換至「學生閱讀模式」檢視新文章。');
       };
 
       // Delete Article
@@ -277,7 +378,7 @@
         const newTokens = chars.map((c, i) => ({
           id: 'sp_' + Date.now() + '_' + i,
           text: c,
-          pinyin: pinyins[i] || '',
+          pinyin: pinyins[i] || CHAR_PINYIN_MAP[c] || '',
           explanation: i === 0 ? cur.explanation : '',
           english: i === 0 ? cur.english : '',
           isPunctuation: false
@@ -338,7 +439,7 @@
       const titleZhuyin = pinyinToZhuyin(activeArticle.titlePinyin || '');
 
       return (
-        <div className="min-h-screen bg-stone-100 text-stone-900 flex flex-col font-sans relative pb-20">
+        <div className="min-h-screen bg-stone-100 text-stone-900 flex flex-col font-sans relative pb-24">
           {/* Save Toast Notification */}
           {saveToast && (
             <div className="fixed top-20 right-6 z-50 bg-emerald-700 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-bold animate-in fade-in slide-in-from-top-4">
@@ -361,7 +462,7 @@
                     </span>
                   </div>
                   <p className="text-[11px] text-stone-400">
-                    {mode === 'student' ? '學生互動閱讀模式' : '教師教學後台（修改文章、編輯詞語、拼音、注音與例句）'}
+                    {mode === 'student' ? `學生閱讀模式：正在閱讀《${activeArticle.title}》` : `教師管理後台：正在編輯《${activeArticle.title}》`}
                   </p>
                 </div>
               </div>
@@ -371,10 +472,10 @@
                 {/* Switch / Add Article Button */}
                 <button
                   onClick={() => setIsArticleListOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs border border-stone-700 transition flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs border border-stone-700 transition flex items-center gap-1.5"
                 >
                   <span>📁 {activeArticle.title}</span>
-                  <span className="text-[10px] bg-stone-900 px-1.5 py-0.5 rounded text-stone-400">切換文章</span>
+                  <span className="text-[10px] bg-stone-900 px-1.5 py-0.5 rounded text-amber-300">切換/選擇課文</span>
                 </button>
 
                 {mode === 'teacher' && (
@@ -545,40 +646,46 @@
                 </div>
 
                 <div className="flex flex-wrap items-end gap-y-6 gap-x-2 sm:gap-x-3 font-serif select-none">
-                  {activeArticle.words.map((word, idx) => {
-                    if (word.isPunctuation) {
-                      return <span key={idx} className={`${getFontSizeClass()} text-stone-700 font-sans`}>{word.text}</span>;
-                    }
+                  {(!activeArticle.words || activeArticle.words.length === 0) ? (
+                    <div className="text-stone-400 py-12 text-center w-full">
+                      本篇課文尚未進行分詞。請切換至「教師模式」點擊「⚡ 立即依全文自動分詞與標音」即可呈現！
+                    </div>
+                  ) : (
+                    activeArticle.words.map((word, idx) => {
+                      if (word.isPunctuation) {
+                        return <span key={idx} className={`${getFontSizeClass()} text-stone-700 font-sans`}>{word.text}</span>;
+                      }
 
-                    const zhuyin = pinyinToZhuyin(word.pinyin || '');
-                    const phonetic = phoneticMode === 'zhuyin' ? zhuyin : word.pinyin;
-                    const isFav = favorites.some(f => f.text === word.text);
+                      const zhuyin = pinyinToZhuyin(word.pinyin || '');
+                      const phonetic = phoneticMode === 'zhuyin' ? zhuyin : word.pinyin;
+                      const isFav = favorites.some(f => f.text === word.text);
 
-                    return (
-                      <button
-                        key={idx}
-                        onClick={() => { setSelectedWord(word); setIsWordModalOpen(true); }}
-                        className="group relative inline-flex flex-col items-center justify-end px-2 py-1 rounded-2xl hover:bg-emerald-100/90 text-stone-900 transition active:scale-95"
-                      >
-                        {phoneticMode !== 'none' && (
-                          <span className="text-xs sm:text-sm font-mono font-semibold text-emerald-700 mb-0.5">
-                            {phonetic || ' '}
-                          </span>
-                        )}
-                        <span className={`${getFontSizeClass()} font-bold tracking-wide`}>
-                          {word.text}
-                        </span>
-                        <span
-                          onClick={(e) => { e.stopPropagation(); toggleFavorite(word); }}
-                          className={`absolute -top-2 -right-2 p-1 rounded-full bg-white shadow border border-stone-200 text-xs transition ${
-                            isFav ? 'opacity-100 text-amber-500' : 'opacity-0 group-hover:opacity-100 text-stone-300 hover:text-amber-500'
-                          }`}
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => { setSelectedWord(word); setIsWordModalOpen(true); }}
+                          className="group relative inline-flex flex-col items-center justify-end px-2 py-1 rounded-2xl hover:bg-emerald-100/90 text-stone-900 transition active:scale-95"
                         >
-                          ★
-                        </span>
-                      </button>
-                    );
-                  })}
+                          {phoneticMode !== 'none' && (
+                            <span className="text-xs sm:text-sm font-mono font-semibold text-emerald-700 mb-0.5">
+                              {phonetic || ' '}
+                            </span>
+                          )}
+                          <span className={`${getFontSizeClass()} font-bold tracking-wide`}>
+                            {word.text}
+                          </span>
+                          <span
+                            onClick={(e) => { e.stopPropagation(); toggleFavorite(word); }}
+                            className={`absolute -top-2 -right-2 p-1 rounded-full bg-white shadow border border-stone-200 text-xs transition ${
+                              isFav ? 'opacity-100 text-amber-500' : 'opacity-0 group-hover:opacity-100 text-stone-300 hover:text-amber-500'
+                            }`}
+                          >
+                            ★
+                          </span>
+                        </button>
+                      );
+                    })
+                  )}
                 </div>
               </div>
             </main>
@@ -620,16 +727,25 @@
 
               {/* 1. Article Meta Form */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
-                <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
                   <h3 className="text-base font-bold font-serif text-stone-900 flex items-center gap-2">
                     <span>📄 文章基本資料與原文編輯</span>
                   </h3>
-                  <button
-                    onClick={handleConfirmSaveArticle}
-                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
-                  >
-                    <span>✓ 確定儲存此段內容</span>
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleAutoSegmentText}
+                      className="px-3.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1"
+                    >
+                      <span>⚡ 立即依全文自動分詞與標音</span>
+                    </button>
+                    <button
+                      onClick={handleConfirmSaveArticle}
+                      className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                    >
+                      <span>✓ 確定儲存</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -643,7 +759,7 @@
                     />
                   </div>
                   <div className="sm:col-span-2 space-y-1">
-                    <label className="font-bold text-stone-700">標題拼音 (含聲調，如 guī tù sài pǎo)</label>
+                    <label className="font-bold text-stone-700">標題拼音 (含聲調，如 xīn kè wén)</label>
                     <input
                       type="text"
                       value={activeArticle.titlePinyin}
@@ -684,12 +800,16 @@
                   </div>
                 </div>
 
-                <div className="space-y-1 pt-2">
-                  <label className="font-bold text-stone-700 text-xs">課文全文內容</label>
+                <div className="space-y-1.5 pt-2">
+                  <div className="flex items-center justify-between">
+                    <label className="font-bold text-stone-700 text-xs">課文全文內容（請輸入繁體中文）</label>
+                    <span className="text-xs text-stone-400">字數：{activeArticle.content.replace(/\s+/g, '').length} 字</span>
+                  </div>
                   <textarea
                     rows={4}
                     value={activeArticle.content}
                     onChange={(e) => updateActiveArticle({ content: e.target.value })}
+                    placeholder="在此輸入繁體中文課文，輸入完後點擊上方「⚡ 立即依全文自動分詞與標音」即可產生詞庫..."
                     className="w-full p-3.5 border rounded-2xl font-serif text-sm leading-relaxed"
                   />
                 </div>
@@ -867,8 +987,8 @@
                               <div className="text-emerald-700 font-semibold">{word.pinyin || '-'}</div>
                               <div className="text-[11px] text-stone-500">{zhuyin}</div>
                             </td>
-                            <td className="py-3 px-3 text-stone-700">{word.explanation || <span className="text-stone-300">尚未填寫</span>}</td>
-                            <td className="py-3 px-3 text-stone-600 italic">{word.english || <span className="text-stone-300">尚未填寫</span>}</td>
+                            <td className="py-3 px-3 text-stone-700">{word.explanation || <span className="text-stone-300">點擊編輯填寫</span>}</td>
+                            <td className="py-3 px-3 text-stone-600 italic">{word.english || <span className="text-stone-300">點擊編輯填寫</span>}</td>
                             <td className="py-3 px-3 text-stone-800 font-serif">
                               {word.example ? (
                                 <div>
@@ -916,7 +1036,7 @@
             </main>
           )}
 
-          {/* Article List / Switcher Modal */}
+          {/* Article List / Switcher Modal (Both Student & Teacher) */}
           {isArticleListOpen && (
             <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur flex items-center justify-center p-4">
               <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 border border-stone-200 max-h-[85vh] flex flex-col">
@@ -925,12 +1045,12 @@
                   <button onClick={() => setIsArticleListOpen(false)} className="text-stone-400 hover:text-stone-900">✕</button>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-xs text-stone-500">共有 {articles.length} 篇課文</span>
+                  <span className="text-xs text-stone-500">共有 {articles.length} 篇課文（點擊即可切換閱讀）</span>
                   <button
                     onClick={handleAddNewArticle}
                     className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow"
                   >
-                    ➕ 新增文章
+                    ➕ 新增課文
                   </button>
                 </div>
                 <div className="overflow-y-auto flex-1 space-y-2">
@@ -939,7 +1059,7 @@
                       key={art.id}
                       onClick={() => { setActiveArticleId(art.id); setIsArticleListOpen(false); }}
                       className={`p-3.5 rounded-2xl border cursor-pointer flex items-center justify-between transition ${
-                        art.id === activeArticleId ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-300' : 'bg-white hover:bg-stone-50'
+                        art.id === activeArticle.id ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-300' : 'bg-white hover:bg-stone-50'
                       }`}
                     >
                       <div>
@@ -950,7 +1070,7 @@
                         <div className="font-bold font-serif text-stone-900">{art.title}</div>
                         <div className="text-xs text-stone-400 font-mono">{art.titlePinyin}</div>
                       </div>
-                      {articles.length > 1 && (
+                      {articles.length > 1 && mode === 'teacher' && (
                         <button
                           onClick={(e) => { e.stopPropagation(); handleDeleteArticle(art.id); }}
                           className="text-stone-300 hover:text-rose-600 p-1 text-xs"
@@ -973,7 +1093,7 @@
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg inline-block mb-1">
-                      注音: {pinyinToZhuyin(selectedWord.pinyin || '')} | 拼音: {selectedWord.pinyin}
+                      注音: {pinyinToZhuyin(selectedWord.pinyin || '')} | 拼音: {selectedWord.pinyin || '無'}
                     </div>
                     <h3 className="text-4xl font-extrabold font-serif text-stone-900">{selectedWord.text}</h3>
                   </div>
@@ -983,11 +1103,11 @@
                 <div className="space-y-3 pt-2 border-t border-stone-100 text-sm">
                   <div>
                     <span className="text-xs font-bold text-stone-400">英文翻譯</span>
-                    <div className="text-stone-800 font-semibold">{selectedWord.english || '無'}</div>
+                    <div className="text-stone-800 font-semibold">{selectedWord.english || '尚未填寫'}</div>
                   </div>
                   <div>
                     <span className="text-xs font-bold text-stone-400">繁體中文解釋</span>
-                    <div className="text-stone-700 font-serif bg-stone-50 p-3 rounded-2xl border border-stone-100">{selectedWord.explanation || '無'}</div>
+                    <div className="text-stone-700 font-serif bg-stone-50 p-3 rounded-2xl border border-stone-100">{selectedWord.explanation || '尚未填寫'}</div>
                   </div>
                   {selectedWord.example && (
                     <div>
@@ -1052,8 +1172,8 @@
                           </div>
                         ) : (
                           <div className="text-left space-y-2">
-                            <div className="font-bold text-stone-900">{favorites[flashcardIndex].text} ({favorites[flashcardIndex].english})</div>
-                            <div className="text-xs text-stone-600">{favorites[flashcardIndex].explanation}</div>
+                            <div className="font-bold text-stone-900">{favorites[flashcardIndex].text} ({favorites[flashcardIndex].english || '無翻譯'})</div>
+                            <div className="text-xs text-stone-600">{favorites[flashcardIndex].explanation || '無中文解釋'}</div>
                           </div>
                         )}
                       </div>
