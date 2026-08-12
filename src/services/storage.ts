@@ -12,14 +12,13 @@ export function generateId(prefix: string = 'id'): string {
   return `${prefix}-${Date.now().toString(36)}-${idCounter}-${Math.random().toString(36).substring(2, 7)}`;
 }
 
-// Ensure every word has Zhuyin computed if missing
+// Ensure every word has Zhuyin freshly computed from standard engine
 export function enrichArticleWithZhuyin(article: Article): Article {
-  const titleZhuyin = article.titleZhuyin || pinyinToZhuyin(article.titlePinyin || '');
+  const titleZhuyin = pinyinToZhuyin(article.titlePinyin || '');
   const enrichedWords = (article.words || []).map((w, idx) => ({
     ...w,
     id: w.id || generateId(`w${idx}`),
-    zhuyin: w.zhuyin || (w.pinyin ? pinyinToZhuyin(w.pinyin) : ''),
-    exampleZhuyin: w.exampleZhuyin || (w.examplePinyin ? pinyinToZhuyin(w.examplePinyin) : ''),
+    zhuyin: pinyinToZhuyin(w.pinyin || ''),
   }));
 
   return {

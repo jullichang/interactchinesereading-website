@@ -295,11 +295,11 @@ export const SAMPLE_ARTICLES: Article[] = [
       {
         id: 'w31',
         text: '贏得了',
-        pinyin: 'yíng dé le',
+        pinyin: 'yíng de le',
         explanation: '在比賽或競爭中獲得勝利或好感。',
         english: 'won / earned',
         example: '這支球隊贏得了冠軍獎盃。',
-        examplePinyin: 'zhè zhī qiú duì yíng dé le guàn jūn jiǎng bēi.'
+        examplePinyin: 'zhè zhī qiú duì yíng de le guàn jūn jiǎng bēi.'
       },
       {
         id: 'w32',
@@ -314,11 +314,11 @@ export const SAMPLE_ARTICLES: Article[] = [
       {
         id: 'w33',
         text: '這個故事',
-        pinyin: 'zhè gē gù shì',
+        pinyin: 'zhè ge gù shì',
         explanation: '指正在講述或閱讀的這段故事情節。',
         english: 'this story',
         example: '這個故事給我們帶來深刻的啟發。',
-        examplePinyin: 'zhè gē gù shì gěi wǒ men dài lái shēn kè de qǐ fā.'
+        examplePinyin: 'zhè ge gù shì gěi wǒ men dài lái shēn kè de qǐ fā.'
       },
       {
         id: 'w34',

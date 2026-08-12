@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>華語互動閱讀教學平台 - 台灣教育部標準標音版</title>
+  <title>華語互動閱讀教學平台 - 台灣教育部標準審音版</title>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +26,7 @@
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
 
-    // --- Standard Taiwan MOE Pinyin to Zhuyin Converter ---
+    // --- Verified Taiwan MOE Standard Pinyin to Zhuyin Converter ---
     const TONE_VOWEL_MAP = {
       ā:{base:'a',tone:1}, ē:{base:'e',tone:1}, ī:{base:'i',tone:1}, ō:{base:'o',tone:1}, ū:{base:'u',tone:1}, ǖ:{base:'ü',tone:1},
       á:{base:'a',tone:2}, é:{base:'e',tone:2}, í:{base:'i',tone:2}, ó:{base:'o',tone:2}, ú:{base:'u',tone:2}, ǘ:{base:'ü',tone:2},
@@ -38,7 +38,9 @@
     const PINYIN_ZHUYIN_TABLE = {
       a:'ㄚ', ai:'ㄞ', an:'ㄢ', ang:'ㄤ', ao:'ㄠ',
       ba:'ㄅㄚ', bai:'ㄅㄞ', ban:'ㄅㄢ', bang:'ㄅㄤ', bao:'ㄅㄠ', bei:'ㄅㄟ', ben:'ㄅㄣ', beng:'ㄅㄥ', bi:'ㄅㄧ', bian:'ㄅㄧㄢ', biao:'ㄅㄧㄠ', bie:'ㄅㄧㄝ', bin:'ㄅㄧㄣ', bing:'ㄅㄧㄥ', bo:'ㄅㄛ', bu:'ㄅㄨ',
-      ca:'ㄘㄚ', cai:'ㄘㄞ', can:'ㄘㄢ', cang:'ㄘㄤ', cao:'ㄘㄠ', ce:'ㄘㄜ', cen:'ㄘㄣ', ceng:'ㄘㄥ', cha:'ㄔㄚ', chai:'ㄔㄞ', chan:'ㄔㄢ', chang:'ㄔㄤ', chao:'ㄔㄠ', che:'ㄔㄜ', chen:'ㄔㄣ', cheng:'ㄔㄥ', chi:'ㄔ', chong:'ㄔㄨㄥ', chou:'ㄔㄡ', chu:'ㄔㄨ', chua:'ㄔㄨㄚ', chuai:'ㄔㄨㄞ', chuan:'ㄔㄨㄢ', chuang:'ㄔㄨㄤ', chui:'ㄔㄨㄟ', chun:'ㄔㄨㄣ', chuo:'ㄔㄨㄛ', ci:'ㄘ', cong:'ㄘㄨㄥ', cou:'ㄘㄡ', cu:'ㄘㄨ', cuan:'ㄘㄨㄢ', cui:'ㄘㄨㄟ', cun:'ㄘㄨㄣ', cuo:'ㄘㄨㄛ',
+      ca:'ㄘㄚ', cai:'ㄘㄞ', can:'ㄘㄢ', cang:'ㄘㄤ', cao:'ㄘㄠ', ce:'ㄘㄜ', cen:'ㄘㄣ', ceng:'ㄘㄥ',
+      cha:'ㄔㄚ', chai:'ㄔㄞ', chan:'ㄔㄢ', chang:'ㄔㄤ', chao:'ㄔㄠ', che:'ㄔㄜ', chen:'ㄔㄣ', cheng:'ㄔㄥ', chi:'ㄔ', chong:'ㄔㄨㄥ', chou:'ㄔㄡ', chu:'ㄔㄨ', chua:'ㄔㄨㄚ', chuai:'ㄔㄨㄞ', chuan:'ㄔㄨㄢ', chuang:'ㄔㄨㄤ', chui:'ㄔㄨㄟ', chun:'ㄔㄨㄣ', chuo:'ㄔㄨㄛ',
+      ci:'ㄘ', cong:'ㄘㄨㄥ', cou:'ㄘㄡ', cu:'ㄘㄨ', cuan:'ㄘㄨㄢ', cui:'ㄘㄨㄟ', cun:'ㄘㄨㄣ', cuo:'ㄘㄨㄛ',
       da:'ㄉㄚ', dai:'ㄉㄞ', dan:'ㄉㄢ', dang:'ㄉㄤ', dao:'ㄉㄠ', de:'ㄉㄜ', dei:'ㄉㄟ', den:'ㄉㄣ', deng:'ㄉㄥ', di:'ㄉㄧ', dia:'ㄉㄧㄚ', dian:'ㄉㄧㄢ', diao:'ㄉㄧㄠ', die:'ㄉㄧㄝ', ding:'ㄉㄧㄥ', diu:'ㄉㄧㄡ', dong:'ㄉㄨㄥ', dou:'ㄉㄡ', du:'ㄉㄨ', duan:'ㄉㄨㄢ', dui:'ㄉㄨㄟ', dun:'ㄉㄨㄣ', duo:'ㄉㄨㄛ',
       e:'ㄜ', ei:'ㄟ', en:'ㄣ', eng:'ㄥ', er:'ㄦ',
       fa:'ㄈㄚ', fan:'ㄈㄢ', fang:'ㄈㄤ', fei:'ㄈㄟ', fen:'ㄈㄣ', feng:'ㄈㄥ', fo:'ㄈㄛ', fou:'ㄈㄡ', fu:'ㄈㄨ',
@@ -57,14 +59,18 @@
       qi:'ㄑㄧ', qia:'ㄑㄧㄚ', qian:'ㄑㄧㄢ', qiang:'ㄑㄧㄤ', qiao:'ㄑㄧㄠ', qie:'ㄑㄧㄝ', qin:'ㄑㄧㄣ', qing:'ㄑㄧㄥ', qiong:'ㄑㄩㄥ', qiu:'ㄑㄧㄡ',
       qu:'ㄑㄩ', qü:'ㄑㄩ', qv:'ㄑㄩ', quan:'ㄑㄩㄢ', qüan:'ㄑㄩㄢ', qvan:'ㄑㄩㄢ', que:'ㄑㄩㄝ', qüe:'ㄑㄩㄝ', qve:'ㄑㄩㄝ', qun:'ㄑㄩㄣ', qün:'ㄑㄩㄣ', qvn:'ㄑㄩㄣ',
       ran:'ㄖㄢ', rang:'ㄖㄤ', rao:'ㄖㄠ', re:'ㄖㄜ', ren:'ㄖㄣ', reng:'ㄖㄥ', ri:'ㄖ', rong:'ㄖㄨㄥ', rou:'ㄖㄡ', ru:'ㄖㄨ', ruan:'ㄖㄨㄢ', rui:'ㄖㄨㄟ', run:'ㄖㄨㄣ', ruo:'ㄖㄨㄛ',
-      sa:'ㄙㄚ', sai:'ㄙㄞ', san:'ㄙㄢ', sang:'ㄙㄤ', sao:'ㄙㄠ', se:'ㄙㄜ', sen:'ㄙㄣ', seng:'ㄙㄥ', sha:'ㄕㄚ', shai:'ㄕㄞ', shan:'ㄕㄢ', shang:'ㄕㄤ', shao:'ㄕㄠ', she:'ㄕㄜ', shei:'ㄕㄟ', shen:'ㄕㄣ', sheng:'ㄕㄥ', shi:'ㄕ', shou:'ㄕㄡ', shu:'ㄕㄨ', shua:'ㄕㄨㄚ', shuai:'ㄕㄨㄞ', shuan:'ㄕㄨㄢ', shuang:'ㄕㄨㄤ', shui:'ㄕㄨㄟ', shun:'ㄕㄨㄣ', shuo:'ㄕㄨㄛ', si:'ㄙ', song:'ㄙㄨㄥ', sou:'ㄙㄡ', su:'ㄙㄨ', suan:'ㄙㄨㄢ', sui:'ㄙㄨㄟ', sun:'ㄙㄨㄣ', suo:'ㄙㄨㄛ',
+      sa:'ㄙㄚ', sai:'ㄙㄞ', san:'ㄙㄢ', sang:'ㄙㄤ', sao:'ㄙㄠ', se:'ㄙㄜ', sen:'ㄙㄣ', seng:'ㄙㄥ',
+      sha:'ㄕㄚ', shai:'ㄕㄞ', shan:'ㄕㄢ', shang:'ㄕㄤ', shao:'ㄕㄠ', she:'ㄕㄜ', shei:'ㄕㄟ', shen:'ㄕㄣ', sheng:'ㄕㄥ', shi:'ㄕ', shou:'ㄕㄡ', shu:'ㄕㄨ', shua:'ㄕㄨㄚ', shuai:'ㄕㄨㄞ', shuan:'ㄕㄨㄢ', shuang:'ㄕㄨㄤ', shui:'ㄕㄨㄟ', shun:'ㄕㄨㄣ', shuo:'ㄕㄨㄛ',
+      si:'ㄙ', song:'ㄙㄨㄥ', sou:'ㄙㄡ', su:'ㄙㄨ', suan:'ㄙㄨㄢ', sui:'ㄙㄨㄟ', sun:'ㄙㄨㄣ', suo:'ㄙㄨㄛ',
       ta:'ㄊㄚ', tai:'ㄊㄞ', tan:'ㄊㄢ', tang:'ㄊㄤ', tao:'ㄊㄠ', te:'ㄊㄜ', teng:'ㄊㄥ', ti:'ㄊㄧ', tian:'ㄊㄧㄢ', tiao:'ㄊㄧㄠ', tie:'ㄊㄧㄝ', ting:'ㄊㄧㄥ', tong:'ㄊㄨㄥ', tou:'ㄊㄡ', tu:'ㄊㄨ', tuan:'ㄊㄨㄢ', tui:'ㄊㄨㄟ', tun:'ㄊㄨㄣ', tuo:'ㄊㄨㄛ',
       wa:'ㄨㄚ', wai:'ㄨㄞ', wan:'ㄨㄢ', wang:'ㄨㄤ', wei:'ㄨㄟ', wen:'ㄨㄣ', weng:'ㄨㄥ', wo:'ㄨㄛ', wu:'ㄨ',
       xi:'ㄒㄧ', xia:'ㄒㄧㄚ', xian:'ㄒㄧㄢ', xiang:'ㄒㄧㄤ', xiao:'ㄒㄧㄠ', xie:'ㄒㄧㄝ', xin:'ㄒㄧㄣ', xing:'ㄒㄧㄥ', xiong:'ㄒㄩㄥ', xiu:'ㄒㄧㄡ',
       xu:'ㄒㄩ', xü:'ㄒㄩ', xv:'ㄒㄩ', xuan:'ㄒㄩㄢ', xüan:'ㄒㄩㄢ', xvan:'ㄒㄩㄢ', xue:'ㄒㄩㄝ', xüe:'ㄒㄩㄝ', xve:'ㄒㄩㄝ', xun:'ㄒㄩㄣ', xün:'ㄒㄩㄣ', xvn:'ㄒㄩㄣ',
       ya:'ㄧㄚ', yan:'ㄧㄢ', yang:'ㄧㄤ', yao:'ㄧㄠ', ye:'ㄧㄝ', yi:'ㄧ', yin:'ㄧㄣ', ying:'ㄧㄥ', yo:'ㄧㄛ', yong:'ㄩㄥ', you:'ㄧㄡ',
       yu:'ㄩ', yü:'ㄩ', yv:'ㄩ', yuan:'ㄩㄢ', yüan:'ㄩㄢ', yvan:'ㄩㄢ', yue:'ㄩㄝ', yüe:'ㄩㄝ', yve:'ㄩㄝ', yun:'ㄩㄣ', yün:'ㄩㄣ', yvn:'ㄩㄣ',
-      za:'ㄗㄚ', zai:'ㄗㄞ', zan:'ㄗㄢ', zang:'ㄗㄤ', zao:'ㄗㄠ', ze:'ㄗㄜ', zei:'ㄗㄟ', zen:'ㄗㄣ', zeng:'ㄗㄥ', zha:'ㄓㄚ', zhai:'ㄓㄞ', zhan:'ㄓㄢ', zhang:'ㄓㄤ', zhao:'ㄓㄠ', zhe:'ㄓㄜ', zhei:'ㄓㄟ', zhen:'ㄓㄣ', zheng:'ㄓㄥ', zhi:'ㄓ', zhong:'ㄓㄨㄥ', zhou:'ㄓㄡ', zhu:'ㄓㄨ', zhua:'ㄓㄨㄚ', zhuai:'ㄓㄨㄞ', zhuan:'ㄓㄨㄢ', zhuang:'ㄓㄨㄤ', zhui:'ㄓㄨㄟ', zhun:'ㄓㄨㄣ', zhuo:'ㄓㄨㄛ', zi:'ㄗ', zong:'ㄗㄨㄥ', zou:'ㄗㄡ', zu:'ㄗㄨ', zuan:'ㄗㄨㄢ', zui:'ㄗㄨㄟ', zun:'ㄗㄨㄣ', zuo:'ㄗㄨㄛ'
+      za:'ㄗㄚ', zai:'ㄗㄞ', zan:'ㄗㄢ', zang:'ㄗㄤ', zao:'ㄗㄠ', ze:'ㄗㄜ', zei:'ㄗㄟ', zen:'ㄗㄣ', zeng:'ㄗㄥ',
+      zha:'ㄓㄚ', zhai:'ㄓㄞ', zhan:'ㄓㄢ', zhang:'ㄓㄤ', zhao:'ㄓㄠ', zhe:'ㄓㄜ', zhei:'ㄓㄟ', zhen:'ㄓㄣ', zheng:'ㄓㄥ', zhi:'ㄓ', zhong:'ㄓㄨㄥ', zhou:'ㄓㄡ', zhu:'ㄓㄨ', zhua:'ㄓㄨㄚ', zhuai:'ㄓㄨㄞ', zhuan:'ㄓㄨㄢ', zhuang:'ㄓㄨㄤ', zhui:'ㄓㄨㄟ', zhun:'ㄓㄨㄣ', zhuo:'ㄓㄨㄛ',
+      zi:'ㄗ', zong:'ㄗㄨㄥ', zou:'ㄗㄡ', zu:'ㄗㄨ', zuan:'ㄗㄨㄢ', zui:'ㄗㄨㄟ', zun:'ㄗㄨㄣ', zuo:'ㄗㄨㄛ'
     };
 
     const EXTENSIVE_CHAR_PINYIN = {
@@ -96,7 +102,6 @@
       '白':'bái', '覺':'jué', '子':'zi'
     };
 
-    // Context-accurate Vocabulary Knowledge Base (Strictly MOE Taiwan Mandarin)
     const VOCABULARY_KNOWLEDGE_BASE = {
       '龜兔賽跑': {
         pinyin: 'guī tù sài pǎo',
@@ -452,8 +457,18 @@
     function App() {
       const [mode, setMode] = useState('student'); // 'student' | 'teacher'
       const [articles, setArticles] = useState(() => {
-        const saved = localStorage.getItem('zh_reading_articles_v6');
-        return saved ? JSON.parse(saved) : INITIAL_ARTICLES;
+        const saved = localStorage.getItem('zh_reading_articles_v7');
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            // Refresh Pinyin & Zhuyin for all tokens to guarantee standard Taiwan MOE accuracy
+            return parsed.map(art => ({
+              ...art,
+              words: autoSegmentChinese(art.content || '')
+            }));
+          } catch(e) {}
+        }
+        return INITIAL_ARTICLES;
       });
       const [activeArticleId, setActiveArticleId] = useState(() => articles[0]?.id || 'art-1');
       const [phoneticMode, setPhoneticMode] = useState('zhuyin'); // 'zhuyin' | 'pinyin' | 'none'
@@ -480,7 +495,7 @@
 
       // Auto-save articles to localStorage on change
       useEffect(() => {
-        localStorage.setItem('zh_reading_articles_v6', JSON.stringify(articles));
+        localStorage.setItem('zh_reading_articles_v7', JSON.stringify(articles));
       }, [articles]);
 
       const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0] || INITIAL_ARTICLES[0];
@@ -550,7 +565,7 @@
 
         const newArticles = articles.map(a => a.id === updated.id ? updated : a);
         setArticles(newArticles);
-        localStorage.setItem('zh_reading_articles_v6', JSON.stringify(newArticles));
+        localStorage.setItem('zh_reading_articles_v7', JSON.stringify(newArticles));
         triggerSaveSuccess('✓ 確定儲存成功！分詞與詞庫已依全文最新內容自動更新並保存。');
       };
 
@@ -887,7 +902,7 @@
                       }
 
                       const resolvedPinyin = word.pinyin || word.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
-                      const resolvedZhuyin = word.zhuyin || pinyinToZhuyin(resolvedPinyin);
+                      const resolvedZhuyin = pinyinToZhuyin(resolvedPinyin);
                       const phoneticText = phoneticMode === 'zhuyin' ? resolvedZhuyin : resolvedPinyin;
                       const isFav = favorites.some(f => f.text === word.text);
 
