@@ -60,19 +60,19 @@ export async function analyzeArticle(
   }
 
   try {
-    const prompt = `請分析以下繁體中文文本，進行專業的華語文教學分詞、漢語拼音標註（含聲調符號，如 xiǎo míng）、中文解釋、英文翻譯與造句（含造句拼音）。
+    const prompt = `請分析以下繁體中文文本，進行專業的繁體華語文教學分詞、臺灣教育部審音標準漢語拼音標註（含聲調符號，如 xiǎo míng）、繁體中文解釋、精準英文翻譯（English Translation）與適合國小五年級學生理解程度的教學造句（例句不加注音）。
 
 文章標題: ${title || '未命名'}
 文章內容:
 ${text}
 
-請將內容完整拆解為連續的詞語與標點符號數組，確保詞語拼接後能完美重構原文。`;
+請將內容完整拆解為連續的詞語與標點符號數組，確保詞語拼接後能完美重構原文。每個非標點詞語必須有繁體中文解釋、英文翻譯以及適合小學五年級學生的生活化例句。`;
 
     const response = await ai.models.generateContent({
       model: 'gemini-2.5-flash',
       contents: prompt,
       config: {
-        systemInstruction: `你是一位專業的繁體華語文教學專家與語言學家。請輸出 JSON 格式分詞與詞庫字典資料。`,
+        systemInstruction: `你是一位專業的臺灣國語文教學專家與語言學家。請依臺灣教育部國語審音標準，輸出適合小學五年級（Grade 5）學生的 JSON 格式分詞與雙語詞庫資料。`,
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
