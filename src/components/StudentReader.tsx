@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { ttsService } from '../services/tts';
 import { pinyinToZhuyin } from '../utils/pinyinToZhuyin';
+import { getCharPinyin } from '../utils/chineseTokenizer';
 import { isWordFavorite, toggleFavoriteWord } from '../services/storage';
 
 interface StudentReaderProps {
@@ -315,14 +316,23 @@ export const StudentReader: React.FC<StudentReaderProps> = ({
               }
 
               const isActiveReading = activeWordIndex === idx;
-              const zhuyin = word.zhuyin || (word.pinyin ? pinyinToZhuyin(word.pinyin) : '');
-              const phoneticText = phoneticMode === 'zhuyin' ? zhuyin : word.pinyin;
+              const resolvedPinyin =
+                word.pinyin ||
+                word.text
+                  .split('')
+                  .map((c) => getCharPinyin(c))
+                  .join(' ')
+                  .trim();
+              const resolvedZhuyin =
+                word.zhuyin || (resolvedPinyin ? pinyinToZhuyin(resolvedPinyin) : '');
+              const phoneticText =
+                phoneticMode === 'zhuyin' ? resolvedZhuyin : resolvedPinyin;
               const isFav = isWordFavorite(word.text);
 
               return (
                 <button
                   key={word.id || idx}
-                  onClick={() => onSelectWord(word)}
+                  onClick={() => onSelectWord({ ...word, pinyin: resolvedPinyin, zhuyin: resolvedZhuyin })}
                   className={`group relative inline-flex flex-col items-center justify-end px-2 py-1 rounded-2xl transition-all duration-150 transform hover:-translate-y-0.5 active:scale-95 ${
                     isActiveReading
                       ? 'bg-amber-300 text-amber-950 ring-4 ring-amber-400 shadow-lg font-bold scale-105 z-10'
@@ -333,7 +343,7 @@ export const StudentReader: React.FC<StudentReaderProps> = ({
                   {/* Phonetic Stacked Annotation */}
                   {phoneticMode !== 'none' && (
                     <span
-                      className={`${getPhoneticSizeClass()} text-emerald-700 group-hover:text-emerald-900 font-semibold mb-0.5 transition-opacity duration-200`}
+                      className={`${getPhoneticSizeClass()} text-emerald-700 group-hover:text-emerald-900 font-semibold mb-0.5 transition-opacity duration-200 tracking-wider`}
                     >
                       {phoneticText || ' '}
                     </span>
