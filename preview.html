@@ -1444,345 +1444,170 @@
                 </div>
               </div>
 
-              {/* 3. Word Dictionary Table with Selective Word & Field AI Generation */}
-              {(() => {
-                const nonPuncWords = activeArticle.words.filter(w => !w.isPunctuation && w.text.trim());
-                const isAllSelected = nonPuncWords.length > 0 && selectedWordIds.size === nonPuncWords.length;
-
-                return (
-                  <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
-                    <div className="space-y-3 border-b border-stone-100 pb-3">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格</h3>
-                          <p className="text-xs text-stone-500">教師可自由勾選特定詞語，並選擇由 AI 智慧生成「中文解釋 / 雙語英文 / 五年級教學造句」</p>
-                        </div>
-                        <button
-                          onClick={handleConfirmSaveArticle}
-                          className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
-                        >
-                          <span>✓ 確定儲存詞庫修改</span>
-                        </button>
-                      </div>
-
-                      {/* Teacher Target Word Selection & AI Option Card */}
-                      <div className="bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-200 rounded-2xl p-4 space-y-3 text-xs">
-                        {/* Word Selectors Toolbar */}
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/60 pb-2.5">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-bold text-stone-800 flex items-center gap-1">
-                              <span>🎯 詞語選取：</span>
-                              <span className="bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-full font-bold">
-                                已選 {selectedWordIds.size} / {nonPuncWords.length} 詞
-                              </span>
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => toggleSelectAll(nonPuncWords)}
-                              className="px-2.5 py-1 bg-white hover:bg-stone-100 text-stone-700 rounded-lg border border-amber-200 font-semibold shadow-xs"
-                            >
-                              {isAllSelected ? '取消全選' : '全選詞語'}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => selectWordsMissingField('explanation', nonPuncWords)}
-                              className="px-2.5 py-1 bg-white hover:bg-stone-100 text-stone-700 rounded-lg border border-amber-200 font-medium"
-                            >
-                              只選缺解釋
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => selectWordsMissingField('english', nonPuncWords)}
-                              className="px-2.5 py-1 bg-white hover:bg-stone-100 text-stone-700 rounded-lg border border-amber-200 font-medium"
-                            >
-                              只選缺英文
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => selectWordsMissingField('example', nonPuncWords)}
-                              className="px-2.5 py-1 bg-white hover:bg-stone-100 text-stone-700 rounded-lg border border-amber-200 font-medium"
-                            >
-                              只選缺造句
-                            </button>
-                            {selectedWordIds.size > 0 && (
-                              <button
-                                type="button"
-                                onClick={() => setSelectedWordIds(new Set())}
-                                className="px-2 py-1 text-stone-400 hover:text-stone-700 underline"
-                              >
-                                清空選取
-                              </button>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* AI Fields & Action Button */}
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex flex-wrap items-center gap-4">
-                            <span className="font-bold text-stone-800 flex items-center gap-1">
-                              <span>✨ AI 生成內容：</span>
-                            </span>
-                            <label className="flex items-center gap-1.5 cursor-pointer select-none font-semibold text-stone-800">
-                              <input
-                                type="checkbox"
-                                checked={optExplanation}
-                                onChange={(e) => setOptExplanation(e.target.checked)}
-                                className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
-                              />
-                              <span>繁體中文解釋</span>
-                            </label>
-                            <label className="flex items-center gap-1.5 cursor-pointer select-none font-semibold text-stone-800">
-                              <input
-                                type="checkbox"
-                                checked={optEnglish}
-                                onChange={(e) => setOptEnglish(e.target.checked)}
-                                className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
-                              />
-                              <span>雙語英文翻譯</span>
-                            </label>
-                            <label className="flex items-center gap-1.5 cursor-pointer select-none font-semibold text-stone-800">
-                              <input
-                                type="checkbox"
-                                checked={optExample}
-                                onChange={(e) => setOptExample(e.target.checked)}
-                                className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
-                              />
-                              <span>五年級教學造句</span>
-                            </label>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={handleGenerateForSelectedWords}
-                            disabled={batchAiLoading || selectedWordIds.size === 0}
-                            className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl font-black transition shadow flex items-center gap-1 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
-                          >
-                            <span>
-                              {batchAiLoading
-                                ? '生成中...'
-                                : selectedWordIds.size > 0
-                                ? `⚡ 為選取的 (${selectedWordIds.size}) 個詞語進行 AI 生成`
-                                : '請先在下方勾選詞語'}
-                            </span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs border-collapse">
-                        <thead>
-                          <tr className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
-                            <th className="py-2.5 px-3 w-10 text-center">
-                              <input
-                                type="checkbox"
-                                checked={isAllSelected}
-                                onChange={() => toggleSelectAll(nonPuncWords)}
-                                className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
-                                title="全選 / 取消全選"
-                              />
-                            </th>
-                            <th className="py-2.5 px-2 w-10 text-center">序號</th>
-                            <th className="py-2.5 px-3 w-28">詞語 (漢字)</th>
-                            <th className="py-2.5 px-3 w-36">拼音 / 注音</th>
-                            <th className="py-2.5 px-3 w-44">繁體中文解釋</th>
-                            <th className="py-2.5 px-3 w-44">英文翻譯 (English)</th>
-                            <th className="py-2.5 px-3 min-w-[220px]">五年級教學造句 (無注音)</th>
-                            <th className="py-2.5 px-3 w-36 text-center">操作 / AI 單詞生成</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-stone-100">
-                          {nonPuncWords.map((word, idx) => {
-                            const originalIdx = activeArticle.words.findIndex(w => w.id === word.id);
-                            const isEditing = editingTableIndex === originalIdx;
-                            const isChecked = selectedWordIds.has(word.id);
-                            const resolvedPinyin = word.pinyin || word.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
-                            const zhuyin = pinyinToZhuyin(resolvedPinyin);
-                            const resolvedEnglish = word.english || getWordEnglishTranslation(word.text);
-                            const resolvedExample = word.example || generateGrade5ExampleSentence(word.text);
-
-                            if (isEditing && tableEditForm) {
-                              return (
-                                <tr key={idx} className="bg-amber-50/80">
-                                  <td className="py-2 px-3 text-center">
-                                    <input
-                                      type="checkbox"
-                                      checked={isChecked}
-                                      onChange={() => toggleSelectWord(word.id)}
-                                      className="rounded text-amber-600 w-4 h-4"
-                                    />
-                                  </td>
-                                  <td className="py-2 px-2 text-center text-stone-400 font-mono">{idx + 1}</td>
-                                  <td className="py-2 px-3">
-                                    <input
-                                      type="text"
-                                      value={tableEditForm.text}
-                                      onChange={(e) => setTableEditForm({ ...tableEditForm, text: e.target.value })}
-                                      className="w-full p-1.5 border border-amber-300 rounded font-serif font-bold"
-                                    />
-                                  </td>
-                                  <td className="py-2 px-3 space-y-1">
-                                    <input
-                                      type="text"
-                                      value={tableEditForm.pinyin || ''}
-                                      placeholder="拼音"
-                                      onChange={(e) => setTableEditForm({ ...tableEditForm, pinyin: e.target.value })}
-                                      className="w-full p-1.5 border border-amber-300 rounded font-mono text-[11px]"
-                                    />
-                                    <div className="text-[10px] text-emerald-800 font-mono">注音: {pinyinToZhuyin(tableEditForm.pinyin || '')}</div>
-                                  </td>
-                                  <td className="py-2 px-3 space-y-1">
-                                    <div className="flex items-center justify-between">
-                                      <span className="text-[10px] text-stone-400">中文解釋</span>
-                                      <button
-                                        type="button"
-                                        onClick={() => handleAiGenSingleField('explanation')}
-                                        className="text-[10px] text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-1.5 py-0.5 rounded font-bold"
-                                      >
-                                        ✨ AI 生成
-                                      </button>
-                                    </div>
-                                    <textarea
-                                      rows={2}
-                                      value={tableEditForm.explanation || ''}
-                                      onChange={(e) => setTableEditForm({ ...tableEditForm, explanation: e.target.value })}
-                                      className="w-full p-1.5 border border-amber-300 rounded text-xs"
-                                    />
-                                  </td>
-                                  <td className="py-2 px-3 space-y-1">
-                                    <div className="flex items-center justify-between">
-                                      <span className="text-[10px] text-stone-400">英文翻譯</span>
-                                      <button
-                                        type="button"
-                                        onClick={() => handleAiGenSingleField('english')}
-                                        className="text-[10px] text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-1.5 py-0.5 rounded font-bold"
-                                      >
-                                        ✨ AI 生成
-                                      </button>
-                                    </div>
-                                    <input
-                                      type="text"
-                                      value={tableEditForm.english || ''}
-                                      placeholder="英文翻譯"
-                                      onChange={(e) => setTableEditForm({ ...tableEditForm, english: e.target.value })}
-                                      className="w-full p-1.5 border border-amber-300 rounded text-xs font-medium"
-                                    />
-                                  </td>
-                                  <td className="py-2 px-3 space-y-1">
-                                    <div className="flex items-center justify-between">
-                                      <span className="text-[10px] text-stone-400">五年級造句</span>
-                                      <button
-                                        type="button"
-                                        onClick={() => handleAiGenSingleField('example')}
-                                        className="text-[10px] text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-1.5 py-0.5 rounded font-bold"
-                                      >
-                                        ✨ AI 造句
-                                      </button>
-                                    </div>
-                                    <textarea
-                                      rows={2}
-                                      placeholder="適合五年級的造句（無須注音）"
-                                      value={tableEditForm.example || ''}
-                                      onChange={(e) => setTableEditForm({ ...tableEditForm, example: e.target.value })}
-                                      className="w-full p-1.5 border border-amber-300 rounded text-xs font-serif"
-                                    />
-                                  </td>
-                                  <td className="py-2 px-3 text-center">
-                                    <button
-                                      onClick={() => saveTableEdit(originalIdx)}
-                                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs shadow"
-                                    >
-                                      ✓ 完成
-                                    </button>
-                                  </td>
-                                </tr>
-                              );
-                            }
-
-                            return (
-                              <tr key={idx} className={`transition ${isChecked ? 'bg-amber-50/60' : 'hover:bg-stone-50'}`}>
-                                <td className="py-3 px-3 text-center">
-                                  <input
-                                    type="checkbox"
-                                    checked={isChecked}
-                                    onChange={() => toggleSelectWord(word.id)}
-                                    className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
-                                  />
-                                </td>
-                                <td className="py-3 px-2 text-center text-stone-400 font-mono">{idx + 1}</td>
-                                <td className="py-3 px-3 font-serif font-bold text-sm text-stone-900">
-                                  <div className="flex items-center gap-1.5">
-                                    <span>{word.text}</span>
-                                    <button
-                                      onClick={() => speakText(word.text)}
-                                      className="text-stone-400 hover:text-emerald-700 p-0.5"
-                                      title="聽發音"
-                                    >
-                                      🔊
-                                    </button>
-                                  </div>
-                                </td>
-                                <td className="py-3 px-3 font-mono">
-                                  <div className="text-emerald-700 font-bold">{resolvedPinyin || '-'}</div>
-                                  <div className="text-[11px] text-stone-600 font-semibold">{zhuyin}</div>
-                                </td>
-                                <td className="py-3 px-3 text-stone-700 leading-relaxed">
-                                  {word.explanation ? (
-                                    <div className="flex items-start gap-1">
-                                      <span className="flex-1">{word.explanation}</span>
-                                      <button
-                                        onClick={() => speakText(word.explanation)}
-                                        className="text-stone-400 hover:text-emerald-700 p-0.5 shrink-0"
-                                        title="聽中文解釋朗讀"
-                                      >
-                                        🔊
-                                      </button>
-                                    </div>
-                                  ) : <span className="text-stone-300">點擊編輯填寫</span>}
-                                </td>
-                                <td className="py-3 px-3 text-stone-800 font-semibold">
-                                  <span className="text-emerald-950 bg-emerald-50/80 px-2 py-0.5 rounded-lg border border-emerald-100 inline-block">
-                                    {resolvedEnglish}
-                                  </span>
-                                </td>
-                                <td className="py-3 px-3 text-stone-800 font-serif leading-relaxed">
-                                  <div className="flex items-start gap-1">
-                                    <span className="flex-1">{resolvedExample}</span>
-                                    <button
-                                      onClick={() => speakText(resolvedExample)}
-                                      className="text-stone-400 hover:text-emerald-700 p-0.5 shrink-0"
-                                      title="聽造句例句朗讀"
-                                    >
-                                      🔊
-                                    </button>
-                                  </div>
-                                </td>
-                                <td className="py-3 px-3 text-center">
-                                  <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                                    <button
-                                      onClick={() => startTableEdit(originalIdx, { ...word, english: resolvedEnglish, example: resolvedExample })}
-                                      className="px-2 py-1 bg-stone-100 hover:bg-amber-100 hover:text-amber-800 text-stone-600 rounded-lg font-bold text-xs transition"
-                                    >
-                                      ✏️ 編輯
-                                    </button>
-                                    <button
-                                      onClick={() => handleGenerateSingleWordAi(word.id)}
-                                      className="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg font-bold text-xs transition shadow-xs"
-                                      title="為此詞語由 AI 生成完整字典與造句"
-                                    >
-                                      ✨ AI 生成
-                                    </button>
-                                  </div>
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
+              {/* 3. Word Dictionary Table (Fully Automated AI Generation & Teacher Editable) */}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+                <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格</h3>
+                    <p className="text-xs text-stone-500">
+                      全篇共收錄 {activeArticle.words.filter(w => !w.isPunctuation).length} 個教學詞條，已由 AI 自動生成教育部標準注音/拼音、中文解釋、英文翻譯與五年級教學造句。
+                    </p>
                   </div>
-                );
-              })()}
+                  <button
+                    onClick={handleConfirmSaveArticle}
+                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                  >
+                    <span>✓ 確定儲存修改</span>
+                  </button>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                        <th className="py-2.5 px-3 w-12 text-center">序號</th>
+                        <th className="py-2.5 px-3 w-28">詞語 (漢字)</th>
+                        <th className="py-2.5 px-3 w-36">拼音 / 注音</th>
+                        <th className="py-2.5 px-3 w-44">繁體中文解釋</th>
+                        <th className="py-2.5 px-3 w-44">雙語英文翻譯</th>
+                        <th className="py-2.5 px-3 min-w-[220px]">五年級教學造句 (無注音)</th>
+                        <th className="py-2.5 px-3 w-24 text-center">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-100">
+                      {activeArticle.words.filter(w => !w.isPunctuation).map((word, idx) => {
+                        const originalIdx = activeArticle.words.findIndex(w => w.id === word.id);
+                        const isEditing = editingTableIndex === originalIdx;
+                        const resolvedPinyin = word.pinyin || word.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
+                        const zhuyin = pinyinToZhuyin(resolvedPinyin);
+                        const resolvedEnglish = word.english || getWordEnglishTranslation(word.text);
+                        const resolvedExample = word.example || generateGrade5ExampleSentence(word.text);
+
+                        if (isEditing && tableEditForm) {
+                          return (
+                            <tr key={idx} className="bg-amber-50/80">
+                              <td className="py-2 px-3 text-center text-stone-400 font-mono">{idx + 1}</td>
+                              <td className="py-2 px-3">
+                                <input
+                                  type="text"
+                                  value={tableEditForm.text}
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, text: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded font-serif font-bold text-stone-900"
+                                />
+                              </td>
+                              <td className="py-2 px-3 space-y-1">
+                                <input
+                                  type="text"
+                                  value={tableEditForm.pinyin || ''}
+                                  placeholder="拼音"
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, pinyin: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded font-mono text-[11px]"
+                                />
+                                <div className="text-[10px] text-emerald-800 font-mono">注音: {pinyinToZhuyin(tableEditForm.pinyin || '')}</div>
+                              </td>
+                              <td className="py-2 px-3">
+                                <textarea
+                                  rows={2}
+                                  value={tableEditForm.explanation || ''}
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, explanation: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded text-xs"
+                                />
+                              </td>
+                              <td className="py-2 px-3">
+                                <input
+                                  type="text"
+                                  value={tableEditForm.english || ''}
+                                  placeholder="英文翻譯"
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, english: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded text-xs font-medium"
+                                />
+                              </td>
+                              <td className="py-2 px-3 space-y-1">
+                                <textarea
+                                  rows={2}
+                                  placeholder="適合五年級的造句（無須注音）"
+                                  value={tableEditForm.example || ''}
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, example: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded text-xs font-serif"
+                                />
+                              </td>
+                              <td className="py-2 px-3 text-center">
+                                <button
+                                  onClick={() => saveTableEdit(originalIdx)}
+                                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs shadow"
+                                >
+                                  ✓ 完成
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        }
+
+                        return (
+                          <tr key={idx} className="hover:bg-stone-50 transition">
+                            <td className="py-3 px-3 text-center text-stone-400 font-mono">{idx + 1}</td>
+                            <td className="py-3 px-3 font-serif font-bold text-sm text-stone-900">
+                              <div className="flex items-center gap-1.5">
+                                <span>{word.text}</span>
+                                <button
+                                  onClick={() => speakText(word.text)}
+                                  className="text-stone-400 hover:text-emerald-700 p-0.5"
+                                  title="聽發音"
+                                >
+                                  🔊
+                                </button>
+                              </div>
+                            </td>
+                            <td className="py-3 px-3 font-mono">
+                              <div className="text-emerald-700 font-bold">{resolvedPinyin || '-'}</div>
+                              <div className="text-[11px] text-stone-600 font-semibold">{zhuyin}</div>
+                            </td>
+                            <td className="py-3 px-3 text-stone-700 leading-relaxed">
+                              {word.explanation ? (
+                                <div className="flex items-start gap-1">
+                                  <span className="flex-1">{word.explanation}</span>
+                                  <button
+                                    onClick={() => speakText(word.explanation)}
+                                    className="text-stone-400 hover:text-emerald-700 p-0.5 shrink-0"
+                                    title="聽中文解釋朗讀"
+                                  >
+                                    🔊
+                                  </button>
+                                </div>
+                              ) : <span className="text-stone-300">點擊編輯填寫</span>}
+                            </td>
+                            <td className="py-3 px-3 text-stone-800 font-semibold">
+                              <span className="text-emerald-950 bg-emerald-50/80 px-2 py-0.5 rounded-lg border border-emerald-100 inline-block">
+                                {resolvedEnglish}
+                              </span>
+                            </td>
+                            <td className="py-3 px-3 text-stone-800 font-serif leading-relaxed">
+                              <div className="flex items-start gap-1">
+                                <span className="flex-1">{resolvedExample}</span>
+                                <button
+                                  onClick={() => speakText(resolvedExample)}
+                                  className="text-stone-400 hover:text-emerald-700 p-0.5 shrink-0"
+                                  title="聽造句例句朗讀"
+                                >
+                                  🔊
+                                </button>
+                              </div>
+                            </td>
+                            <td className="py-3 px-3 text-center">
+                              <button
+                                onClick={() => startTableEdit(originalIdx, { ...word, english: resolvedEnglish, example: resolvedExample })}
+                                className="px-2.5 py-1 bg-stone-100 hover:bg-amber-100 hover:text-amber-800 text-stone-600 rounded-lg font-bold text-xs transition"
+                              >
+                                ✏️ 編輯
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
 
               {/* Bottom Sticky Action Bar in Teacher Mode */}
               <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-stone-900/95 backdrop-blur text-white px-6 py-3.5 rounded-3xl shadow-2xl border border-stone-700 flex items-center gap-4 animate-in fade-in">
