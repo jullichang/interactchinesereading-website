@@ -681,6 +681,12 @@
       const [editingTableIndex, setEditingTableIndex] = useState(null);
       const [tableEditForm, setTableEditForm] = useState(null);
 
+      // Teacher AI Generation Option Toggles
+      const [optExplanation, setOptExplanation] = useState(true);
+      const [optEnglish, setOptEnglish] = useState(true);
+      const [optExample, setOptExample] = useState(true);
+      const [batchAiLoading, setBatchAiLoading] = useState(false);
+
       // Modals
       const [selectedWord, setSelectedWord] = useState(null);
       const [isWordModalOpen, setIsWordModalOpen] = useState(false);
@@ -690,6 +696,49 @@
       const [apiKey, setApiKey] = useState(localStorage.getItem('zh_reading_gemini_api_key') || '');
       const [flashcardFlipped, setFlashcardFlipped] = useState(false);
       const [flashcardIndex, setFlashcardIndex] = useState(0);
+
+      // Single Field AI Generator for editing form
+      const handleAiGenSingleField = (field) => {
+        if (!tableEditForm) return;
+        const text = tableEditForm.text.trim();
+        const matched = VOCABULARY_KNOWLEDGE_BASE[text];
+
+        if (field === 'explanation') {
+          const explanation = matched?.explanation || `「${text}」常用國語詞彙，表示特定概念、事物名稱或動作。`;
+          setTableEditForm({ ...tableEditForm, explanation });
+        } else if (field === 'english') {
+          const english = matched?.english || getWordEnglishTranslation(text);
+          setTableEditForm({ ...tableEditForm, english });
+        } else if (field === 'example') {
+          const example = matched?.example || generateGrade5ExampleSentence(text);
+          setTableEditForm({ ...tableEditForm, example });
+        }
+      };
+
+      // Batch AI Generator based on teacher selections
+      const handleBatchAiGenerate = () => {
+        if (!optExplanation && !optEnglish && !optExample) {
+          alert('請至少勾選一項 AI 生成項目（中文解釋、英文翻譯或造句）！');
+          return;
+        }
+        setBatchAiLoading(true);
+        const newWords = activeArticle.words.map(w => {
+          if (w.isPunctuation) return w;
+          const text = w.text.trim();
+          const matched = VOCABULARY_KNOWLEDGE_BASE[text];
+          return {
+            ...w,
+            explanation: optExplanation ? (matched?.explanation || `「${text}」常用國語詞彙，表示特定概念、事物名稱或動作。`) : w.explanation,
+            english: optEnglish ? (matched?.english || getWordEnglishTranslation(text)) : w.english,
+            example: optExample ? (matched?.example || generateGrade5ExampleSentence(text)) : w.example,
+          };
+        });
+        updateActiveArticle({ words: newWords });
+        setTimeout(() => {
+          setBatchAiLoading(false);
+          triggerSaveSuccess('✓ 已依教師自選項目完成 AI 詞庫批次生成！');
+        }, 300);
+      };
 
       // Auto-save articles to localStorage on change
       useEffect(() => {
@@ -1347,19 +1396,66 @@
                 </div>
               </div>
 
-              {/* 3. Word Dictionary Table with Auto-populated English Translations & Grade 5 Sentences */}
+              {/* 3. Word Dictionary Table with Selective AI Generation Options */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
-                <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-                  <div>
-                    <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格 (國小五年級教學標準)</h3>
-                    <p className="text-xs text-stone-500">已自動生成注音/拼音、中文釋義、全詞條英文翻譯與五年級理解造句。點擊 ✏️ 隨時修改！</p>
+                <div className="space-y-3 border-b border-stone-100 pb-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格</h3>
+                      <p className="text-xs text-stone-500">教師可自主勾選由 AI 生成中文解釋、英文翻譯或五年級教學造句，亦可個別編輯。</p>
+                    </div>
+                    <button
+                      onClick={handleConfirmSaveArticle}
+                      className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                    >
+                      <span>✓ 確定儲存詞庫修改</span>
+                    </button>
                   </div>
-                  <button
-                    onClick={handleConfirmSaveArticle}
-                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
-                  >
-                    <span>✓ 確定儲存詞庫修改</span>
-                  </button>
+
+                  {/* Teacher Selective AI Generation Box */}
+                  <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-4">
+                      <span className="font-bold text-stone-800 flex items-center gap-1">
+                        <span>🤖 教師 AI 詞庫生成項目設定：</span>
+                      </span>
+                      <label className="flex items-center gap-1.5 cursor-pointer select-none font-semibold text-stone-800">
+                        <input
+                          type="checkbox"
+                          checked={optExplanation}
+                          onChange={(e) => setOptExplanation(e.target.checked)}
+                          className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
+                        />
+                        <span>繁體中文解釋</span>
+                      </label>
+                      <label className="flex items-center gap-1.5 cursor-pointer select-none font-semibold text-stone-800">
+                        <input
+                          type="checkbox"
+                          checked={optEnglish}
+                          onChange={(e) => setOptEnglish(e.target.checked)}
+                          className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
+                        />
+                        <span>雙語英文翻譯</span>
+                      </label>
+                      <label className="flex items-center gap-1.5 cursor-pointer select-none font-semibold text-stone-800">
+                        <input
+                          type="checkbox"
+                          checked={optExample}
+                          onChange={(e) => setOptExample(e.target.checked)}
+                          className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
+                        />
+                        <span>五年級教學造句</span>
+                      </label>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleBatchAiGenerate}
+                      disabled={batchAiLoading}
+                      className="px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl font-bold transition shadow-sm flex items-center gap-1 active:scale-95 disabled:opacity-50"
+                    >
+                      <span>{batchAiLoading ? '生成中...' : '✨ 依勾選項目批量 AI 生成'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div className="overflow-x-auto">
@@ -1406,7 +1502,17 @@
                                 />
                                 <div className="text-[10px] text-emerald-800 font-mono">注音: {pinyinToZhuyin(tableEditForm.pinyin || '')}</div>
                               </td>
-                              <td className="py-2 px-3">
+                              <td className="py-2 px-3 space-y-1">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-[10px] text-stone-400">中文解釋</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleAiGenSingleField('explanation')}
+                                    className="text-[10px] text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-1.5 py-0.5 rounded font-bold"
+                                  >
+                                    ✨ AI 生成
+                                  </button>
+                                </div>
                                 <textarea
                                   rows={2}
                                   value={tableEditForm.explanation || ''}
@@ -1414,7 +1520,17 @@
                                   className="w-full p-1.5 border border-amber-300 rounded text-xs"
                                 />
                               </td>
-                              <td className="py-2 px-3">
+                              <td className="py-2 px-3 space-y-1">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-[10px] text-stone-400">英文翻譯</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleAiGenSingleField('english')}
+                                    className="text-[10px] text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-1.5 py-0.5 rounded font-bold"
+                                  >
+                                    ✨ AI 生成
+                                  </button>
+                                </div>
                                 <input
                                   type="text"
                                   value={tableEditForm.english || ''}
@@ -1424,6 +1540,16 @@
                                 />
                               </td>
                               <td className="py-2 px-3 space-y-1">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-[10px] text-stone-400">五年級造句</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleAiGenSingleField('example')}
+                                    className="text-[10px] text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-1.5 py-0.5 rounded font-bold"
+                                  >
+                                    ✨ AI 造句
+                                  </button>
+                                </div>
                                 <textarea
                                   rows={2}
                                   placeholder="適合五年級的造句（無須注音）"

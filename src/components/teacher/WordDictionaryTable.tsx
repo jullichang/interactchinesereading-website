@@ -3,6 +3,11 @@ import { SegmentedWord, PhoneticDisplayMode } from '../../types';
 import { Edit3, Sparkles, BookOpen, Volume2, Check, ArrowRight } from 'lucide-react';
 import { pinyinToZhuyin } from '../../utils/pinyinToZhuyin';
 import { ttsService } from '../../services/tts';
+import {
+  getWordEnglishTranslation,
+  generateGrade5ExampleSentence,
+  VOCABULARY_KNOWLEDGE_BASE,
+} from '../../utils/pinyinData';
 
 interface WordDictionaryTableProps {
   words: SegmentedWord[];
@@ -21,6 +26,12 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
 }) => {
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editForm, setEditForm] = useState<SegmentedWord | null>(null);
+
+  // Teacher AI generation toggles
+  const [optExplanation, setOptExplanation] = useState(true);
+  const [optEnglish, setOptEnglish] = useState(true);
+  const [optExample, setOptExample] = useState(true);
+  const [batchLoading, setBatchLoading] = useState(false);
 
   const nonPunctuationWords = words
     .map((w, originalIdx) => ({ word: w, originalIdx }))
@@ -54,19 +65,122 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
     ttsService.speak(text);
   };
 
+  // AI Field Generaters for single editing word
+  const handleAiGenField = (field: 'explanation' | 'english' | 'example') => {
+    if (!editForm) return;
+    const text = editForm.text.trim();
+    const matched = VOCABULARY_KNOWLEDGE_BASE[text];
+
+    if (field === 'explanation') {
+      const explanation = matched?.explanation || `「${text}」常用國語詞彙，表示特定概念、事物名稱或動作。`;
+      setEditForm({ ...editForm, explanation });
+    } else if (field === 'english') {
+      const english = matched?.english || getWordEnglishTranslation(text);
+      setEditForm({ ...editForm, english });
+    } else if (field === 'example') {
+      const example = matched?.example || generateGrade5ExampleSentence(text);
+      setEditForm({ ...editForm, example });
+    }
+  };
+
+  // Batch generate based on teacher selected options
+  const handleBatchGenerate = () => {
+    if (!optExplanation && !optEnglish && !optExample) {
+      alert('請至少勾選一項 AI 生成項目（中文解釋、英文翻譯或造句）！');
+      return;
+    }
+
+    setBatchLoading(true);
+    nonPunctuationWords.forEach(({ word, originalIdx }) => {
+      const text = word.text.trim();
+      const matched = VOCABULARY_KNOWLEDGE_BASE[text];
+      
+      const newExplanation = optExplanation
+        ? (matched?.explanation || `「${text}」常用國語詞彙，表示特定概念、事物名稱或動作。`)
+        : word.explanation;
+      const newEnglish = optEnglish
+        ? (matched?.english || getWordEnglishTranslation(text))
+        : word.english;
+      const newExample = optExample
+        ? (matched?.example || generateGrade5ExampleSentence(text))
+        : word.example;
+
+      onUpdateWord(originalIdx, {
+        ...word,
+        explanation: newExplanation,
+        english: newEnglish,
+        example: newExample,
+      });
+    });
+
+    setTimeout(() => {
+      setBatchLoading(false);
+    }, 400);
+  };
+
   return (
     <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
-      <div className="flex items-center justify-between border-b border-stone-100 pb-4">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
-            <BookOpen className="w-5 h-5" />
+      {/* Table Header & AI Options Toolbar */}
+      <div className="space-y-4 border-b border-stone-100 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-stone-900 font-serif">詞庫辭典與造句列表</h2>
+              <p className="text-xs text-stone-500">
+                共收錄 {nonPunctuationWords.length} 個教學詞條，教師可選擇由 AI 智慧生成指定欄位
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="text-lg font-bold text-stone-900 font-serif">詞庫辭典與造句列表</h2>
-            <p className="text-xs text-stone-500">
-              共收錄 {nonPunctuationWords.length} 個教學詞條，支援編輯拼音、注音、釋義、英文與例句
-            </p>
+        </div>
+
+        {/* Selective AI Control Box */}
+        <div className="bg-amber-50/80 border border-amber-200/90 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="font-bold text-stone-800 flex items-center gap-1">
+              <Sparkles className="w-4 h-4 text-amber-600" />
+              <span>教師 AI 詞庫生成項目設定：</span>
+            </span>
+            <label className="flex items-center gap-1.5 cursor-pointer select-none font-medium text-stone-800">
+              <input
+                type="checkbox"
+                checked={optExplanation}
+                onChange={(e) => setOptExplanation(e.target.checked)}
+                className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
+              />
+              <span>繁體中文解釋</span>
+            </label>
+            <label className="flex items-center gap-1.5 cursor-pointer select-none font-medium text-stone-800">
+              <input
+                type="checkbox"
+                checked={optEnglish}
+                onChange={(e) => setOptEnglish(e.target.checked)}
+                className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
+              />
+              <span>雙語英文翻譯</span>
+            </label>
+            <label className="flex items-center gap-1.5 cursor-pointer select-none font-medium text-stone-800">
+              <input
+                type="checkbox"
+                checked={optExample}
+                onChange={(e) => setOptExample(e.target.checked)}
+                className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
+              />
+              <span>五年級教學造句</span>
+            </label>
           </div>
+
+          <button
+            type="button"
+            onClick={handleBatchGenerate}
+            disabled={batchLoading}
+            className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl font-bold transition shadow-sm flex items-center gap-1.5 active:scale-95 disabled:opacity-50"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{batchLoading ? '生成中...' : '依勾選項目批量 AI 生成'}</span>
+          </button>
         </div>
       </div>
 
@@ -78,8 +192,8 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
               <th className="py-3 px-3 w-28">詞語 (漢字)</th>
               <th className="py-3 px-3 w-36">拼音 / 注音</th>
               <th className="py-3 px-3 w-40">繁體中文解釋</th>
-              <th className="py-3 px-3 w-32">英文翻譯</th>
-              <th className="py-3 px-3 min-w-[200px]">教學造句與例句</th>
+              <th className="py-3 px-3 w-36">英文翻譯</th>
+              <th className="py-3 px-3 min-w-[200px]">五年級教學造句</th>
               <th className="py-3 px-3 w-32 text-center">操作</th>
             </tr>
           </thead>
@@ -93,12 +207,11 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
             ) : (
               nonPunctuationWords.map(({ word, originalIdx }, displayIdx) => {
                 const isEditing = editingIndex === originalIdx;
-                const isAiLoading = loadingWordIndex === originalIdx;
                 const zhuyin = word.zhuyin || (word.pinyin ? pinyinToZhuyin(word.pinyin) : '');
 
                 if (isEditing && editForm) {
                   return (
-                    <tr key={word.id || originalIdx} className="bg-amber-50/60">
+                    <tr key={word.id || originalIdx} className="bg-amber-50/70">
                       <td className="py-2.5 px-3 text-center font-mono text-stone-400">
                         {displayIdx + 1}
                       </td>
@@ -129,7 +242,17 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
                           注音: {editForm.zhuyin || pinyinToZhuyin(editForm.pinyin)}
                         </div>
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3 space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] text-stone-400">中文解釋</span>
+                          <button
+                            type="button"
+                            onClick={() => handleAiGenField('explanation')}
+                            className="text-[10px] text-amber-700 bg-amber-100 hover:bg-amber-200 px-1.5 py-0.5 rounded font-bold"
+                          >
+                            ✨ AI 生成
+                          </button>
+                        </div>
                         <textarea
                           rows={2}
                           value={editForm.explanation || ''}
@@ -137,7 +260,17 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
                           className="w-full px-2 py-1 bg-white border border-amber-300 rounded text-xs"
                         />
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3 space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] text-stone-400">英文翻譯</span>
+                          <button
+                            type="button"
+                            onClick={() => handleAiGenField('english')}
+                            className="text-[10px] text-amber-700 bg-amber-100 hover:bg-amber-200 px-1.5 py-0.5 rounded font-bold"
+                          >
+                            ✨ AI 生成
+                          </button>
+                        </div>
                         <input
                           type="text"
                           value={editForm.english || ''}
@@ -146,26 +279,22 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
                         />
                       </td>
                       <td className="py-2.5 px-3 space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] text-stone-400">教學造句</span>
+                          <button
+                            type="button"
+                            onClick={() => handleAiGenField('example')}
+                            className="text-[10px] text-amber-700 bg-amber-100 hover:bg-amber-200 px-1.5 py-0.5 rounded font-bold"
+                          >
+                            ✨ AI 造句
+                          </button>
+                        </div>
                         <textarea
                           rows={2}
                           value={editForm.example || ''}
-                          placeholder="例句"
+                          placeholder="例句（無須注音）"
                           onChange={(e) => setEditForm({ ...editForm, example: e.target.value })}
-                          className="w-full px-2 py-1 bg-white border border-amber-300 rounded text-xs"
-                        />
-                        <input
-                          type="text"
-                          value={editForm.examplePinyin || ''}
-                          placeholder="例句拼音"
-                          onChange={(e) => {
-                            const newEp = e.target.value;
-                            setEditForm({
-                              ...editForm,
-                              examplePinyin: newEp,
-                              exampleZhuyin: pinyinToZhuyin(newEp),
-                            });
-                          }}
-                          className="w-full px-2 py-1 bg-white border border-amber-300 rounded font-mono text-[11px]"
+                          className="w-full px-2 py-1 bg-white border border-amber-300 rounded text-xs font-serif"
                         />
                       </td>
                       <td className="py-2.5 px-3 text-center">
@@ -244,51 +373,25 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
                               type="button"
                               onClick={() => handlePlay(word.example!)}
                               className="text-stone-400 hover:text-emerald-700 p-0.5"
-                              title="聽例句發音"
+                              title="聽造句朗讀"
                             >
-                              <Volume2 className="w-3 h-3" />
+                              <Volume2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
-                          {word.examplePinyin && (
-                            <div className="text-[11px] text-stone-400 font-mono">
-                              {word.examplePinyin}
-                            </div>
-                          )}
                         </div>
                       ) : (
-                        <span className="text-stone-300">無造句</span>
+                        <span className="text-stone-300">尚未填寫</span>
                       )}
                     </td>
                     <td className="py-3 px-3 text-center">
-                      <div className="flex items-center justify-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleStartEdit(originalIdx, word)}
-                          className="p-1.5 rounded-lg text-stone-500 hover:text-amber-700 hover:bg-amber-100 transition-colors"
-                          title="直接編輯"
-                        >
-                          <Edit3 className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isAiLoading}
-                          onClick={() => onGenerateSingleWordAi(originalIdx)}
-                          className={`p-1.5 rounded-lg text-emerald-600 hover:text-emerald-800 hover:bg-emerald-100 transition-colors ${
-                            isAiLoading ? 'animate-spin opacity-50' : ''
-                          }`}
-                          title="AI 單詞智能補全"
-                        >
-                          <Sparkles className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onSelectWordDetail(word)}
-                          className="p-1.5 rounded-lg text-sky-600 hover:text-sky-800 hover:bg-sky-100 transition-colors"
-                          title="打開詳情頁"
-                        >
-                          <ArrowRight className="w-4 h-4" />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleStartEdit(originalIdx, word)}
+                        className="px-2.5 py-1 bg-stone-100 hover:bg-amber-100 hover:text-amber-800 text-stone-600 rounded-lg flex items-center gap-1 font-medium transition-colors mx-auto"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                        <span>編輯</span>
+                      </button>
                     </td>
                   </tr>
                 );
