@@ -296,7 +296,37 @@ export const StudentReader: React.FC<StudentReaderProps> = ({
           {/* Render Segmented Text with Stacked Phonetics */}
           <div className="flex flex-wrap items-end gap-y-6 gap-x-2 sm:gap-x-2.5 font-serif select-none">
             {article.words.map((word, idx) => {
+              // 1. Section Header Banner (e.g. 【注釋】, 【語譯】, 【賞析】)
+              if (word.isSectionHeader) {
+                const icon = word.text.includes('注釋') || word.text.includes('解釋') ? '📝' : word.text.includes('語譯') ? '📖' : word.text.includes('賞析') ? '💡' : word.text.includes('人物') ? '👥' : word.text.includes('前情') ? '📜' : '📌';
+                return (
+                  <div key={word.id || idx} className="basis-full w-full mt-8 mb-4 pt-5 border-t-2 border-amber-200/90 flex items-center gap-3">
+                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-amber-500 text-stone-950 font-black font-serif text-base sm:text-lg shadow-sm tracking-wide">
+                      <span>{icon}</span>
+                      <span>{word.text}</span>
+                    </span>
+                    <div className="h-0.5 flex-1 bg-gradient-to-r from-amber-200 to-transparent rounded-full" />
+                  </div>
+                );
+              }
+
+              // 2. Line Break and Paragraph Break
+              if (word.isNewline) {
+                if (word.isParagraphBreak) {
+                  return <div key={word.id || idx} className="basis-full w-full h-5 sm:h-7" />;
+                }
+                return <div key={word.id || idx} className="basis-full w-full h-1 sm:h-2" />;
+              }
+
+              // 3. Footnote Circled Numbers and Punctuation
               if (word.isPunctuation) {
+                if (/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬]+$/.test(word.text)) {
+                  return (
+                    <span key={word.id || idx} className="inline-flex items-center justify-center text-amber-800 bg-amber-100 font-bold px-1.5 py-0.5 rounded-full text-xs font-sans align-super mr-0.5 shadow-sm">
+                      {word.text}
+                    </span>
+                  );
+                }
                 return (
                   <span
                     key={word.id || idx}

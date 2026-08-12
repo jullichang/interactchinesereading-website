@@ -787,80 +787,121 @@
 
     function autoSegmentChinese(text) {
       if (!text || !text.trim()) return [];
-      const punctuationRegex = /([，。！？、；：「」『』（）《》\n\r\t \-\.,!?]+)/g;
-      const rawParts = text.split(punctuationRegex).filter(Boolean);
+      const lines = text.split(/\r?\n/);
       const result = [];
       let tokenIdx = 0;
 
-      for (const part of rawParts) {
-        if (punctuationRegex.test(part)) {
+      for (let lIdx = 0; lIdx < lines.length; lIdx++) {
+        const line = lines[lIdx];
+        const trimmed = line.trim();
+
+        // If line is empty, create a paragraph break
+        if (!trimmed) {
           result.push({
-            id: 'p_' + Date.now() + '_' + tokenIdx++,
-            text: part,
-            isPunctuation: true
+            id: 'p_nl_' + Date.now() + '_' + tokenIdx++,
+            text: '\n\n',
+            isPunctuation: true,
+            isNewline: true,
+            isParagraphBreak: true
           });
           continue;
         }
 
-        let i = 0;
-        while (i < part.length) {
-          let matchedWord = '';
-          let matchedEntry = null;
-
-          for (let len = 6; len >= 2; len--) {
-            if (i + len <= part.length) {
-              const sub = part.substring(i, i + len);
-              if (VOCABULARY_KNOWLEDGE_BASE[sub]) {
-                matchedWord = sub;
-                matchedEntry = VOCABULARY_KNOWLEDGE_BASE[sub];
-                break;
-              }
-            }
-          }
-
-          if (!matchedWord && i + 2 <= part.length) {
-            const sub2 = part.substring(i, i + 2);
-            if (/^[\u4e00-\u9fa5]{2}$/.test(sub2)) {
-              matchedWord = sub2;
-            }
-          }
-
-          if (!matchedWord) {
-            matchedWord = part[i];
-          }
-
-          let pinyin = '';
-          if (matchedEntry && matchedEntry.pinyin) {
-            pinyin = matchedEntry.pinyin;
-          } else {
-            const chars = matchedWord.split('');
-            const syllables = chars.map((c, cIdx) => {
-              const prev = cIdx > 0 ? chars[cIdx - 1] : (i > 0 ? part[i - 1] : '');
-              const next = cIdx < chars.length - 1 ? chars[cIdx + 1] : (i + matchedWord.length < part.length ? part[i + matchedWord.length] : '');
-              const contextPinyin = resolveContextPinyin(c, prev, next, matchedWord);
-              if (contextPinyin) return contextPinyin;
-              return getCharPinyin(c);
-            });
-            pinyin = syllables.join(' ').trim();
-          }
-
-          const zhuyin = pinyin ? pinyinToZhuyin(pinyin) : '';
-          let explanation = matchedEntry?.explanation || `「${matchedWord}」常用國語詞彙，表示特定概念、事物名稱或動作。`;
-          let english = matchedEntry?.english || getWordEnglishTranslation(matchedWord);
-          let example = matchedEntry?.example || generateGrade5ExampleSentence(matchedWord);
-
+        // If not first line and previous line was not empty, create a line break
+        if (lIdx > 0 && lines[lIdx - 1].trim()) {
           result.push({
-            id: 'w_' + Date.now() + '_' + tokenIdx++,
-            text: matchedWord,
-            pinyin: pinyin,
-            zhuyin: zhuyin,
-            explanation: explanation,
-            english: english,
-            example: example,
+            id: 'p_nl_' + Date.now() + '_' + tokenIdx++,
+            text: '\n',
+            isPunctuation: true,
+            isNewline: true
+          });
+        }
+
+        // Detect Section Headers (e.g. 【注釋】/注釋, 【語譯】/語譯, 【賞析】/賞析, 【人物介紹】, 【前情提要】, 【前言】, 【為什麼...】)
+        if (/^(【.*】|注釋|語譯|賞析|人物介紹|前情提要|前言)$/.test(trimmed)) {
+          result.push({
+            id: 'sec_' + Date.now() + '_' + tokenIdx++,
+            text: trimmed,
+            isSectionHeader: true,
             isPunctuation: false
           });
+          continue;
+        }
 
-          i += matchedWord.length;
+        // Segment line into punctuation, footnote symbols and words
+        const punctuationRegex = /([，。！？、；：「」『』（）《》 \-\.,!?①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬]+)/g;
+        const rawParts = line.split(punctuationRegex).filter(Boolean);
+
+        for (const part of rawParts) {
+          if (punctuationRegex.test(part)) {
+            result.push({
+              id: 'p_' + Date.now() + '_' + tokenIdx++,
+              text: part,
+              isPunctuation: true
+            });
+            continue;
+          }
+
+          let i = 0;
+          while (i < part.length) {
+            let matchedWord = '';
+            let matchedEntry = null;
+
+            for (let len = 6; len >= 2; len--) {
+              if (i + len <= part.length) {
+                const sub = part.substring(i, i + len);
+                if (VOCABULARY_KNOWLEDGE_BASE[sub]) {
+                  matchedWord = sub;
+                  matchedEntry = VOCABULARY_KNOWLEDGE_BASE[sub];
+                  break;
+                }
+              }
+            }
+
+            if (!matchedWord && i + 2 <= part.length) {
+              const sub2 = part.substring(i, i + 2);
+              if (/^[\u4e00-\u9fa5]{2}$/.test(sub2)) {
+                matchedWord = sub2;
+              }
+            }
+
+            if (!matchedWord) {
+              matchedWord = part[i];
+            }
+
+            let pinyin = '';
+            if (matchedEntry && matchedEntry.pinyin) {
+              pinyin = matchedEntry.pinyin;
+            } else {
+              const chars = matchedWord.split('');
+              const syllables = chars.map((c, cIdx) => {
+                const prev = cIdx > 0 ? chars[cIdx - 1] : (i > 0 ? part[i - 1] : '');
+                const next = cIdx < chars.length - 1 ? chars[cIdx + 1] : (i + matchedWord.length < part.length ? part[i + matchedWord.length] : '');
+                const contextPinyin = resolveContextPinyin(c, prev, next, matchedWord);
+                if (contextPinyin) return contextPinyin;
+                return getCharPinyin(c);
+              });
+              pinyin = syllables.join(' ').trim();
+            }
+
+            const zhuyin = pinyin ? pinyinToZhuyin(pinyin) : '';
+            let explanation = matchedEntry?.explanation || `「${matchedWord}」常用國語詞彙，表示特定概念、事物名稱或動作。`;
+            let english = matchedEntry?.english || getWordEnglishTranslation(matchedWord);
+            let example = matchedEntry?.example || generateGrade5ExampleSentence(matchedWord);
+
+            result.push({
+              id: 'w_' + Date.now() + '_' + tokenIdx++,
+              text: matchedWord,
+              pinyin: pinyin,
+              zhuyin: zhuyin,
+              explanation: explanation,
+              english: english,
+              example: example,
+              isPunctuation: false
+            });
+
+            i += matchedWord.length;
+          }
         }
       }
       return result;
@@ -1352,7 +1393,7 @@
     function App() {
       const [mode, setMode] = useState('student'); // 'student' | 'teacher'
       const [articles, setArticles] = useState(() => {
-        const saved = localStorage.getItem('zh_reading_articles_v14');
+        const saved = localStorage.getItem('zh_reading_articles_v15');
         if (saved) {
           try {
             const parsed = JSON.parse(saved);
@@ -1486,7 +1527,7 @@
 
       // Auto-save articles to localStorage on change
       useEffect(() => {
-        localStorage.setItem('zh_reading_articles_v14', JSON.stringify(articles));
+        localStorage.setItem('zh_reading_articles_v15', JSON.stringify(articles));
       }, [articles]);
 
       const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0] || INITIAL_ARTICLES[0];
@@ -1911,10 +1952,41 @@
                     </div>
                   ) : (
                     activeArticle.words.map((word, idx) => {
+                      // 1. Section Header Banner (e.g. 【注釋】, 【語譯】, 【賞析】)
+                      if (word.isSectionHeader) {
+                        const icon = word.text.includes('注釋') || word.text.includes('解釋') ? '📝' : word.text.includes('語譯') ? '📖' : word.text.includes('賞析') ? '💡' : word.text.includes('人物') ? '👥' : word.text.includes('前情') ? '📜' : '📌';
+                        return (
+                          <div key={idx} className="basis-full w-full mt-8 mb-4 pt-5 border-t-2 border-amber-200/90 flex items-center gap-3">
+                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-amber-500 text-stone-950 font-black font-serif text-base sm:text-lg shadow-sm tracking-wide">
+                              <span>{icon}</span>
+                              <span>{word.text}</span>
+                            </span>
+                            <div className="h-0.5 flex-1 bg-gradient-to-r from-amber-200 to-transparent rounded-full" />
+                          </div>
+                        );
+                      }
+
+                      // 2. Line Break and Paragraph Break
+                      if (word.isNewline) {
+                        if (word.isParagraphBreak) {
+                          return <div key={idx} className="basis-full w-full h-5 sm:h-7" />;
+                        }
+                        return <div key={idx} className="basis-full w-full h-1 sm:h-2" />;
+                      }
+
+                      // 3. Footnote Circled Numbers and Punctuation
                       if (word.isPunctuation) {
+                        if (/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬]+$/.test(word.text)) {
+                          return (
+                            <span key={idx} className="inline-flex items-center justify-center text-amber-800 bg-amber-100 font-bold px-1.5 py-0.5 rounded-full text-xs font-sans align-super mr-0.5 shadow-sm">
+                              {word.text}
+                            </span>
+                          );
+                        }
                         return <span key={idx} className={`${getFontSizeClass()} text-stone-700 font-sans`}>{word.text}</span>;
                       }
 
+                      // 4. Interactive Word
                       const resolvedPinyin = word.pinyin || word.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
                       const resolvedZhuyin = word.zhuyin || pinyinToZhuyin(resolvedPinyin);
                       const phoneticText = phoneticMode === 'zhuyin' ? resolvedZhuyin : resolvedPinyin;

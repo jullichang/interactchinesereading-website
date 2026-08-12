@@ -27,23 +27,68 @@ export function getCharPinyin(char: string): string {
 export function autoSegmentChineseText(text: string): SegmentedWord[] {
   if (!text || !text.trim()) return [];
 
-  const punctuationRegex = /([，。！？、；：「」『』（）《》\n\r\t \-\.,!?]+)/g;
-  const rawParts = text.split(punctuationRegex).filter(Boolean);
-
+  const lines = text.split(/\r?\n/);
   const result: SegmentedWord[] = [];
   let tokenIdx = 0;
 
-  for (const part of rawParts) {
-    if (punctuationRegex.test(part)) {
+  for (let lIdx = 0; lIdx < lines.length; lIdx++) {
+    const line = lines[lIdx];
+    const trimmed = line.trim();
+
+    // If line is empty, create a paragraph break
+    if (!trimmed) {
       result.push({
-        id: generateId(`p${tokenIdx++}`),
-        text: part,
+        id: generateId(`p_nl_${tokenIdx++}`),
+        text: '\n\n',
         pinyin: '',
         zhuyin: '',
         isPunctuation: true,
+        isNewline: true,
+        isParagraphBreak: true,
       });
       continue;
     }
+
+    // If not first line and previous line was not empty, create a line break
+    if (lIdx > 0 && lines[lIdx - 1].trim()) {
+      result.push({
+        id: generateId(`p_nl_${tokenIdx++}`),
+        text: '\n',
+        pinyin: '',
+        zhuyin: '',
+        isPunctuation: true,
+        isNewline: true,
+      });
+    }
+
+    // Detect Section Headers (e.g. 【注釋】/注釋, 【語譯】/語譯, 【賞析】/賞析, 【人物介紹】, 【前情提要】, 【前言】)
+    if (/^(【.*】|注釋|語譯|賞析|人物介紹|前情提要|前言)$/.test(trimmed)) {
+      result.push({
+        id: generateId(`sec_${tokenIdx++}`),
+        text: trimmed,
+        pinyin: '',
+        zhuyin: '',
+        isSectionHeader: true,
+        isPunctuation: false,
+      });
+      continue;
+    }
+
+    // Segment line into punctuation, footnote symbols and words
+    const punctuationRegex = /([，。！？、；：「」『』（）《》 \-\.,!?①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬]+)/g;
+    const rawParts = line.split(punctuationRegex).filter(Boolean);
+
+    for (const part of rawParts) {
+      if (punctuationRegex.test(part)) {
+        result.push({
+          id: generateId(`p_${tokenIdx++}`),
+          text: part,
+          pinyin: '',
+          zhuyin: '',
+          isPunctuation: true,
+        });
+        continue;
+      }
 
     let i = 0;
     while (i < part.length) {

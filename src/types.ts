@@ -11,6 +11,9 @@ export interface SegmentedWord {
   examplePinyin?: string;
   exampleZhuyin?: string;
   isPunctuation?: boolean;
+  isSectionHeader?: boolean;
+  isNewline?: boolean;
+  isParagraphBreak?: boolean;
 }
 
 export interface QuizQuestion {
