@@ -41,46 +41,20 @@ export const EXTENSIVE_CHAR_PINYIN: Record<string, string> = {
   '芽': 'yá', '苗': 'miáo', '果': 'guǒ', '實': 'shí', '春': 'chūn', '夏': 'xià', '秋': 'qiū', '冬': 'dōng', '晨': 'chén', '朝': 'zhāo',
   '午': 'wǔ', '暮': 'mù', '晚': 'wǎn', '夜': 'yè', '空': 'kōng', '陸': 'lù', '洲': 'zhōu', '界': 'jiè', '境': 'jìng', '宇': 'yǔ', '宙': 'zhòu',
 
-  // Animals & Plants (教育部審音標準)
-  '兔': 'tù', '烏': 'wū', '龜': 'guī', '鳥': 'niǎo', '魚': 'yú', '貓': 'māo', '狗': 'gǒu', '馬': 'mǎ', '牛': 'niú', '羊': 'yáng',
-  '豬': 'zhū', '雞': 'jī', '鴨': 'yā', '鵝': 'é', '虎': 'hǔ', '獅': 'shī', '象': 'xiàng', '猴': 'hóu', '鹿': 'lù', '熊': 'xióng',
-  '蝶': 'dié', '蟲': 'chóng', '蜜': 'mì', '蜂': 'fēng', '蟻': 'yǐ', '蛇': 'shé', '蛙': 'wā', '豹': 'bào', '狼': 'láng', '狐': 'hú',
-  '狸': 'lí', '鶴': 'hè', '鷹': 'yīng', '燕': 'yàn', '雀': 'què', '鷗': 'ōu', '鯨': 'jīng', '豚': 'tún', '蝦': 'xiā', '蟹': 'xiè',
-  '蝸': 'guā', '松': 'sōng', '柏': 'bǎi', '竹': 'zhú', '梅': 'méi', '蘭': 'lán', '菊': 'jú', '荷': 'hé', '蓮': 'lián', '柳': 'liǔ',
-  '桃': 'táo', '李': 'lǐ', '杏': 'xìng', '楓': 'fēng', '櫻': 'yīng', '薔': 'qiáng', '薇': 'wēi', '藤': 'téng', '藻': 'zǎo', '菌': 'jūn',
-
-  // Education, Culture, School, Books & Society
-  '中': 'zhōng', '華': 'huá', '語': 'yǔ', '文': 'wén', '字': 'zì', '詞': 'cí', '句': 'jù', '章': 'zhāng', '篇': 'piān', '段': 'duàn',
-  '課': 'kè', '校': 'xiào', '師': 'shī', '生': 'shēng', '友': 'yǒu', '朋': 'péng', '同': 'tóng', '學': 'xué', '班': 'bān', '級': 'jí',
-  '書': 'shū', '筆': 'bǐ', '紙': 'zhǐ', '墨': 'mò', '硯': 'yàn', '桌': 'zhuō', '椅': 'yǐ', '室': 'shì', '堂': 'táng', '館': 'guǎn',
-  '籍': 'jí', '冊': 'cè', '卷': 'juàn', '本': 'běn', '頁': 'yè', '行': 'háng', '圖': 'tú', '畫': 'huà', '影': 'yǐng', '像': 'xiàng',
-  '考': 'kǎo', '試': 'shì', '題': 'tí', '目': 'mù', '答': 'dá', '案': 'àn', '分': 'fēn', '數': 'shù', '成': 'chéng', '績': 'jì',
-  '優': 'yōu', '良': 'liáng', '及': 'jí', '格': 'gé', '獎': 'jiǎng', '狀': 'zhuàng', '榜': 'bǎng', '競': 'jìng', '賽': 'sài', '練': 'liàn',
-  '市': 'shì', '國': 'guó', '民': 'mín', '公': 'gōng', '園': 'yuán', '路': 'lù', '街': 'jiē', '巷': 'xiàng', '橋': 'qiáo', '車': 'chē',
-  '船': 'chuán', '飛': 'fēi', '站': 'zhàn', '港': 'gǎng', '店': 'diàn', '場': 'chǎng', '院': 'yuàn', '局': 'jú', '所': 'suǒ', '社': 'shè',
-
-  // Emotions, Virtues & Thinking
-  '愛': 'ài', '喜': 'xǐ', '歡': 'huān', '樂': 'lè', '悲': 'bēi', '傷': 'shāng', '哀': 'āi', '愁': 'chóu', '怒': 'nù', '懼': 'jù',
-  '怕': 'pà', '驚': 'jīng', '恐': 'kǒng', '慌': 'huāng', '急': 'jí', '忙': 'máng', '憂': 'yōu', '慮': 'lǜ', '思': 'sī', '念': 'niàn',
-  '德': 'dé', '智': 'zhì', '體': 'tǐ', '群': 'qún', '美': 'měi', '善': 'shàn', '真': 'zhēn', '誠': 'chéng', '信': 'xìn', '義': 'yì',
-  '禮': 'lǐ', '廉': 'lián', '恥': 'chǐ', '孝': 'xiào', '順': 'shùn', '仁': 'rén', '勇': 'yǒng', '毅': 'yì', '恆': 'héng', '忍': 'rěn',
-  '堅': 'jiān', '持': 'chí', '努': 'nǔ', '力': 'lì', '勤': 'qín', '儉': 'jiǎn', '謙': 'qiān', '遜': 'xùn', '敬': 'jìng', '重': 'zhòng',
-
-  // Colors, Shapes & Descriptions
-  '紅': 'hóng', '橙': 'chéng', '黃': 'huáng', '綠': 'lǜ', '藍': 'lán', '靛': 'diàn', '紫': 'zǐ', '黑': 'hēi', '白': 'bái', '灰': 'huī',
-  '金': 'jīn', '銀': 'yín', '粉': 'fěn', '棕': 'zōng', '碧': 'bì', '翠': 'cuì', '朱': 'zhū', '青': 'qīng', '圓': 'yuán', '方': 'fāng',
-  '長': 'cháng', '短': 'duǎn', '高': 'gāo', '矮': 'ǎi', '大': 'dà', '小': 'xiǎo', '多': 'duō', '少': 'shǎo', '重': 'zhòng', '輕': 'qīng',
-  '粗': 'cū', '細': 'xì', '厚': 'hòu', '薄': 'báo', '寬': 'kuān', '窄': 'zhǎi', '深': 'shēn', '淺': 'qiǎn', '遠': 'yuǎn', '近': 'jìn',
-  '快': 'kuài', '慢': 'màn', '硬': 'yìng', '軟': 'ruǎn', '濃': 'nóng', '淡': 'dàn', '明': 'míng', '暗': 'àn', '亮': 'liàng',
-  '香': 'xiāng', '臭': 'chòu', '甜': 'tián', '苦': 'kǔ', '酸': 'suān', '辣': 'là', '鹹': 'xián', '鮮': 'xiān',
-
-  // Numbers & Quantities
+  // Special Poem Characters from 《在天晴了的時候》 & Literature
   '徑': 'jìng', '潤': 'rùn', '炫': 'xuàn', '耀': 'yào', '淨': 'jìng', '塵': 'chén', '垢': 'gòu', '膽': 'dǎn', '怯': 'qiè', '菊': 'jú',
   '瓣': 'bàn', '綻': 'zhàn', '透': 'tòu', '抖': 'dǒu', '珠': 'zhū', '鳳': 'fèng', '蝶': 'dié', '兒': 'ér', '飾': 'shì', '彩': 'cǎi',
   '曝': 'pù', '赤': 'chì', '腳': 'jiǎo', '攜': 'xié', '踏': 'tà', '涉': 'shè', '霾': 'mái', '暈': 'yùn', '皺': 'zhòu', '跡': 'jì',
+  '候': 'hòu', '該': 'gāi', '爽': 'shuǎng', '柔': 'róu', '抬': 'tái', '頭': 'tóu', '試': 'shì', '寒': 'hán', '推': 'tuī',
+
+  // Animals & Plants
+  '兔': 'tù', '烏': 'wū', '龜': 'guī', '鳥': 'niǎo', '魚': 'yú', '貓': 'māo', '狗': 'gǒu', '馬': 'mǎ', '牛': 'niú', '羊': 'yáng',
+  '豬': 'zhū', '雞': 'jī', '鴨': 'yā', '鵝': 'é', '虎': 'hǔ', '獅': 'shī', '象': 'xiàng', '猴': 'hóu', '鹿': 'lù', '熊': 'xióng',
+  '蝸': 'guā', '松': 'sōng', '柏': 'bǎi', '竹': 'zhú', '梅': 'méi', '蘭': 'lán', '荷': 'hé', '蓮': 'lián', '柳': 'liǔ', '楓': 'fēng',
+
+  // Numbers & Quantities
   '零': 'líng', '一': 'yī', '二': 'èr', '三': 'sān', '四': 'sì', '五': 'wǔ', '六': 'liù', '七': 'qī', '八': 'bā', '九': 'jiǔ',
-  '十': 'shí', '百': 'bǎi', '千': 'qiān', '萬': 'wàn', '億': 'yì', '兆': 'zhào', '第': 'dì', '幾': 'jǐ', '雙': 'shuāng', '對': 'duì',
-  '隻': 'zhī', '支': 'zhī', '條': 'tiáo', '張': 'zhāng', '把': 'bǎ', '座': 'zuò', '棟': 'dòng', '輛': 'liàng', '艘': 'sōu', '架': 'jià'
+  '十': 'shí', '百': 'bǎi', '千': 'qiān', '萬': 'wàn', '億': 'yì', '雙': 'shuāng', '對': 'duì', '隻': 'zhī', '條': 'tiáo', '張': 'zhāng'
 };
 
 // 2. Comprehensive Character English Translation Knowledge Base
@@ -93,52 +67,53 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
   '沒': 'not / have not', '看': 'to look / see / watch', '好': 'good / well', '自': 'self / from', '那': 'that / those',
   '後': 'after / behind', '能': 'can / be able to', '對': 'correct / towards / right', '下': 'down / below / under',
   '過': 'to pass / experienced', '得': 'structural particle', '裡': 'inside / in', '道': 'road / way / speak',
-  '麼': 'interrogative suffix', '起': 'to rise / start', '來': 'to come', '都': 'all / both', '想': 'to think / want / miss',
-  '生': 'life / student / born', '家': 'family / home', '可': 'can / may', '如': 'as / if / like', '但': 'but / however',
-  '因': 'cause / reason', '為': 'because / for', '只': 'only / merely', '從': 'from / through', '把': 'structural particle / hold',
-  '被': 'passive marker / by', '給': 'to give / for', '問': 'to ask', '答': 'to answer / reply', '聽': 'to listen / hear',
-  '寫': 'to write', '讀': 'to read / study', '走': 'to walk / leave', '跑': 'to run', '跳': 'to jump / leap',
-  '爬': 'to crawl / climb', '飛': 'to fly', '游': 'to swim', '開': 'to open / start / drive', '關': 'to close / turn off',
-  '進': 'to enter', '出': 'to go out / exit', '買': 'to buy', '賣': 'to sell', '做': 'to do / make',
-  '作': 'to make / work', '坐': 'to sit', '座': 'seat / place', '站': 'to stand / station', '吃': 'to eat',
-  '喝': 'to drink', '睡': 'to sleep', '醒': 'to wake up', '穿': 'to wear', '戴': 'to put on (hat/glasses)',
-  '洗': 'to wash / clean', '玩': 'to play', '學': 'to learn / study', '教': 'to teach', '記': 'to remember / record',
-  '忘': 'to forget', '帶': 'to bring / carry', '拿': 'to take / hold', '放': 'to put / release', '找': 'to look for / find',
-  '話': 'words / speech', '已': 'already', '經': 'pass through / classic', '最': 'most / -est', '很': 'very',
-  '太': 'too / extremely', '更': 'even more', '真': 'real / true / really', '常': 'often / frequent', '總': 'always / total',
   '天': 'day / sky', '地': 'earth / ground / land', '日': 'sun / day', '月': 'moon / month', '星': 'star',
-  '光': 'light / ray', '風': 'wind', '雨': 'rain', '雪': 'snow', '雲': 'cloud', '雷': 'thunder', '電': 'electricity',
-  '山': 'mountain / hill', '水': 'water', '海': 'sea / ocean', '河': 'river', '湖': 'lake', '江': 'river',
-  '樹': 'tree', '木': 'wood / timber', '林': 'woods / forest', '森': 'dense forest', '草': 'grass', '花': 'flower / blossom',
-  '葉': 'leaf', '石': 'stone / rock', '土': 'soil / earth', '沙': 'sand', '春': 'spring', '夏': 'summer', '秋': 'autumn / fall',
-  '冬': 'winter', '晨': 'morning / dawn', '晚': 'evening / late', '夜': 'night', '晴': 'sunny / clear', '陰': 'overcast / cloudy',
-  '冷': 'cold', '熱': 'hot / heat', '暖': 'warm', '涼': 'cool / refreshing', '兔': 'rabbit / hare', '烏': 'dark / crow',
-  '龜': 'turtle / tortoise', '鳥': 'bird', '魚': 'fish', '貓': 'cat', '狗': 'dog', '馬': 'horse', '牛': 'ox / cow',
-  '羊': 'sheep / goat', '豬': 'pig / swine', '雞': 'chicken', '鴨': 'duck', '鵝': 'goose', '虎': 'tiger', '獅': 'lion',
-  '中': 'middle / center / Chinese', '華': 'splendid / Chinese', '語': 'language / spoken words', '文': 'language / writing / text',
-  '字': 'character / word', '詞': 'vocabulary / term', '句': 'sentence', '課': 'lesson / class', '校': 'school',
-  '師': 'teacher / master', '友': 'friend', '朋': 'friend / buddy', '同': 'same / together', '書': 'book',
-  '筆': 'pen / pencil', '紙': 'paper', '桌': 'table / desk', '椅': 'chair', '室': 'room', '堂': 'hall / classroom',
-  '館': 'pavilion / building / library', '市': 'city / market', '國': 'country / nation', '民': 'people / citizen',
-  '車': 'car / vehicle', '路': 'road / street', '房': 'house / room', '門': 'door / gate', '窗': 'window',
-  '故事': 'story / tale', '比賽': 'competition / contest', '跑步': 'running / to run', '睡覺': 'to sleep',
-  '覺得': 'to feel / think', '自己': 'oneself', '一定': 'definitely / surely', '雖然': 'although', '但是': 'but / however',
-  '最後': 'finally / last', '終點': 'finish line', '成功': 'success / succeed', '堅持': 'to persist / persevere',
-  '大自然': 'nature', '學習': 'to learn / study', '中文': 'Chinese language', '快樂': 'happy / joyful',
-  '閱讀': 'reading / to read', '成長': 'to grow up / growth', '我們': 'we / us', '每天': 'every day',
-  '認真': 'serious / diligent', '美麗': 'beautiful / lovely', '老師': 'teacher', '學生': 'student', '同學': 'classmate',
-  '學校': 'school', '朋友': 'friend', '圖書': 'books / literature', '圖書館': 'library', '體育': 'physical education / sports',
-  '操場': 'sports ground / playground', '教室': 'classroom', '森林': 'forest / woods', '陽光': 'sunlight / sunshine',
-  '花朵': 'flower / blossom', '希望': 'hope / wish', '夢想': 'dream / aspiration', '努力': 'diligent / hardworking',
-  '生活': 'life / living', '家庭': 'family / household', '父母': 'parents', '爸爸': 'dad / father', '媽媽': 'mom / mother',
-  '哥哥': 'elder brother', '姐姐': 'elder sister', '弟弟': 'younger brother', '妹妹': 'younger sister',
-  '爺爺': 'grandfather', '奶奶': 'grandmother', '早晨': 'morning', '下午': 'afternoon', '晚上': 'evening / night',
-  '今天': 'today', '明天': 'tomorrow', '昨天': 'yesterday', '時間': 'time', '活動': 'activity / event',
-  '運動': 'exercise / sport', '保護': 'to protect / safeguard', '幫助': 'to help / assist', '分享': 'to share',
-  '健康': 'healthy / health', '平安': 'safe and sound / peace', '幸福': 'happiness / blessed'
+  '光': 'light / ray', '風': 'wind', '雨': 'rain', '雪': 'snow', '雲': 'cloud', '山': 'mountain / hill',
+  '水': 'water', '海': 'sea / ocean', '河': 'river', '湖': 'lake', '樹': 'tree', '木': 'wood / tree',
+  '草': 'grass', '花': 'flower / blossom', '葉': 'leaf', '石': 'stone / rock', '土': 'soil / earth',
+  '春': 'spring', '夏': 'summer', '秋': 'autumn / fall', '冬': 'winter', '晴': 'sunny / clear', '陰': 'overcast / cloudy',
+  '冷': 'cold', '熱': 'hot / heat', '暖': 'warm', '涼': 'cool / refreshing', '兔': 'rabbit / hare', '龜': 'turtle / tortoise',
+  '徑': 'path / pathway', '潤': 'moist / moisten', '泥': 'mud / earth', '路': 'road / path', '定': 'certain / set',
+  '爽': 'refreshing / frank', '柔': 'gentle / soft', '炫': 'dazzle / show off', '耀': 'shine / display',
+  '新': 'new / fresh', '綠': 'green', '淨': 'clean / pure', '塵': 'dust', '垢': 'dirt / grime',
+  '怯': 'timid / shy', '白': 'white', '菊': 'chrysanthemum', '慢': 'slow', '抬': 'to lift / raise',
+  '頭': 'head / top', '試': 'to try / test', '寒': 'cold / chilly', '瓣': 'petal', '綻': 'to burst open / bloom',
+  '透': 'through / fully', '抖': 'to shake / tremble', '珠': 'drop / bead / pearl', '鳳': 'phoenix',
+  '蝶': 'butterfly', '兒': 'child / suffix', '間': 'between / room', '閒': 'leisure / free', '遊': 'to roam / swim / travel',
+  '飾': 'adorn / ornament', '彩': 'color / colorful', '智': 'wisdom / intellect', '慧': 'intelligence',
+  '書': 'book', '頁': 'page', '曝': 'to sun / expose to sun', '赤': 'bare / red', '腳': 'foot / leg',
+  '攜': 'to carry / hold hand', '手': 'hand', '踏': 'to step on / tread', '涉': 'to wade / cross water',
+  '溪': 'creek / stream', '流': 'to flow / stream', '推': 'to push', '霾': 'haze / gloom', '暈': 'ripple / halo',
+  '皺': 'wrinkle / ripple', '移': 'to move', '動': 'to move / action', '暗': 'dark / dim', '跡': 'trace / footprint'
 };
 
 // 3. High Precision Contextual Chinese Vocabulary Knowledge Base (Grade 5 Elementary Level - 教育部國語辭典簡編本標準)
+export const VOCABULARY_KNOWLEDGE_BASE: Record<string, DictEntry> = {
+  // 《在天晴了的時候》全篇專屬詞彙（國小五年級國語教材精選）
+  '在天晴了的時候': {
+    pinyin: 'zài tiān qíng le de shí hòu',
+    explanation: '當雨過天晴、陽光重新灑落在大地上的美好時刻。',
+    english: 'when the sky clears up',
+    example: '在天晴了的時候，全班同學相約到戶外進行大自然的生態觀察。'
+  },
+  '天晴': {
+    pinyin: 'tiān qíng',
+    explanation: '雨止雲散，天空呈現晴朗明亮的狀態。',
+    english: 'clearing up / sunny sky',
+    example: '連日的大雨過後終於天晴，操場上傳來同學們歡樂的打球聲。'
+  },
+  '時候': {
+    pinyin: 'shí hòu',
+    explanation: '特定的一段時間或時刻。',
+    english: 'time / moment / when',
+    example: '讀小學五年級的時候，我們學會了更多團隊合作與自主探索的能力。'
+  },
+  '該': {
+    pinyin: 'gāi',
+    explanation: '應當、應該，表示理所當然。',
+    english: 'should / ought to',
+    example: '放學回家後，我們該先妥善規劃時間並認真完成當日功課。'
+  },
   '小徑': {
     pinyin: 'xiǎo jìng',
     explanation: '狹窄細長的小路。',
@@ -147,15 +122,33 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
   },
   '走走': {
     pinyin: 'zǒu zǒu',
-    explanation: '步行漫步，放鬆心情。',
+    explanation: '步行漫步以放鬆心情。',
     english: 'to take a walk / stroll',
     example: '放學後到公園走走，能讓整天學習的疲憊頓時消失。'
+  },
+  '給': {
+    pinyin: 'gěi',
+    explanation: '介詞，引進動作的施事者，相當於「被」或「讓」。',
+    english: 'by / for / give',
+    example: '給雨水滋潤過的花草，散發出清新怡人的自然香氣。'
+  },
+  '潤過': {
+    pinyin: 'rùn guò',
+    explanation: '被水分滋養浸潤過。',
+    english: 'moistened / refreshed by moisture',
+    example: '被晨露潤過的花瓣顯得格外嬌豔動人。'
   },
   '泥路': {
     pinyin: 'ní lù',
     explanation: '未經鋪設柏油或水泥的泥土道路。',
     english: 'muddy road / dirt path',
     example: '下過大雨後的鄉間泥路雖然有些濕滑，卻散發著青草的泥土香氣。'
+  },
+  '一定': {
+    pinyin: 'yī dìng',
+    explanation: '必定、必然，表示毫無疑問。',
+    english: 'definitely / certainly / surely',
+    example: '只要平時做好充分的準備，期末考試一定能展現好實力。'
   },
   '涼爽': {
     pinyin: 'liáng shuǎng',
@@ -223,17 +216,71 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
     english: 'small white daisy / chrysanthemum',
     example: '草地上盛開的小白菊在陽光照耀下顯得格外清新可愛。'
   },
+  '慢慢的': {
+    pinyin: 'màn màn de',
+    explanation: '速度從容緩慢地。',
+    english: 'slowly / gradually',
+    example: '太陽慢慢的從東方山頭升起，將溫暖的陽光灑向校園。'
+  },
   '抬起': {
     pinyin: 'tái qǐ',
     explanation: '向上舉起或仰起。',
     english: 'to lift up / raise',
     example: '同學們抬起頭專注地看著黑板上的自然科學圖解。'
   },
+  '它們': {
+    pinyin: 'tā men',
+    explanation: '非人物的多數事物或動植物之稱呼。',
+    english: 'they / them (non-human)',
+    example: '花園裡的玫瑰花競相盛開，它們為校園增添了繽紛色彩。'
+  },
+  '頭': {
+    pinyin: 'tóu',
+    explanation: '物體的頂端或人體頭部。',
+    english: 'head / top',
+    example: '小草挺起了綠油油的頭，迎向晨曦的陽光。'
+  },
+  '試試': {
+    pinyin: 'shì shì',
+    explanation: '嘗試探索、體會觀察。',
+    english: 'to try / test out',
+    example: '面對新的科學實驗，大家不妨多試試不同的觀察角度。'
+  },
+  '寒': {
+    pinyin: 'hán',
+    explanation: '寒冷、氣溫低下。',
+    english: 'cold / chill',
+    example: '雖然早晨有些微寒，但晨跑讓同學們整天精神充沛。'
+  },
+  '暖': {
+    pinyin: 'nuǎn',
+    explanation: '溫暖、和煦適宜。',
+    english: 'warm / warmth',
+    example: '冬日午後溫暖的陽光照在身上，感覺格外舒服。'
+  },
+  '然後': {
+    pinyin: 'rán hòu',
+    explanation: '連詞，表示接續在某一動作之後。',
+    english: 'then / afterward',
+    example: '我們先詳細列出自然專題的步驟，然後分工合作進行觀察。'
+  },
+  '一瓣瓣': {
+    pinyin: 'yī bàn bàn',
+    explanation: '一片接著一片的花瓣。',
+    english: 'petal by petal',
+    example: '春天盛開的杜鵑花，一瓣瓣在微風中輕輕擺動。'
+  },
   '綻透': {
     pinyin: 'zhàn tòu',
     explanation: '花朵完全盛開舒展。',
     english: 'to bloom fully / burst into full blossom',
     example: '春風吹拂下，花園裡的花苞一朵朵綻透開來。'
+  },
+  '抖去': {
+    pinyin: 'dǒu qù',
+    explanation: '輕輕晃動使附著的水滴掉落。',
+    english: 'to shake off',
+    example: '小鳥在樹枝上抖去羽毛上的露珠，展翅飛向藍天。'
   },
   '水珠': {
     pinyin: 'shuǐ zhū',
@@ -265,6 +312,18 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
     english: 'to stroll leisurely / wander around',
     example: '我們在風景優美的湖畔悠閒閒遊，欣賞湖光山色。'
   },
+  '把': {
+    pinyin: 'bǎ',
+    explanation: '介詞，引進動作所處置的對象。',
+    english: 'disposal marker / hold',
+    example: '請同學們把看完的圖書放回原本的書架上。'
+  },
+  '牠': {
+    pinyin: 'tā',
+    explanation: '動物的第三人稱代稱。',
+    english: 'it (animal)',
+    example: '小貓懶洋洋地趴在門口曬太陽，牠看起來非常享受。'
+  },
   '飾彩': {
     pinyin: 'shì cǎi',
     explanation: '裝飾著繽紛多彩的花紋顏色。',
@@ -283,11 +342,77 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
     english: 'page of a book / book leaf',
     example: '他輕輕翻開散發墨香的書頁，沉浸在精彩的故事中。'
   },
+  '曝著': {
+    pinyin: 'pù zhe',
+    explanation: '在陽光底下照曬。',
+    english: 'basking in / exposing to the sun',
+    example: '小貓舒服地曝著溫暖的冬陽，在門口打起瞌睡。'
+  },
   '陽光': {
     pinyin: 'yáng guāng',
     explanation: '日光、太陽所發出的光芒。',
     english: 'sunlight / sunshine',
     example: '溫暖的陽光穿透樹梢灑在走廊上，感覺十分舒適。'
+  },
+  '一開一收': {
+    pinyin: 'yī kāi yī shōu',
+    explanation: '張開與合攏規律交替進行。',
+    english: 'opening and closing rhythmically',
+    example: '蝴蝶停在花蕊上，雙翅一開一收地輕輕扇動著。'
+  },
+  '吧': {
+    pinyin: 'ba',
+    explanation: '語氣詞，表示提議、商量或催促。',
+    english: 'modal particle for suggestion',
+    example: '大家一起到運動場上練習接力跑吧！'
+  },
+  '赤著腳': {
+    pinyin: 'chì zhe jiǎo',
+    explanation: '光著雙腳沒有穿鞋襪。',
+    english: 'barefoot / with bare feet',
+    example: '小孩子在乾淨的沙灘上赤著腳奔跑，開心極了。'
+  },
+  '攜著手': {
+    pinyin: 'xié zhe shǒu',
+    explanation: '互相牽著手、並肩前進。',
+    english: 'holding hands / hand in hand',
+    example: '同學們攜著手一起邁向登山步道終點，展現團結精神。'
+  },
+  '踏著': {
+    pinyin: 'tà zhe',
+    explanation: '用腳踩在地面上走動。',
+    english: 'treading / stepping on',
+    example: '我們踏著輕快的腳步，走進綠意盎然的自然森林。'
+  },
+  '新泥': {
+    pinyin: 'xīn ní',
+    explanation: '雨後滋潤初生鬆軟的泥土。',
+    english: 'fresh moist soil / soft mud',
+    example: '春雨過後，鄉間小路散發著新泥與草木交織的芬芳。'
+  },
+  '涉過': {
+    pinyin: 'shè guò',
+    explanation: '徒步趟水走過淺水處。',
+    english: 'to wade across / ford (a stream)',
+    example: '登山隊員穿上溯溪鞋，安全地涉過清澈的小溪流。'
+  },
+  '溪流': {
+    pinyin: 'xī liú',
+    explanation: '山間或林間流動的小型河水。',
+    english: 'stream / brook / creek',
+    example: '山谷中的溪流清澈見底，水中游著許多活潑的小魚。'
+  },
+  '新陽': {
+    pinyin: 'xīn yáng',
+    explanation: '雨後初晴或清晨初升的溫暖陽光。',
+    english: 'fresh sunlight / morning sun',
+    example: '雨過天晴，新陽穿透雲層照亮了大地。'
+  },
+  '推開': {
+    pinyin: 'tuī kāi',
+    explanation: '用力推使事物向兩旁分開。',
+    english: 'to push open / push away',
+    example: '一陣清風推開了烏雲，天空重現萬里晴空。'
   },
   '陰霾': {
     pinyin: 'yīn mái',
@@ -313,6 +438,12 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
     english: 'rippling / stirred with gentle ripples',
     example: '一陣微風吹過平靜的池塘，水面上頓時暈皺起圈圈波紋。'
   },
+  '看': {
+    pinyin: 'kàn',
+    explanation: '用眼睛觀察或欣賞景象。',
+    english: 'to look / see / watch',
+    example: '站在高處遠看山巒起伏，讓人心曠神怡。'
+  },
   '山間': {
     pinyin: 'shān jiān',
     explanation: '群山之中的空間或區域。',
@@ -331,12 +462,32 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
     english: 'dark green / deep green',
     example: '遠處茂密的山林在陰影下呈現出迷人的暗綠色調。'
   },
+  '雲': {
+    pinyin: 'yún',
+    explanation: '大氣中微小水滴或冰晶聚集形成的白色或灰色浮體。',
+    english: 'cloud',
+    example: '晴空中的白雲千變萬化，宛如一幅幅動態的水彩畫。'
+  },
   '腳跡': {
     pinyin: 'jiǎo jì',
     explanation: '走過後留下的足跡痕跡。',
     english: 'footprints / tracks / traces',
     example: '雪地上留下了小鳥覓食後的一串串可愛腳跡。'
   },
+  '它': {
+    pinyin: 'tā',
+    explanation: '無生命事物或抽象事物的第三人稱代稱。',
+    english: 'it',
+    example: '這篇課文富有詩意，它引導我們細心體會大自然的美好。'
+  },
+  '也': {
+    pinyin: 'yě',
+    explanation: '副詞，表示同樣、並列或承接。',
+    english: 'also / too',
+    example: '我們在學習課本知識的同時，也要主動參與課外活動。'
+  },
+
+  // 龜兔賽跑與常用詞彙
   '龜兔賽跑': {
     pinyin: 'guī tù sài pǎo',
     explanation: '經典的寓言故事，說明做事踏實、堅持到底才能獲得最後成功。',
@@ -402,12 +553,6 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
     explanation: '指自身本人。',
     english: 'oneself / self',
     example: '五年級的學生要學會自己整理書包並妥善規劃讀書時間。'
-  },
-  '一定': {
-    pinyin: 'yī dìng',
-    explanation: '必定、必然，表示毫無疑問。',
-    english: 'definitely / certainly / surely',
-    example: '只要平時做好充分的準備，期末考試一定能展現好實力。'
   },
   '樹下': {
     pinyin: 'shù xià',
@@ -547,42 +692,6 @@ export const CHARACTER_ENGLISH_MAP: Record<string, string> = {
     english: 'beautiful / lovely / pretty',
     example: '春天的校園裡盛開著杜鵑花，將花圃點綴得格外美麗。'
   },
-  '長大': {
-    pinyin: 'zhǎng dà',
-    explanation: '身體或年齡逐漸成熟。',
-    english: 'to grow up',
-    example: '隨著年齡漸漸長大，我們也學會承擔更多的責任。'
-  },
-  '老師': {
-    pinyin: 'lǎo shī',
-    explanation: '傳授知識、引導品德的教育者。',
-    english: 'teacher / instructor',
-    example: '國語老師教學非常生動，常常帶領大家討論文章的核心大意。'
-  },
-  '學生': {
-    pinyin: 'xué shēng',
-    explanation: '在學校接受教育學習的人。',
-    english: 'student / pupil',
-    example: '五年級學生在走廊上守秩序、有禮貌，展現了良好的品德風範。'
-  },
-  '同學': {
-    pinyin: 'tóng xué',
-    explanation: '在同一個學校或班級共同學習的人。',
-    english: 'classmate / schoolmate',
-    example: '下課時我和同學在樹蔭下討論自然課觀察昆蟲的心得。'
-  },
-  '學校': {
-    pinyin: 'xué xiào',
-    explanation: '專門進行教育與學習的場所。',
-    english: 'school / educational institution',
-    example: '我們的學校環境優美，圖書館裡更有豐富多元的圖書資源。'
-  },
-  '朋友': {
-    pinyin: 'péng yǒu',
-    explanation: '彼此友好、互相支持信賴的人。',
-    english: 'friend / companion',
-    example: '真正的朋友會在我們遇到困難時伸出援手並給予真誠鼓勵。'
-  },
   '圖書館': {
     pinyin: 'tú shū guǎn',
     explanation: '蒐集、整理並供讀者借閱圖書資訊的文化機構。',
@@ -668,26 +777,26 @@ export function resolveContextPinyin(char: string, prevChar: string, nextChar: s
     return 'dì';
   }
 
-  // 3. 著: 看著/聽著/走著 -> zhe; 著急 -> zháo; 著名/著作 -> zhù
+  // 3. 著: 看著/聽著/走著/炫耀著/曝著/赤著/攜著/踏著 -> zhe; 著急 -> zháo; 著名/著作 -> zhù
   if (char === '著') {
     if (nextChar === '急' || nextChar === '涼') return 'zháo';
     if (nextChar === '名' || nextChar === '作' || nextChar === '述' || nextChar === '手') return 'zhù';
     return 'zhe';
   }
 
-  // 4. 了: 來了/到了/贏了 -> le; 了解/明了 -> liǎo
+  // 4. 了: 來了/到了/贏了/天晴了/陰霾了 -> le; 了解/明了 -> liǎo
   if (char === '了') {
     if (nextChar === '解' || nextChar === '結' || nextChar === '不得') return 'liǎo';
     return 'le';
   }
 
-  // 5. 子: 兔子/椅子/桌子/帽子 -> zi (neutral); 子孫/子女 -> zǐ
+  // 5. 子: 兔子/一下子/影子/桌子 -> zi (neutral); 子孫/子女 -> zǐ
   if (char === '子') {
     if (prevChar) return 'zi';
     return 'zǐ';
   }
 
-  // 6. 們: 我們/你們/他們/孩子們 -> men (neutral)
+  // 6. 們: 我們/你們/他們/它們 -> men (neutral)
   if (char === '們') return 'men';
 
   // 7. 覺: 睡覺/午覺 -> jiào; 覺得/感覺/發覺 -> jué
