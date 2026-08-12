@@ -36,14 +36,32 @@ export const WordDetailPage: React.FC<WordDetailPageProps> = ({
   const [editExample, setEditExample] = useState(word.example || '');
   const [editExamplePinyin, setEditExamplePinyin] = useState(word.examplePinyin || '');
 
+  useEffect(() => {
+    setIsFav(isWordFavorite(word.text));
+    setEditPinyin(word.pinyin || '');
+    setEditZhuyin(word.zhuyin || (word.pinyin ? pinyinToZhuyin(word.pinyin) : ''));
+    setEditExplanation(word.explanation || '');
+    setEditEnglish(word.english || '');
+    setEditExample(word.example || '');
+    setEditExamplePinyin(word.examplePinyin || '');
+  }, [word]);
+
   const zhuyin = word.zhuyin || (word.pinyin ? pinyinToZhuyin(word.pinyin) : '');
-  const exampleZhuyin = word.exampleZhuyin || (word.examplePinyin ? pinyinToZhuyin(word.examplePinyin) : '');
 
   const handlePlayWord = () => {
     setIsPlayingWord(true);
     ttsService.speak(word.text, {
       onEnd: () => setIsPlayingWord(false),
       onError: () => setIsPlayingWord(false),
+    });
+  };
+
+  const handlePlayExplanation = () => {
+    if (!word.explanation) return;
+    setIsPlayingExplanation(true);
+    ttsService.speak(word.explanation, {
+      onEnd: () => setIsPlayingExplanation(false),
+      onError: () => setIsPlayingExplanation(false),
     });
   };
 
@@ -63,7 +81,6 @@ export const WordDetailPage: React.FC<WordDetailPageProps> = ({
 
   const handleSaveEdit = () => {
     const finalZhuyin = editZhuyin || (editPinyin ? pinyinToZhuyin(editPinyin) : '');
-    const finalExampleZhuyin = editExamplePinyin ? pinyinToZhuyin(editExamplePinyin) : '';
 
     const updated: SegmentedWord = {
       ...word,
@@ -73,7 +90,6 @@ export const WordDetailPage: React.FC<WordDetailPageProps> = ({
       english: editEnglish,
       example: editExample,
       examplePinyin: editExamplePinyin,
-      exampleZhuyin: finalExampleZhuyin,
     };
     if (onUpdateWord) {
       onUpdateWord(updated);
@@ -202,16 +218,27 @@ export const WordDetailPage: React.FC<WordDetailPageProps> = ({
 
               {/* Chinese Explanation */}
               <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-stone-400 uppercase tracking-wider">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>繁體中文解釋 (Definition)</span>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-stone-400 uppercase tracking-wider">
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>繁體中文解釋 (Definition)</span>
+                  </div>
+                  {word.explanation && (
+                    <button
+                      onClick={handlePlayExplanation}
+                      className="text-xs text-emerald-700 hover:text-emerald-800 flex items-center gap-1 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 transition-colors"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      <span>{isPlayingExplanation ? '朗讀中...' : '朗讀解釋'}</span>
+                    </button>
+                  )}
                 </div>
                 <div className="text-base text-stone-800 leading-relaxed font-serif bg-stone-50 p-4 rounded-2xl border border-stone-100">
                   {word.explanation || <span className="text-stone-300 italic">尚無中文解釋</span>}
                 </div>
               </div>
 
-              {/* Example Sentence */}
+              {/* Example Sentence without Zhuyin */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-stone-400 uppercase tracking-wider">
@@ -221,21 +248,18 @@ export const WordDetailPage: React.FC<WordDetailPageProps> = ({
                   {word.example && (
                     <button
                       onClick={handlePlayExample}
-                      className="text-xs text-emerald-700 hover:text-emerald-800 flex items-center gap-1 font-bold"
+                      className="text-xs text-emerald-700 hover:text-emerald-800 flex items-center gap-1 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 transition-colors"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
-                      <span>朗讀例句</span>
+                      <span>{isPlayingExample ? '朗讀中...' : '朗讀造句'}</span>
                     </button>
                   )}
                 </div>
 
                 {word.example ? (
-                  <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5 space-y-2">
+                  <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5">
                     <div className="text-lg font-serif font-bold text-stone-900 leading-relaxed">
                       {word.example}
-                    </div>
-                    <div className="text-xs font-mono text-emerald-800 tracking-wider">
-                      {phoneticMode === 'zhuyin' ? exampleZhuyin : word.examplePinyin}
                     </div>
                   </div>
                 ) : (

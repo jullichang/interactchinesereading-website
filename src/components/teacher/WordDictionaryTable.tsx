@@ -210,7 +210,21 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
                       {zhuyin && <div className="text-[11px] text-stone-500">{zhuyin}</div>}
                     </td>
                     <td className="py-3 px-3 text-stone-700 leading-relaxed">
-                      {word.explanation || <span className="text-stone-300">尚未填寫</span>}
+                      {word.explanation ? (
+                        <div className="flex items-start gap-1">
+                          <span className="flex-1">{word.explanation}</span>
+                          <button
+                            type="button"
+                            onClick={() => handlePlay(word.explanation!)}
+                            className="text-stone-400 hover:text-emerald-700 p-0.5 shrink-0 mt-0.5"
+                            title="聽中文解釋朗讀"
+                          >
+                            <Volume2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ) : (
+                        <span className="text-stone-300">尚未填寫</span>
+                      )}
                     </td>
                     <td className="py-3 px-3 text-stone-600 italic">
                       {word.english || <span className="text-stone-300">尚未填寫</span>}

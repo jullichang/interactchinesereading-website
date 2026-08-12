@@ -378,9 +378,19 @@ export const TeacherEditor: React.FC<TeacherEditorProps> = ({
   };
 
   const handleSaveManual = () => {
-    const updated = buildCurrentArticle();
+    let currentWords = words;
+    const cleanContent = content.replace(/[\s\r\n\t]/g, '');
+    const cleanWords = words.map(w => w.text).join('').replace(/[\s\r\n\t]/g, '');
+    
+    // Auto-update segmentation and dictionary if content changed or words are empty
+    if (!currentWords || currentWords.length === 0 || cleanContent !== cleanWords) {
+      currentWords = autoSegmentChineseText(content);
+      setWords(currentWords);
+    }
+
+    const updated = buildCurrentArticle(currentWords);
     onSaveArticle(updated);
-    alert('已成功儲存文章修改！所有變更均已即時保存。');
+    alert('✓ 確定儲存成功！文章、分詞與詞庫均已即時更新並保存。');
   };
 
   const handleDeleteCurrentArticle = () => {
