@@ -15,6 +15,7 @@ interface TeacherEditorProps {
   onDeleteArticle: (articleId: string) => void;
   onSelectWordDetail: (word: SegmentedWord) => void;
   onOpenSettings?: () => void;
+  onBackToReader?: () => void;
 }
 
 export const TeacherEditor: React.FC<TeacherEditorProps> = ({
@@ -23,6 +24,7 @@ export const TeacherEditor: React.FC<TeacherEditorProps> = ({
   onDeleteArticle,
   onSelectWordDetail,
   onOpenSettings,
+  onBackToReader,
 }) => {
   const [title, setTitle] = useState(article.title);
   const [titlePinyin, setTitlePinyin] = useState(article.titlePinyin);
@@ -391,6 +393,27 @@ export const TeacherEditor: React.FC<TeacherEditorProps> = ({
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={handleSaveManual}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 text-xs font-black shadow-md transition-all active:scale-95"
+            >
+              <span>✓ 確定儲存修改</span>
+            </button>
+
+            {onBackToReader && (
+              <button
+                type="button"
+                onClick={() => {
+                  handleSaveManual();
+                  onBackToReader();
+                }}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 text-xs font-bold border border-stone-700 shadow-md transition-all active:scale-95"
+              >
+                <span>👁️ 完成並進入學生模式</span>
+              </button>
+            )}
+
+            <button
+              type="button"
               onClick={handleDeleteCurrentArticle}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-rose-900/60 text-rose-300 text-xs font-medium border border-stone-700 hover:border-rose-700 transition-colors"
             >
@@ -449,6 +472,34 @@ export const TeacherEditor: React.FC<TeacherEditorProps> = ({
           onGenerateSingleWordAi={handleGenerateSingleWordAi}
           loadingWordIndex={loadingWordIndex}
         />
+
+        {/* 5. Bottom Sticky Save Bar */}
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-stone-900/95 backdrop-blur text-white px-6 py-3 rounded-3xl shadow-2xl border border-stone-700 flex items-center gap-4 animate-in fade-in">
+          <span className="text-xs text-stone-300 font-medium hidden sm:inline">
+            目前編輯中：《{title}》
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSaveManual}
+              className="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-stone-950 rounded-2xl text-xs font-black shadow-lg transition active:scale-95 flex items-center gap-1.5"
+            >
+              <span>✓ 確定儲存所有修改</span>
+            </button>
+            {onBackToReader && (
+              <button
+                type="button"
+                onClick={() => {
+                  handleSaveManual();
+                  onBackToReader();
+                }}
+                className="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-2xl text-xs font-bold shadow-lg transition active:scale-95 flex items-center gap-1.5"
+              >
+                <span>👁️ 完成並進入學生閱讀模式</span>
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

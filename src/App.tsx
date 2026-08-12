@@ -213,6 +213,7 @@ export default function App() {
             onDeleteArticle={handleDeleteArticle}
             onSelectWordDetail={handleSelectWord}
             onOpenSettings={() => setIsSettingsModalOpen(true)}
+            onBackToReader={() => handleModeChange('student')}
           />
         ) : (
           <StudentReader

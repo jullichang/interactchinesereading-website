@@ -151,6 +151,7 @@
       const [isPlaying, setIsPlaying] = useState(false);
       const [speechRate, setSpeechRate] = useState(0.85);
       const [favorites, setFavorites] = useState([]);
+      const [saveToast, setSaveToast] = useState(false);
       
       // Teacher Editor Form States
       const [selectedChipIndex, setSelectedChipIndex] = useState(null);
@@ -184,6 +185,12 @@
         setArticles(newArticles);
       };
 
+      // Show Save Toast
+      const triggerSaveSuccess = (message = '✨ 已確定儲存文章修改！') => {
+        setSaveToast(message);
+        setTimeout(() => setSaveToast(false), 3000);
+      };
+
       // Add New Article
       const handleAddNewArticle = () => {
         const newId = 'art-' + Date.now();
@@ -211,6 +218,21 @@
         setActiveArticleId(newId);
         setMode('teacher');
         setIsArticleListOpen(false);
+        triggerSaveSuccess('✨ 已成功新增課文！請在下方編輯標題、內容與詞語，完成後點擊「確定儲存」。');
+      };
+
+      // Explicit Confirm & Save Button Action
+      const handleConfirmSaveArticle = () => {
+        // Save current article to localStorage
+        localStorage.setItem('zh_reading_articles_preview', JSON.stringify(articles));
+        triggerSaveSuccess('✓ 確定儲存成功！文章、詞庫與拼音設定均已保存。');
+      };
+
+      // Save & View in Student Mode
+      const handleSaveAndPreviewStudent = () => {
+        localStorage.setItem('zh_reading_articles_preview', JSON.stringify(articles));
+        setMode('student');
+        triggerSaveSuccess('✓ 已儲存！已為您切換至「學生閱讀模式」進行課文預覽與發音。');
       };
 
       // Delete Article
@@ -316,7 +338,14 @@
       const titleZhuyin = pinyinToZhuyin(activeArticle.titlePinyin || '');
 
       return (
-        <div className="min-h-screen bg-stone-100 text-stone-900 flex flex-col font-sans">
+        <div className="min-h-screen bg-stone-100 text-stone-900 flex flex-col font-sans relative pb-20">
+          {/* Save Toast Notification */}
+          {saveToast && (
+            <div className="fixed top-20 right-6 z-50 bg-emerald-700 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-bold animate-in fade-in slide-in-from-top-4">
+              <span>{saveToast}</span>
+            </div>
+          )}
+
           {/* Header */}
           <header className="sticky top-0 z-30 bg-stone-900/95 backdrop-blur text-white border-b border-stone-800 shadow-md">
             <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -349,12 +378,20 @@
                 </button>
 
                 {mode === 'teacher' && (
-                  <button
-                    onClick={handleAddNewArticle}
-                    className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm"
-                  >
-                    <span>➕ 新增文章</span>
-                  </button>
+                  <>
+                    <button
+                      onClick={handleAddNewArticle}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm"
+                    >
+                      <span>➕ 新增文章</span>
+                    </button>
+                    <button
+                      onClick={handleConfirmSaveArticle}
+                      className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold transition flex items-center gap-1 shadow-sm"
+                    >
+                      <span>✓ 確定儲存</span>
+                    </button>
+                  </>
                 )}
 
                 {mode === 'student' && (
@@ -556,19 +593,25 @@
                     <h2 className="text-xl font-bold font-serif">教師教學管理後台</h2>
                   </div>
                   <p className="text-xs text-amber-100 mt-1">
-                    在此編輯文章基本資料、修改分詞標籤、以及直接修改每一個詞語的拼音、注音、釋義與例句！
+                    編輯文章基本資料、修改分詞標籤、以及直接修改每一個詞語的拼音、注音、釋義與例句！
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={handleAddNewArticle}
-                    className="px-4 py-2 bg-white text-amber-900 rounded-xl text-xs font-bold shadow hover:bg-amber-50 transition"
+                    onClick={handleConfirmSaveArticle}
+                    className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-stone-950 rounded-xl text-xs font-extrabold shadow-md transition flex items-center gap-1.5"
                   >
-                    ➕ 新增一篇課文
+                    <span>✓ 確定儲存修改</span>
+                  </button>
+                  <button
+                    onClick={handleSaveAndPreviewStudent}
+                    className="px-4 py-2 bg-white hover:bg-stone-100 text-amber-900 rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                  >
+                    <span>👁️ 確定並查看學生模式</span>
                   </button>
                   <button
                     onClick={() => handleDeleteArticle(activeArticle.id)}
-                    className="px-4 py-2 bg-amber-950/60 hover:bg-rose-900 text-rose-200 rounded-xl text-xs font-bold transition"
+                    className="px-3 py-2 bg-amber-950/60 hover:bg-rose-900 text-rose-200 rounded-xl text-xs font-bold transition"
                   >
                     🗑️ 刪除本篇
                   </button>
@@ -577,9 +620,18 @@
 
               {/* 1. Article Meta Form */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
-                <h3 className="text-base font-bold font-serif text-stone-900 border-b border-stone-100 pb-3 flex items-center gap-2">
-                  <span>📄 文章基本資料與原文編輯</span>
-                </h3>
+                <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                  <h3 className="text-base font-bold font-serif text-stone-900 flex items-center gap-2">
+                    <span>📄 文章基本資料與原文編輯</span>
+                  </h3>
+                  <button
+                    onClick={handleConfirmSaveArticle}
+                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                  >
+                    <span>✓ 確定儲存此段內容</span>
+                  </button>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                   <div className="sm:col-span-2 space-y-1">
                     <label className="font-bold text-stone-700">文章標題 (繁體中文)</label>
@@ -714,6 +766,12 @@
                     <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格</h3>
                     <p className="text-xs text-stone-500">點擊右側 ✏️ 按鈕即可直接修改單字、拼音、繁體解釋、英文翻譯與例句！</p>
                   </div>
+                  <button
+                    onClick={handleConfirmSaveArticle}
+                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                  >
+                    <span>✓ 確定儲存詞庫修改</span>
+                  </button>
                 </div>
 
                 <div className="overflow-x-auto">
@@ -832,6 +890,27 @@
                       })}
                     </tbody>
                   </table>
+                </div>
+              </div>
+
+              {/* Bottom Sticky Action Bar in Teacher Mode */}
+              <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-stone-900/95 backdrop-blur text-white px-6 py-3.5 rounded-3xl shadow-2xl border border-stone-700 flex items-center gap-4 animate-in fade-in">
+                <span className="text-xs text-stone-300 font-medium hidden sm:inline">
+                  目前編輯中：《{activeArticle.title}》
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleConfirmSaveArticle}
+                    className="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-stone-950 rounded-2xl text-xs font-black shadow-lg transition active:scale-95 flex items-center gap-1.5"
+                  >
+                    <span>✓ 確定儲存所有修改</span>
+                  </button>
+                  <button
+                    onClick={handleSaveAndPreviewStudent}
+                    className="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-2xl text-xs font-bold shadow-lg transition active:scale-95 flex items-center gap-1.5"
+                  >
+                    <span>👁️ 完成並進入學生閱讀模式</span>
+                  </button>
                 </div>
               </div>
             </main>
