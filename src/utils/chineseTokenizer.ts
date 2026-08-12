@@ -1,7 +1,11 @@
 import { SegmentedWord } from '../types';
 import { pinyinToZhuyin } from './pinyinToZhuyin';
 import { generateId } from '../services/storage';
-import { EXTENSIVE_CHAR_PINYIN, VOCABULARY_KNOWLEDGE_BASE } from './pinyinData';
+import {
+  EXTENSIVE_CHAR_PINYIN,
+  VOCABULARY_KNOWLEDGE_BASE,
+  getWordEnglishTranslation,
+} from './pinyinData';
 
 /**
  * Get accurate tone-marked Pinyin for a single Chinese character
@@ -87,14 +91,13 @@ export function autoSegmentChineseText(text: string): SegmentedWord[] {
 
       const zhuyin = pinyin ? pinyinToZhuyin(pinyin) : '';
 
-      // Generate definitions and example sentences
+      // Generate definitions, English translation, and example sentences
       let explanation = matchedEntry?.explanation || '';
-      let english = matchedEntry?.english || '';
+      let english = matchedEntry?.english || getWordEnglishTranslation(matchedWord);
       let example = matchedEntry?.example || '';
 
       if (!explanation && matchedWord.length > 0) {
         explanation = `「${matchedWord}」常用華語詞彙，表示特定動作、概念或事物名稱。`;
-        english = `${matchedWord} (Chinese vocabulary)`;
         example = `老師帶領全班同學一起學習「${matchedWord}」的正確用法。`;
       }
 

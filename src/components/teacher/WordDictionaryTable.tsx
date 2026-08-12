@@ -226,8 +226,14 @@ export const WordDictionaryTable: React.FC<WordDictionaryTableProps> = ({
                         <span className="text-stone-300">尚未填寫</span>
                       )}
                     </td>
-                    <td className="py-3 px-3 text-stone-600 italic">
-                      {word.english || <span className="text-stone-300">尚未填寫</span>}
+                    <td className="py-3 px-3 text-stone-800 font-semibold">
+                      {word.english ? (
+                        <span className="text-emerald-950 bg-emerald-50/80 px-2 py-0.5 rounded-lg border border-emerald-100 inline-block text-xs">
+                          {word.english}
+                        </span>
+                      ) : (
+                        <span className="text-stone-300">尚未填寫</span>
+                      )}
                     </td>
                     <td className="py-3 px-3 space-y-0.5">
                       {word.example ? (

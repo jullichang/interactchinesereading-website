@@ -102,6 +102,45 @@
       '白':'bái', '覺':'jué', '子':'zi'
     };
 
+    const CHARACTER_ENGLISH_MAP = {
+      '我': 'I / me', '你': 'you', '妳': 'you (female)', '他': 'he / him', '她': 'she / her', '它': 'it', '們': 'plural suffix',
+      '的': 'possessive particle / of', '了': 'completed action marker', '在': 'at / in / on', '是': 'to be / is / are',
+      '有': 'to have / there is', '和': 'and / with', '就': 'then / at once', '不': 'not / no', '人': 'person / people',
+      '這': 'this / these', '個': 'measure word', '上': 'up / on / above', '也': 'also / too', '到': 'to arrive / to reach',
+      '說': 'to speak / say', '要': 'to want / will', '去': 'to go', '會': 'can / will', '著': 'action in progress',
+      '沒': 'not / have not', '看': 'to look / see / watch', '好': 'good / well', '自': 'self / from', '那': 'that / those',
+      '後': 'after / behind', '能': 'can / be able to', '對': 'correct / towards', '下': 'down / below / under',
+      '過': 'to pass / experienced', '得': 'particle / to get', '裡': 'inside / in', '道': 'road / path / say',
+      '麼': 'interrogative suffix', '起': 'to rise / start', '來': 'to come', '都': 'all / both', '想': 'to think / want',
+      '生': 'life / student / born', '家': 'family / home', '可': 'can / may', '如': 'as / if / like', '但': 'but / however',
+      '因': 'cause / reason', '為': 'because / for', '只': 'only / merely', '從': 'from / through', '把': 'structural particle',
+      '被': 'passive marker / by', '給': 'to give / for', '問': 'to ask', '答': 'to answer', '聽': 'to listen / hear',
+      '寫': 'to write', '讀': 'to read / study', '走': 'to walk / leave', '跑': 'to run', '跳': 'to jump / leap',
+      '爬': 'to crawl / climb', '飛': 'to fly', '游': 'to swim', '開': 'to open / start', '關': 'to close / turn off',
+      '進': 'to enter', '出': 'to go out / exit', '買': 'to buy', '賣': 'to sell', '做': 'to do / make',
+      '作': 'to do / work', '坐': 'to sit', '座': 'seat / place', '站': 'to stand / station', '吃': 'to eat',
+      '喝': 'to drink', '睡': 'to sleep', '醒': 'to wake up', '穿': 'to wear', '洗': 'to wash / clean',
+      '玩': 'to play', '學': 'to learn / study', '教': 'to teach', '記': 'to remember', '忘': 'to forget',
+      '帶': 'to bring / carry', '拿': 'to take / hold', '放': 'to put / release', '找': 'to look for / find',
+      '天': 'day / sky', '地': 'earth / ground', '日': 'sun / day', '月': 'moon / month', '星': 'star',
+      '光': 'light / ray', '風': 'wind', '雨': 'rain', '雪': 'snow', '雲': 'cloud', '山': 'mountain / hill',
+      '水': 'water', '海': 'sea / ocean', '河': 'river', '樹': 'tree', '木': 'wood', '林': 'woods / forest',
+      '森': 'forest', '草': 'grass', '花': 'flower', '葉': 'leaf', '石': 'stone', '土': 'soil / earth',
+      '春': 'spring', '夏': 'summer', '秋': 'autumn', '冬': 'winter', '晨': 'morning', '晚': 'evening / late',
+      '夜': 'night', '晴': 'sunny / clear', '陰': 'cloudy', '冷': 'cold', '熱': 'hot', '暖': 'warm',
+      '兔': 'rabbit', '烏': 'crow / dark', '龜': 'turtle / tortoise', '鳥': 'bird', '魚': 'fish',
+      '貓': 'cat', '狗': 'dog', '馬': 'horse', '牛': 'cow / ox', '羊': 'sheep', '中': 'middle / Chinese',
+      '華': 'splendid / Chinese', '語': 'language', '文': 'language / writing', '字': 'character / word',
+      '詞': 'word / vocabulary', '句': 'sentence', '課': 'lesson / class', '校': 'school', '師': 'teacher',
+      '友': 'friend', '朋': 'friend', '同': 'same / together', '書': 'book', '筆': 'pen / pencil',
+      '房': 'house / room', '門': 'door', '窗': 'window', '車': 'car / vehicle', '路': 'road / street',
+      '故事': 'story / tale', '比賽': 'match / competition', '贏': 'to win', '輸': 'to lose',
+      '終點': 'finish line', '成功': 'success / succeed', '堅持': 'persist / persevere', '努力': 'diligent / effort',
+      '快': 'fast / quick', '慢': 'slow', '高': 'tall / high', '矮': 'short', '長': 'long / grow',
+      '大': 'big / large', '小': 'small / little', '多': 'many / much', '少': 'few / little',
+      '美': 'beautiful', '麗': 'pretty / lovely', '新': 'new', '舊': 'old / used', '早': 'early / morning'
+    };
+
     const VOCABULARY_KNOWLEDGE_BASE = {
       '龜兔賽跑': {
         pinyin: 'guī tù sài pǎo',
@@ -142,13 +181,13 @@
       '跑得很快': {
         pinyin: 'pǎo de hěn kuài',
         explanation: '移動或奔跑的速度極為迅速敏捷。',
-        english: 'run very fast',
+        english: 'runs very fast / running swiftly',
         example: '獵豹在草原上奔馳時跑得很快。'
       },
       '爬得很慢': {
         pinyin: 'pá de hěn màn',
         explanation: '以極緩慢的步伐步步前進。',
-        english: 'crawl / walk very slowly',
+        english: 'crawls very slowly / walks sluggishly',
         example: '小蝸牛背著重重的殼在葉片上爬得很慢。'
       },
       '睡覺': {
@@ -160,7 +199,7 @@
       '覺得': {
         pinyin: 'jué de',
         explanation: '產生某種主觀的看法、感受或體會。',
-        english: 'to feel / to think',
+        english: 'to feel / to think / to reckon',
         example: '我覺得這本故事書非常生動有趣。'
       },
       '自己': {
@@ -172,13 +211,13 @@
       '一定': {
         pinyin: 'yī dìng',
         explanation: '必定、必然，表示毫無疑問。',
-        english: 'definitely / certainly',
+        english: 'definitely / certainly / surely',
         example: '只要全力以赴，我們一定能完成任務。'
       },
       '樹下': {
         pinyin: 'shù xià',
         explanation: '樹木遮蔽的下方陰涼處。',
-        english: 'under the tree',
+        english: 'under the tree / beneath the tree',
         example: '孩子們在樹下乘涼玩耍。'
       },
       '雖然': {
@@ -190,19 +229,19 @@
       '但是': {
         pinyin: 'dàn shì',
         explanation: '連詞，表示語意的轉折。',
-        english: 'but / however',
+        english: 'but / however / yet',
         example: '這道題目很難，但是他沒有放棄。'
       },
       '不停地': {
         pinyin: 'bù tíng de',
         explanation: '連綿不斷、持續進行而不中斷。',
-        english: 'incessantly / non-stop',
+        english: 'incessantly / non-stop / continuously',
         example: '窗外不停地下著綿綿細雨。'
       },
       '最後': {
         pinyin: 'zuì hòu',
         explanation: '在時間、順序或過程上的最末端。',
-        english: 'finally / in the end',
+        english: 'finally / in the end / last',
         example: '經過長時間努力，他最後獲得了勝利。'
       },
       '到了': {
@@ -214,13 +253,13 @@
       '終點': {
         pinyin: 'zhōng diǎn',
         explanation: '路程或比賽等過程的最後目的地。',
-        english: 'finish line / destination',
+        english: 'finish line / destination / terminus',
         example: '選手們奮力向終點衝刺。'
       },
       '贏得了': {
         pinyin: 'yíng de le',
         explanation: '在較量中獲得勝利或榮譽。',
-        english: 'won / triumphed',
+        english: 'won / triumphed / achieved victory',
         example: '球隊經過苦戰贏得了冠軍。'
       },
       '這個': {
@@ -232,25 +271,25 @@
       '故事': {
         pinyin: 'gù shì',
         explanation: '具有情節發展的真實或虛構敘事。',
-        english: 'story / tale',
+        english: 'story / tale / narrative',
         example: '爺爺常為我們講述精彩的民間故事。'
       },
       '告訴': {
         pinyin: 'gào sù',
         explanation: '使他人知道某事或表明某道理。',
-        english: 'to tell / inform',
+        english: 'to tell / inform / let know',
         example: '老師告訴我們要保持誠實善良。'
       },
       '堅持到底': {
         pinyin: 'jiān chí dào dǐ',
         explanation: '不畏任何困難與挑戰，持續努力奮鬥直到目標達成。',
-        english: 'persevere to the end',
+        english: 'persevere to the end / stick it out',
         example: '無論遇到多大困難，只要堅持到底就一定會成功。'
       },
       '就會成功': {
         pinyin: 'jiù huì chéng gōng',
         explanation: '經過努力付出之後，順利達到預期的美好成果。',
-        english: 'will succeed',
+        english: 'will succeed / will achieve success',
         example: '只要肯下苦功認真練習，就一定會成功。'
       },
       '大自然': {
@@ -262,19 +301,19 @@
       '學習': {
         pinyin: 'xué xí',
         explanation: '透過閱讀、聽講、觀察與實作獲取新知識與技能。',
-        english: 'to learn / study',
+        english: 'to learn / to study',
         example: '保持好奇心能讓我們在學習中發現無限樂趣。'
       },
       '中文': {
         pinyin: 'zhōng wén',
         explanation: '華人的語言與文字系統。',
-        english: 'Chinese language',
+        english: 'Chinese language / Mandarin',
         example: '全世界有許多外國朋友正在熱情學習中文。'
       },
       '快樂': {
         pinyin: 'kuài lè',
         explanation: '心中感到喜悅、滿足與歡暢的積極情緒。',
-        english: 'happy / joyful',
+        english: 'happy / joyful / cheerful',
         example: '看到同學進步，老師露出了快樂的笑容。'
       },
       '閱讀': {
@@ -304,14 +343,44 @@
       '認真': {
         pinyin: 'rèn zhēn',
         explanation: '態度嚴肅切實，絲毫不馬虎敷衍。',
-        english: 'serious / diligent',
+        english: 'serious / conscientious / diligent',
         example: '他在課堂上總是認真做筆記。'
       },
       '美麗': {
         pinyin: 'měi lì',
         explanation: '形容景物、事物或外貌給人帶來美好的視覺感受。',
-        english: 'beautiful / pretty',
+        english: 'beautiful / lovely / pretty',
         example: '春天盛開的櫻花顯得格外美麗。'
+      },
+      '老師': {
+        pinyin: 'lǎo shī',
+        explanation: '傳授知識、引導品德的教育者。',
+        english: 'teacher / instructor',
+        example: '老師耐心地解答同學們的問題。'
+      },
+      '學生': {
+        pinyin: 'xué shēng',
+        explanation: '在學校接受教育學習的人。',
+        english: 'student / pupil',
+        example: '學生們在課堂上專心聽講。'
+      },
+      '同學': {
+        pinyin: 'tóng xué',
+        explanation: '在同一個學校或班級共同學習的人。',
+        english: 'classmate / schoolmate',
+        example: '下課時我和同學一起玩遊戲。'
+      },
+      '學校': {
+        pinyin: 'xué xiào',
+        explanation: '專門進行教育與學習的場所。',
+        english: 'school / educational institution',
+        example: '我們的學校環境優美且充滿活力。'
+      },
+      '朋友': {
+        pinyin: 'péng yǒu',
+        explanation: '彼此友好、互相支持信賴的人。',
+        english: 'friend / companion',
+        example: '好朋友之間應該互相幫助與體諒。'
       }
     };
 
@@ -320,6 +389,23 @@
       if (EXTENSIVE_CHAR_PINYIN[char]) return EXTENSIVE_CHAR_PINYIN[char];
       if (/[a-zA-Z0-9]/.test(char)) return char;
       return 'zì';
+    }
+
+    function getWordEnglishTranslation(word) {
+      if (!word) return '';
+      if (VOCABULARY_KNOWLEDGE_BASE[word]?.english) {
+        return VOCABULARY_KNOWLEDGE_BASE[word].english;
+      }
+      if (CHARACTER_ENGLISH_MAP[word]) {
+        return CHARACTER_ENGLISH_MAP[word];
+      }
+      if (word.length >= 2) {
+        const charMeanings = word.split('').map(c => CHARACTER_ENGLISH_MAP[c]).filter(Boolean);
+        if (charMeanings.length === word.length) {
+          return charMeanings.map(m => m.split('/')[0].trim()).join(' ');
+        }
+      }
+      return `${word} (vocabulary)`;
     }
 
     function singlePinyinToZhuyin(syllable) {
@@ -411,7 +497,7 @@
 
           const zhuyin = pinyin ? pinyinToZhuyin(pinyin) : '';
           let explanation = matchedEntry?.explanation || `「${matchedWord}」常用華語詞彙，表示特定動作、概念或事物名稱。`;
-          let english = matchedEntry?.english || `${matchedWord} (Chinese term)`;
+          let english = matchedEntry?.english || getWordEnglishTranslation(matchedWord);
           let example = matchedEntry?.example || `老師帶領同學一起學習「${matchedWord}」的正確用法。`;
 
           result.push({
@@ -457,11 +543,10 @@
     function App() {
       const [mode, setMode] = useState('student'); // 'student' | 'teacher'
       const [articles, setArticles] = useState(() => {
-        const saved = localStorage.getItem('zh_reading_articles_v7');
+        const saved = localStorage.getItem('zh_reading_articles_v8');
         if (saved) {
           try {
             const parsed = JSON.parse(saved);
-            // Refresh Pinyin & Zhuyin for all tokens to guarantee standard Taiwan MOE accuracy
             return parsed.map(art => ({
               ...art,
               words: autoSegmentChinese(art.content || '')
@@ -495,7 +580,7 @@
 
       // Auto-save articles to localStorage on change
       useEffect(() => {
-        localStorage.setItem('zh_reading_articles_v7', JSON.stringify(articles));
+        localStorage.setItem('zh_reading_articles_v8', JSON.stringify(articles));
       }, [articles]);
 
       const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0] || INITIAL_ARTICLES[0];
@@ -511,7 +596,7 @@
         setTimeout(() => setSaveToast(false), 3500);
       };
 
-      // Auto Segment Full Text Handler
+      // Auto Segment Full Text Handler (AI & Built-in Dual Translation Engine)
       const handleAutoSegmentText = () => {
         if (!activeArticle.content || !activeArticle.content.trim()) {
           alert('請先在課文內容框中輸入繁體中文文本！');
@@ -519,7 +604,7 @@
         }
         const segmented = autoSegmentChinese(activeArticle.content);
         updateActiveArticle({ words: segmented });
-        triggerSaveSuccess(`⚡ 已依教育部審音標準完成 ${segmented.length} 個分詞與詞庫！可在下方表格自由修改。`);
+        triggerSaveSuccess(`⚡ 已依教育部審音標準完成 ${segmented.length} 個分詞、全套標音與雙語英文翻譯！可在下方表格自由修改。`);
       };
 
       // Add New Article in Teacher Mode
@@ -544,7 +629,7 @@
         setActiveArticleId(newId);
         setMode('teacher');
         setIsArticleListOpen(false);
-        triggerSaveSuccess('✨ 已新增課文！AI 已依標準完成斷詞、拼音/注音、繁體解釋與造句生成。');
+        triggerSaveSuccess('✨ 已新增課文！已自動生成分詞、拼音/注音、繁體解釋與雙語英文翻譯。');
       };
 
       // Explicit Confirm & Save Button Action
@@ -565,8 +650,8 @@
 
         const newArticles = articles.map(a => a.id === updated.id ? updated : a);
         setArticles(newArticles);
-        localStorage.setItem('zh_reading_articles_v7', JSON.stringify(newArticles));
-        triggerSaveSuccess('✓ 確定儲存成功！分詞與詞庫已依全文最新內容自動更新並保存。');
+        localStorage.setItem('zh_reading_articles_v8', JSON.stringify(newArticles));
+        triggerSaveSuccess('✓ 確定儲存成功！分詞與雙語詞庫已依全文最新內容自動更新並保存。');
       };
 
       const handleSaveAndPreviewStudent = () => {
@@ -600,7 +685,7 @@
           pinyin: pinyin,
           zhuyin: pinyinToZhuyin(pinyin),
           explanation: matched?.explanation || `${cur.explanation || ''} ${nxt.explanation || ''}`.trim(),
-          english: matched?.english || `${cur.english || ''} ${nxt.english || ''}`.trim(),
+          english: matched?.english || getWordEnglishTranslation(mergedText),
           example: matched?.example || cur.example || nxt.example || '',
           isPunctuation: false
         };
@@ -623,7 +708,7 @@
             pinyin: py,
             zhuyin: pinyinToZhuyin(py),
             explanation: i === 0 ? cur.explanation : `單字「${c}」`,
-            english: i === 0 ? cur.english : c,
+            english: CHARACTER_ENGLISH_MAP[c] || c,
             example: `學習單字「${c}」的正確用法。`,
             isPunctuation: false
           };
@@ -712,7 +797,7 @@
                   <div className="flex items-center gap-2">
                     <h1 className="font-bold text-base sm:text-lg font-serif">華語互動閱讀教學平台</h1>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-mono">
-                      標準審音版
+                      標準雙語審音版
                     </span>
                   </div>
                   <p className="text-[11px] text-stone-400">
@@ -884,7 +969,7 @@
               {/* Interactive Reading Canvas with Accurate Taiwan MOE Phonetics */}
               <div className="bg-white rounded-3xl p-6 sm:p-12 border border-stone-200 shadow-xl min-h-[350px]">
                 <div className="mb-6 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-between text-xs text-emerald-900">
-                  <span>💡 點選下方任何中文詞語，即可查看完整教育部標準發音、注音、雙語釋義與造句朗讀。</span>
+                  <span>💡 點選下方任何中文詞語，即可查看完整教育部標準發音、注音、雙語英文釋義與造句朗讀。</span>
                   <span className="font-mono text-emerald-700 font-bold">
                     {phoneticMode === 'zhuyin' ? '國語注音符號模式' : phoneticMode === 'pinyin' ? '漢語拼音模式' : '純漢字閱讀'}
                   </span>
@@ -902,7 +987,7 @@
                       }
 
                       const resolvedPinyin = word.pinyin || word.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
-                      const resolvedZhuyin = pinyinToZhuyin(resolvedPinyin);
+                      const resolvedZhuyin = word.zhuyin || pinyinToZhuyin(resolvedPinyin);
                       const phoneticText = phoneticMode === 'zhuyin' ? resolvedZhuyin : resolvedPinyin;
                       const isFav = favorites.some(f => f.text === word.text);
 
@@ -946,7 +1031,7 @@
                     <h2 className="text-xl font-bold font-serif">教師教學管理後台</h2>
                   </div>
                   <p className="text-xs text-amber-100 mt-1">
-                    AI 依教育部審音標準主動為您分詞並生成詞庫釋義與造句，教師可隨時於下方表格點擊 ✏️ 自由修改！
+                    AI 依教育部審音標準主動為您分詞並自動生成注音/拼音、繁體解釋、英文翻譯與造句，教師可隨時於下方表格點擊 ✏️ 自由修改！
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -983,7 +1068,7 @@
                       onClick={handleAutoSegmentText}
                       className="px-3.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1"
                     >
-                      <span>⚡ 重新依全文分詞與生成詞庫</span>
+                      <span>⚡ 重新依全文分詞與生成雙語詞庫</span>
                     </button>
                     <button
                       onClick={handleConfirmSaveArticle}
@@ -1055,7 +1140,7 @@
                     rows={4}
                     value={activeArticle.content}
                     onChange={(e) => updateActiveArticle({ content: e.target.value })}
-                    placeholder="在此輸入繁體中文課文，按下「✓ 確定儲存」會自動同步更新下方分詞與詞庫..."
+                    placeholder="在此輸入繁體中文課文，按下「✓ 確定儲存」會自動同步更新下方分詞、注音、釋義與雙語英文翻譯..."
                     className="w-full p-3.5 border rounded-2xl font-serif text-sm leading-relaxed"
                   />
                 </div>
@@ -1126,12 +1211,12 @@
                 </div>
               </div>
 
-              {/* 3. Word Dictionary Table */}
+              {/* 3. Word Dictionary Table with Auto-populated English Translations */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div>
-                    <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格 (教育部標準審音)</h3>
-                    <p className="text-xs text-stone-500">已自動精準標註拼音/注音、釋義、英文翻譯與例句。點擊右側 ✏️ 教師可自由修改！</p>
+                    <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格 (自動生成英文翻譯)</h3>
+                    <p className="text-xs text-stone-500">已自動生成注音/拼音、中文釋義、英文翻譯與例句。點擊右側 ✏️ 教師可自由修改！</p>
                   </div>
                   <button
                     onClick={handleConfirmSaveArticle}
@@ -1149,7 +1234,7 @@
                         <th className="py-2.5 px-3 w-28">詞語 (漢字)</th>
                         <th className="py-2.5 px-3 w-36">拼音 / 注音</th>
                         <th className="py-2.5 px-3 w-44">繁體中文解釋</th>
-                        <th className="py-2.5 px-3 w-36">英文翻譯</th>
+                        <th className="py-2.5 px-3 w-44">英文翻譯 (English)</th>
                         <th className="py-2.5 px-3 min-w-[200px]">教學造句例句 (無注音)</th>
                         <th className="py-2.5 px-3 w-24 text-center">操作</th>
                       </tr>
@@ -1160,6 +1245,7 @@
                         const isEditing = editingTableIndex === originalIdx;
                         const resolvedPinyin = word.pinyin || word.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
                         const zhuyin = pinyinToZhuyin(resolvedPinyin);
+                        const resolvedEnglish = word.english || getWordEnglishTranslation(word.text);
 
                         if (isEditing && tableEditForm) {
                           return (
@@ -1195,11 +1281,12 @@
                                 <input
                                   type="text"
                                   value={tableEditForm.english || ''}
+                                  placeholder="英文翻譯"
                                   onChange={(e) => setTableEditForm({ ...tableEditForm, english: e.target.value })}
-                                  className="w-full p-1.5 border border-amber-300 rounded text-xs"
+                                  className="w-full p-1.5 border border-amber-300 rounded text-xs font-medium"
                                 />
                               </td>
-                              <td className="py-2 px-3">
+                              <td className="py-2 px-3 space-y-1">
                                 <textarea
                                   rows={2}
                                   placeholder="例句（無須輸入注音）"
@@ -1253,7 +1340,15 @@
                                 </div>
                               ) : <span className="text-stone-300">點擊編輯填寫</span>}
                             </td>
-                            <td className="py-3 px-3 text-stone-600 italic">{word.english || <span className="text-stone-300">點擊編輯填寫</span>}</td>
+                            <td className="py-3 px-3 text-stone-800 font-semibold">
+                              {resolvedEnglish ? (
+                                <span className="text-emerald-950 bg-emerald-50/80 px-2 py-0.5 rounded-lg border border-emerald-100 inline-block">
+                                  {resolvedEnglish}
+                                </span>
+                              ) : (
+                                <span className="text-stone-300 italic">點擊編輯填寫</span>
+                              )}
+                            </td>
                             <td className="py-3 px-3 text-stone-800 font-serif">
                               {word.example ? (
                                 <div className="flex items-start gap-1">
@@ -1270,7 +1365,7 @@
                             </td>
                             <td className="py-3 px-3 text-center">
                               <button
-                                onClick={() => startTableEdit(originalIdx, word)}
+                                onClick={() => startTableEdit(originalIdx, { ...word, english: resolvedEnglish })}
                                 className="px-2.5 py-1 bg-stone-100 hover:bg-amber-100 hover:text-amber-800 text-stone-600 rounded-lg font-bold text-xs transition"
                               >
                                 ✏️ 編輯
@@ -1375,7 +1470,9 @@
                   {/* English Translation */}
                   <div>
                     <span className="text-xs font-bold text-stone-400 uppercase">英文翻譯</span>
-                    <div className="text-stone-800 font-semibold mt-0.5">{selectedWord.english || '尚未填寫'}</div>
+                    <div className="text-emerald-950 font-bold text-base mt-0.5 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100 inline-block">
+                      {selectedWord.english || getWordEnglishTranslation(selectedWord.text)}
+                    </div>
                   </div>
 
                   {/* Chinese Explanation with Voice */}
@@ -1465,7 +1562,7 @@
                           </div>
                         ) : (
                           <div className="text-left space-y-2 w-full">
-                            <div className="font-bold text-stone-900 text-base">{favorites[flashcardIndex].text} <span className="text-xs text-stone-500 font-normal">({favorites[flashcardIndex].english || '無翻譯'})</span></div>
+                            <div className="font-bold text-stone-900 text-base">{favorites[flashcardIndex].text} <span className="text-xs text-stone-500 font-normal">({favorites[flashcardIndex].english || getWordEnglishTranslation(favorites[flashcardIndex].text)})</span></div>
                             <div className="text-xs text-stone-700 bg-white/80 p-2.5 rounded-xl border border-amber-100">{favorites[flashcardIndex].explanation || '無中文解釋'}</div>
                             {favorites[flashcardIndex].example && (
                               <div className="text-xs text-emerald-900 font-serif bg-emerald-50/80 p-2.5 rounded-xl border border-emerald-100">
