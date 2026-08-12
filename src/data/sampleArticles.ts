@@ -2,483 +2,316 @@ import { Article } from '../types';
 
 export const SAMPLE_ARTICLES: Article[] = [
   {
-    id: 'article-1',
-    title: '龜兔賽跑',
-    titlePinyin: 'guī tù sài pǎo',
-    level: '初級',
-    category: '寓言故事',
-    content: '有一天，兔子和烏龜比賽跑步。兔子跑得很快，烏龜爬得很慢。兔子覺得自己一定會贏，就在樹下睡覺。烏龜雖然慢，但是不停地爬。最後，烏龜先到了終點，贏得了比賽。這個故事告訴我們，堅持到底就會成功。',
-    createdAt: '2026-08-11',
-    updatedAt: '2026-08-11',
-    author: '伊索寓言',
-    words: [
-      {
-        id: 'w1',
-        text: '有一天',
-        pinyin: 'yǒu yī tiān',
-        explanation: '在過去的某個日子，常用於故事的開頭。',
-        english: 'one day',
-        example: '有一天，小明在公園遇見了舊朋友。',
-        examplePinyin: 'yǒu yī tiān, xiǎo míng zài gōng yuán yù jiàn le jiù péng yǒu.'
-      },
-      { id: 'p1', text: '，', pinyin: '', isPunctuation: true },
-      {
-        id: 'w2',
-        text: '兔子',
-        pinyin: 'tù zi',
-        explanation: '一種耳朵長長、善於跳躍的小型哺乳動物。',
-        english: 'rabbit / hare',
-        example: '小白兔最喜歡吃新鮮的胡蘿蔔。',
-        examplePinyin: 'xiǎo bái tù zuì xǐ huān chī xīn xiān de hú luó bo.'
-      },
-      {
-        id: 'w3',
-        text: '和',
-        pinyin: 'hé',
-        explanation: '連詞，表示聯合或並列關係。',
-        english: 'and',
-        example: '我和弟弟一起去上學。',
-        examplePinyin: 'wǒ hé dì di yī qǐ qù shàng xué.'
-      },
-      {
-        id: 'w4',
-        text: '烏龜',
-        pinyin: 'wū guī',
-        explanation: '爬行動物，身體有堅硬的甲殼，行走緩慢。',
-        english: 'turtle / tortoise',
-        example: '池塘裡有許多可愛的小烏龜在曬太陽。',
-        examplePinyin: 'chí táng lǐ yǒu xǔ duō kě ài de xiǎo wū guī zài shài tài yáng.'
-      },
-      {
-        id: 'w5',
-        text: '比賽',
-        pinyin: 'bǐ sài',
-        explanation: '比較技能或本領的高低與勝負。',
-        english: 'competition / race',
-        example: '學校明天要舉行足球比賽。',
-        examplePinyin: 'xué xiào míng tiān yào jǔ xíng zú qiú bǐ sài.'
-      },
-      {
-        id: 'w6',
-        text: '跑步',
-        pinyin: 'pǎo bù',
-        explanation: '陸地運動的一種，雙腳迅速交替前進。',
-        english: 'running / to run',
-        example: '每天早晨跑步對身體健康很有幫助。',
-        examplePinyin: 'měi tiān zǎo chén pǎo bù duì shēn tǐ jiàn kāng hěn yǒu bāng zhù.'
-      },
-      { id: 'p2', text: '。', pinyin: '', isPunctuation: true },
-      {
-        id: 'w7',
-        text: '兔子',
-        pinyin: 'tù zi',
-        explanation: '一種耳朵長長、善於跳躍的小型哺乳動物。',
-        english: 'rabbit',
-        example: '兔子蹦蹦跳跳地跑進森林裡。',
-        examplePinyin: 'tù zi bèng bèng tiào tiào de pǎo jìn sēn lín lǐ.'
-      },
-      {
-        id: 'w8',
-        text: '跑得很快',
-        pinyin: 'pǎo de hěn kuài',
-        explanation: '形容奔跑速度非常迅速。',
-        english: 'runs very fast',
-        example: '小狗聽到主人呼喚，跑得很快。',
-        examplePinyin: 'xiǎo gǒu tīng dào zhǔ rén hū huàn, pǎo de hěn kuài.'
-      },
-      { id: 'p3', text: '，', pinyin: '', isPunctuation: true },
-      {
-        id: 'w9',
-        text: '烏龜',
-        pinyin: 'wū guī',
-        explanation: '爬行動物，身體有堅硬的甲殼。',
-        english: 'turtle',
-        example: '烏龜在大石頭上慢慢爬行。',
-        examplePinyin: 'wū guī zài dà shí tou shàng màn màn pá xíng.'
-      },
-      {
-        id: 'w10',
-        text: '爬得很慢',
-        pinyin: 'pá de hěn màn',
-        explanation: '形容匍匐運動移動速度非常緩慢。',
-        english: 'crawls very slowly',
-        example: '小蝸牛在樹葉上爬得很慢。',
-        examplePinyin: 'xiǎo guō niú zài shù yè shàng pá de hěn màn.'
-      },
-      { id: 'p4', text: '。', pinyin: '', isPunctuation: true },
-      {
-        id: 'w11',
-        text: '兔子',
-        pinyin: 'tù zi',
-        explanation: '哺乳動物，耳長尾短。',
-        english: 'rabbit',
-        example: '兔子吃草的樣子非常可愛。',
-        examplePinyin: 'tù zi chī cǎo de yàng zi fēi cháng kě ài.'
-      },
-      {
-        id: 'w12',
-        text: '覺得',
-        pinyin: 'jué de',
-        explanation: '產生某種感覺、想法或看法。',
-        english: 'to feel / to think',
-        example: '我覺得這本書非常有意思。',
-        examplePinyin: 'wǒ jué de zhè běn shū fēi cháng yǒu yì si.'
-      },
-      {
-        id: 'w13',
-        text: '自己',
-        pinyin: 'zì jǐ',
-        explanation: '自身，親身。',
-        english: 'oneself / self',
-        example: '我們要學會照顧自己。',
-        examplePinyin: 'wǒ men yào xué huì zhào gù zì jǐ.'
-      },
-      {
-        id: 'w14',
-        text: '一定',
-        pinyin: 'yī dìng',
-        explanation: '必定、肯定，表示堅決或確定。',
-        english: 'definitely / certainly',
-        example: '只要努力，就一定能取得好成績。',
-        examplePinyin: 'zhǐ yào nǔ lì, jiù yī dìng néng qǔ dé hǎo chéng jì.'
-      },
-      {
-        id: 'w15',
-        text: '會贏',
-        pinyin: 'huì yíng',
-        explanation: '將能獲得勝利。',
-        english: 'will win',
-        example: '大家信心十足，相信我們隊會贏。',
-        examplePinyin: 'dà jiā xìn xīn shí zú, xiāng xìn wǒ men duì huì yíng.'
-      },
-      { id: 'p5', text: '，', pinyin: '', isPunctuation: true },
-      {
-        id: 'w16',
-        text: '就',
-        pinyin: 'jiù',
-        explanation: '副詞，表示隨即、便。',
-        english: 'then / thereupon',
-        example: '下課後，大家就去操場玩耍。',
-        examplePinyin: 'xià kè hòu, dà jiā jiù qù cāo chǎng wán shuǎ.'
-      },
-      {
-        id: 'w17',
-        text: '在',
-        pinyin: 'zài',
-        explanation: '介詞，引出地點或時間。',
-        english: 'at / in',
-        example: '老師在教室裡給我們上課。',
-        examplePinyin: 'lǎo shī zài jiào shì lǐ gěi wǒ men shàng kè.'
-      },
-      {
-        id: 'w18',
-        text: '樹下',
-        pinyin: 'shù xià',
-        explanation: '樹木的下面涼爽處。',
-        english: 'under the tree',
-        example: '夏天，老人們喜歡在樹下乘涼乘風。',
-        examplePinyin: 'xià tiān, lǎo rén men xǐ huān zài shù xià chéng liáng.'
-      },
-      {
-        id: 'w19',
-        text: '睡覺',
-        pinyin: 'shuì jiào',
-        explanation: '進入睡眠狀態以恢復體力。',
-        english: 'to sleep',
-        example: '晚上早點睡覺，明天才有精神。',
-        examplePinyin: 'wǎn shang zǎo diǎn shuì jiào, míng tiān cái yǒu jīng shén.'
-      },
-      { id: 'p6', text: '。', pinyin: '', isPunctuation: true },
-      {
-        id: 'w20',
-        text: '烏龜',
-        pinyin: 'wū guī',
-        explanation: '爬行動物。',
-        english: 'turtle',
-        example: '烏龜默默地朝著目標爬行。',
-        examplePinyin: 'wū guī mò mò de cháo zhe mù biāo pá xíng.'
-      },
-      {
-        id: 'w21',
-        text: '雖然',
-        pinyin: 'suī rán',
-        explanation: '連詞，用在前半句表示轉折前的承認。',
-        english: 'although / even though',
-        example: '雖然外面下著雨，但他還是按時來了。',
-        examplePinyin: 'suī rán wài mian xià zhe yǔ, dàn tā hái shì àn shí lái le.'
-      },
-      {
-        id: 'w22',
-        text: '慢',
-        pinyin: 'màn',
-        explanation: '速度低、耗費時間長。',
-        english: 'slow',
-        example: '吃飯要細嚼慢嚥，動作不能太快。',
-        examplePinyin: 'chī fàn yào xì jiáo màn yàn.'
-      },
-      { id: 'p7', text: '，', pinyin: '', isPunctuation: true },
-      {
-        id: 'w23',
-        text: '但是',
-        pinyin: 'dàn shì',
-        explanation: '連詞，表示語氣的轉折。',
-        english: 'but / however',
-        example: '這道題目很難，但是小華解答出來了。',
-        examplePinyin: 'zhè dào tí mù hěn nán, dàn shì xiǎo huá jiě dá chū lái le.'
-      },
-      {
-        id: 'w24',
-        text: '不停地',
-        pinyin: 'bù tíng de',
-        explanation: '不間斷、不停止地做某動作。',
-        english: 'continuously / non-stop',
-        example: '雨不停地下了一整天。',
-        examplePinyin: 'yǔ bù tíng de xià le yī zhěng tiān.'
-      },
-      {
-        id: 'w25',
-        text: '爬',
-        pinyin: 'pá',
-        explanation: '手腳或身體著地向前移動。',
-        english: 'to crawl / to climb',
-        example: '小嬰兒在毯子上快樂地爬來爬去。',
-        examplePinyin: 'xiǎo yīng ér zài tǎn zi shàng kuài lè de pá lái pá qù.'
-      },
-      { id: 'p8', text: '。', pinyin: '', isPunctuation: true },
-      {
-        id: 'w26',
-        text: '最後',
-        pinyin: 'zuì hòu',
-        explanation: '時間或順序上的最終、末尾。',
-        english: 'finally / in the end',
-        example: '經過艱苦努力，我們最後獲得了第一名。',
-        examplePinyin: 'jīng guò jiān kǔ nǔ lì, wǒ men zuì hòu huò dé le dì yī míng.'
-      },
-      { id: 'p9', text: '，', pinyin: '', isPunctuation: true },
-      {
-        id: 'w27',
-        text: '烏龜',
-        pinyin: 'wū guī',
-        explanation: '烏龜。',
-        english: 'tortoise',
-        example: '烏龜終於一步步爬到了終點。',
-        examplePinyin: 'wū guī zhōng yú yī bù bù pá dào le zhōng diǎn.'
-      },
-      {
-        id: 'w28',
-        text: '先',
-        pinyin: 'xiān',
-        explanation: '時間或順序在前的。',
-        english: 'first / ahead',
-        example: '進門前請先敲門。',
-        examplePinyin: 'jìn mén qián qǐng xiān qiāo mén.'
-      },
-      {
-        id: 'w29',
-        text: '到了',
-        pinyin: 'dào le',
-        explanation: '到達、抵達某目的地。',
-        english: 'arrived at / reached',
-        example: '我們終於到了山頂，景色真美！',
-        examplePinyin: 'wǒ men zhōng yú dào le shān dǐng, jǐng sè zhēn měi!'
-      },
-      {
-        id: 'w30',
-        text: '終點',
-        pinyin: 'zhōng diǎn',
-        explanation: '賽跑或行程的最後目的地。',
-        english: 'finish line / destination',
-        example: '運動員們向著終點線衝刺。',
-        examplePinyin: 'yùn dòng yuán men xiàng zhe zhōng diǎn xiàn chōng cì.'
-      },
-      { id: 'p10', text: '，', pinyin: '', isPunctuation: true },
-      {
-        id: 'w31',
-        text: '贏得了',
-        pinyin: 'yíng de le',
-        explanation: '在比賽或競爭中獲得勝利或好感。',
-        english: 'won / earned',
-        example: '這支球隊贏得了冠軍獎盃。',
-        examplePinyin: 'zhè zhī qiú duì yíng de le guàn jūn jiǎng bēi.'
-      },
-      {
-        id: 'w32',
-        text: '比賽',
-        pinyin: 'bǐ sài',
-        explanation: '競賽。',
-        english: 'race / match',
-        example: '這場比賽非常精彩。',
-        examplePinyin: 'zhè chǎng bǐ sài fēi cháng jīng cǎi.'
-      },
-      { id: 'p11', text: '。', pinyin: '', isPunctuation: true },
-      {
-        id: 'w33',
-        text: '這個故事',
-        pinyin: 'zhè ge gù shì',
-        explanation: '指正在講述或閱讀的這段故事情節。',
-        english: 'this story',
-        example: '這個故事給我們帶來深刻的啟發。',
-        examplePinyin: 'zhè ge gù shì gěi wǒ men dài lái shēn kè de qǐ fā.'
-      },
-      {
-        id: 'w34',
-        text: '告訴我們',
-        pinyin: 'gào sù wǒ men',
-        explanation: '向我們說明或傳達道理。',
-        english: 'tells us',
-        example: '媽媽告訴我們做事要誠實。',
-        examplePinyin: 'mā ma gào sù wǒ men zuò shì yào chéng shí.'
-      },
-      { id: 'p12', text: '，', pinyin: '', isPunctuation: true },
-      {
-        id: 'w35',
-        text: '堅持到底',
-        pinyin: 'jiān chí dào dǐ',
-        explanation: '下定決心不放棄，直到最後達成目標。',
-        english: 'persevere to the end',
-        example: '跑步比賽很累，但他選擇堅持到底。',
-        examplePinyin: 'pǎo bù bǐ sài hěn lèi, dàn tā xuǎn zhé jiān chí dào dǐ.'
-      },
-      {
-        id: 'w36',
-        text: '就會',
-        pinyin: 'jiù huì',
-        explanation: '便會、將會。',
-        english: 'will / then will',
-        example: '多做練習，成績就會進步。',
-        examplePinyin: 'duō zuò liàn xí, chéng jì jiù huì jìn bù.'
-      },
-      {
-        id: 'w37',
-        text: '成功',
-        pinyin: 'chéng gōng',
-        explanation: '達成了預期的目標或獲得圓滿結果。',
-        english: 'success / succeed',
-        example: '經過多次嘗試，我們終於成功了！',
-        examplePinyin: 'jīng guò duō cì cháng shì, wǒ men zhōng yú chéng gōng le!'
-      },
-      { id: 'p13', text: '。', pinyin: '', isPunctuation: true }
-    ]
+    id: 'art-g6-1',
+    title: '一、在天晴了的時候',
+    titlePinyin: 'zài tiān qíng le de shí hòu',
+    level: '六上 第1課',
+    category: '現代詩歌',
+    author: '戴望舒',
+    content: `在天晴了的時候，
+該到小徑中去走走：
+給雨潤過的泥路，
+一定是涼爽又溫柔。
+炫耀著新綠的小草，
+已一下子洗淨了塵垢。
+不再膽怯的小白菊，
+慢慢的抬起它們的頭，
+試試寒，試試暖，
+然後一瓣瓣的綻透。
+抖去水珠的鳳蝶兒
+在木葉間自在閒遊，
+把牠的飾彩的智慧書頁
+曝著陽光一開一收。
+到小徑中去走走吧！
+在天晴了的時候：
+赤著腳，攜著手，
+踏著新泥，涉過溪流。
+新陽推開了陰霾了，
+溪水在溫風中暈皺，
+看山間移動的暗綠——
+雲的腳跡——它也在閒遊。`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
   },
   {
-    id: 'article-2',
-    title: '春天的腳步',
-    titlePinyin: 'chūn tiān de jiǎo bù',
-    level: '初級',
-    category: '自然美文',
-    content: '春天來了，大地換上了綠色的新衣。小草從土裡探出頭來，花朵在陽光下盛開。小鳥在樹枝上快樂地歌唱。人們脫下厚厚的大衣，走向郊外感受溫暖的春風。春天是一個充滿希望的季節。',
-    createdAt: '2026-08-11',
-    updatedAt: '2026-08-11',
-    author: '兒童文學團隊',
-    words: [
-      { id: 'w1', text: '春天', pinyin: 'chūn tiān', explanation: '一年四季的第一個季節，萬物復甦。', english: 'spring', example: '春天是花朵盛開的好時節。', examplePinyin: 'chūn tiān shì huā duǒ shèng kāi de hǎo shí jié.' },
-      { id: 'w2', text: '來了', pinyin: 'lái le', explanation: '已經來到或到達。', english: 'has arrived', example: '溫暖的春天終於來了。', examplePinyin: 'wēn nuǎn de chūn tiān zhōng yú lái le.' },
-      { id: 'p1', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w3', text: '大地', pinyin: 'dà dì', explanation: '廣闊的陸地與自然環境。', english: 'earth / land', example: '陽光照耀著廣袤的大地。', examplePinyin: 'yáng guāng zhào yào zhe guǎng mào de dà dì.' },
-      { id: 'w4', text: '換上了', pinyin: 'huàn shàng le', explanation: '穿上或更換成新的裝扮。', english: 'put on / changed into', example: '樹木在春天換上了鮮綠的新葉。', examplePinyin: 'shù mù zài chūn tiān huàn shàng le xiān lǜ de xīn yè.' },
-      { id: 'w5', text: '綠色', pinyin: 'lǜ sè', explanation: '植物葉片的天然顏色。', english: 'green', example: '公園裡有一片美麗的綠色草地。', examplePinyin: 'gōng yuán lǐ yǒu yī piàn měi lì de lǜ sè cǎo dì.' },
-      { id: 'w6', text: '的', pinyin: 'de', explanation: '結構助詞。', english: 'possessive particle', example: '紅色的花朵。', examplePinyin: 'hóng sè de huā duǒ.' },
-      { id: 'w7', text: '新衣', pinyin: 'xīn yī', explanation: '新穿的衣服，比喻新貌。', english: 'new clothes', example: '過年時大家都穿上好看的新衣。', examplePinyin: 'guò nián shí dà jiā dōu chuān shàng hǎo kàn de xīn yī.' },
-      { id: 'p2', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w8', text: '小草', pinyin: 'xiǎo cǎo', explanation: '細小幼嫩的草本植物。', english: 'small grass', example: '路邊的小草充滿生命力。', examplePinyin: 'lù biān de xiǎo cǎo chōng mǎn shēng mìng lì.' },
-      { id: 'w9', text: '從', pinyin: 'cóng', explanation: '介詞，起點。', english: 'from', example: '他從遠處走過來。', examplePinyin: 'tā cóng yuǎn chù zǒu guò lái.' },
-      { id: 'w10', text: '土裡', pinyin: 'tǔ lǐ', explanation: '泥土內部。', english: 'in the soil', example: '種子在土裡漸漸發芽。', examplePinyin: 'zhǒng zi zài tǔ lǐ jiàn jiàn fā yá.' },
-      { id: 'w11', text: '探出頭來', pinyin: 'tàn chū tóu lái', explanation: '露出頭部伸出來。', english: 'popped its head out', example: '小雨筍從泥土中探出頭來。', examplePinyin: 'xiǎo yǔ sǔn cóng ní tǔ zhōng tàn chū tóu lái.' },
-      { id: 'p3', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w12', text: '花朵', pinyin: 'huā duǒ', explanation: '植物的花觀賞部位。', english: 'flower / blossom', example: '花園裡的彩虹花朵爭奇鬥豔。', examplePinyin: 'huā yuán lǐ de cǎi hóng huā duǒ zhēng qí dòu yàn.' },
-      { id: 'w13', text: '在', pinyin: 'zài', explanation: '位於或處於。', english: 'in / under', example: '我們在露天花園吃下午茶。', examplePinyin: 'wǒ men zài lù tiān huā yuán chī xià wǔ chá.' },
-      { id: 'w14', text: '陽光下', pinyin: 'yáng guāng xià', explanation: '太陽照射的環境中。', english: 'under the sunshine', example: '孩子們在陽光下開心玩耍。', examplePinyin: 'hái zi men zài yáng guāng xià kāi xīn wán shuǎ.' },
-      { id: 'w15', text: '盛開', pinyin: 'shèng kāi', explanation: '花朵完整地開放。', english: 'in full bloom', example: '櫻花在三月裡熱情盛開。', examplePinyin: 'yīng huā zài sān yuè lǐ rè qíng shèng kāi.' },
-      { id: 'p4', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w16', text: '小鳥', pinyin: 'xiǎo niǎo', explanation: '體型小巧的飛鳥。', english: 'little bird', example: '小鳥在天空自由自在地飛翔。', examplePinyin: 'xiǎo niǎo zài tiān kōng zì yóu zì zài de fēi xiáng.' },
-      { id: 'w17', text: '在', pinyin: 'zài', explanation: '介詞。', english: 'at / on', example: '貓咪在沙發上睡覺。', examplePinyin: 'māo mī zài shā fā shàng shuì jiào.' },
-      { id: 'w18', text: '樹枝上', pinyin: 'shù zhī shàng', explanation: '樹木枝幹上面。', english: 'on the tree branch', example: '小鳥築巢在樹枝上。', examplePinyin: 'xiǎo niǎo zhú cháo zài shù zhī shàng.' },
-      { id: 'w19', text: '快樂地', pinyin: 'kuài lè de', explanation: '非常高興愉快的樣子。', english: 'happily / joyfully', example: '同學們快樂地唱著歌曲。', examplePinyin: 'tóng xué men kuài lè de chàng zhe gē qǔ.' },
-      { id: 'w20', text: '歌唱', pinyin: 'gē chàng', explanation: '發出優美動聽的歌聲。', english: 'to sing', example: '黃鶯在晨曦中甜美歌唱。', examplePinyin: 'huáng yīng zài chén xī zhōng tián měi gē chàng.' },
-      { id: 'p5', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w21', text: '人們', pinyin: 'rén men', explanation: '眾多的人。', english: 'people', example: '人們在廣場上慶祝節日。', examplePinyin: 'rén men zài guǎng chǎng shàng qìng zhù jié rì.' },
-      { id: 'w22', text: '脫下', pinyin: 'tuō xià', explanation: '取下或卸下衣物。', english: 'take off', example: '回到家請脫下鞋子。', examplePinyin: 'huí dào jiā qǐng tuō xià xié zi.' },
-      { id: 'w23', text: '厚厚的外套', pinyin: 'hòu hòu de wài tào', explanation: '保暖禦寒的重衣物。', english: 'thick coat', example: '冬天出門需要穿厚厚的外套。', examplePinyin: 'dōng tiān chū mén xū yào chuān hòu hòu de wài tào.' },
-      { id: 'p6', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w24', text: '走向', pinyin: 'zǒu xiàng', explanation: '朝著某個方向邁步。', english: 'walk towards', example: '我們朝著光明走向未來。', examplePinyin: 'wǒ men cháo zhe guāng míng zǒu xiàng wèi lái.' },
-      { id: 'w25', text: '郊外', pinyin: 'jiāo wài', explanation: '城市周邊風景優美的野外。', english: 'outskirts / countryside', example: '週末我們全家一起去郊外踏青。', examplePinyin: 'zhōu mò wǒ men quán jiā yī qǐ qù jiāo wài tà qīng.' },
-      { id: 'w26', text: '感受', pinyin: 'gǎn shòu', explanation: '體會或覺察到。', english: 'to feel / to experience', example: '用心感受大自然的美好。', examplePinyin: 'yòng xīn gǎn shòu dà zì rán de měi hǎo.' },
-      { id: 'w27', text: '溫暖的', pinyin: 'wēn nuǎn de', explanation: '令人舒適和煦的溫度。', english: 'warm', example: '媽媽的手總是那麼溫暖。', examplePinyin: 'mā ma de shǒu zǒng shì nà me wēn nuǎn.' },
-      { id: 'w28', text: '春風', pinyin: 'chūn fēng', explanation: '春天的和煦微風。', english: 'spring breeze', example: '柔和的春風吹拂著臉龐。', examplePinyin: 'róu hé de chūn fēng chuī fú zhe liǎn páng.' },
-      { id: 'p7', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w29', text: '春天', pinyin: 'chūn tiān', explanation: '四季之首。', english: 'spring', example: '春天充滿生命的力量。', examplePinyin: 'chūn tiān chōng mǎn shēng mìng de lì liàng.' },
-      { id: 'w30', text: '是', pinyin: 'shì', explanation: '判斷詞，表等同。', english: 'is', example: '誠實是做人的基本原則。', examplePinyin: 'chéng shí shì zuò rén de jī běn yuán zé.' },
-      { id: 'w31', text: '一個', pinyin: 'yī gè', explanation: '數量詞。', english: 'a / an', example: '這是一個美好的早晨。', examplePinyin: 'zhè shì yī gè měi hǎo de zǎo chén.' },
-      { id: 'w32', text: '充滿希望的', pinyin: 'chōng mǎn xī wàng de', explanation: '孕育無限憧憬與期待的。', english: 'full of hope', example: '新的一年是充滿希望的開始。', examplePinyin: 'xīn de yī nián shì chōng mǎn xī wàng de kāi shǐ.' },
-      { id: 'w33', text: '季節', pinyin: 'jì jié', explanation: '一年中的四個時期（春夏秋冬）。', english: 'season', example: '秋天是果實豐收的季節。', examplePinyin: 'qiū tiān shì guǒ shí fēng shōu de jì jié.' },
-      { id: 'p8', text: '。', pinyin: '', isPunctuation: true }
-    ]
+    id: 'art-g6-2',
+    title: '二、珍珠鳥',
+    titlePinyin: 'zhēn zhū niǎo',
+    level: '六上 第2課',
+    category: '記敘散文',
+    author: '馮驥才',
+    content: `朋友送我一對珍珠鳥，我把牠們養在一個用竹條編成的籠子裡。籠內有一束乾草，那是小鳥舒適而溫暖的巢。
+有人說，這是一種怕人的鳥。
+我把籠子掛在窗前，那兒還有一盆異常茂盛的法國吊蘭，我用吊蘭長長的、生著小綠葉的串串藤蔓遮蓋在鳥籠上。小鳥就像躲進幽深的樹林裡一樣安全，從中傳出又細又亮的叫聲，也就格外輕盈自在了。陽光從窗外射入，透過吊蘭，那無數指甲狀的小葉，一半成了黑影，一半被照透，色彩交雜。小鳥的影子就在這中間隱約閃動，雖然看不清楚（有時連籠子也看不出），牠們可愛的鮮紅小嘴兒卻不時從綠葉中伸出來。
+我很少掀開葉蔓驚動牠們，牠們便漸漸敢伸出小腦袋看看我，我們就這樣一點一點熟悉了。
+不久，那一團愈發繁茂的藤蔓裡，發出一種尖細而嬌嫩的鳴叫。我猜，是牠們有了剛出生的幼鳥。我沒有掀開葉片往裡看，連添食加水時，也不睜大好奇的眼睛直視牠們。
+三個月後，忽然有一小腦袋從葉間探出來，正是這個小傢伙！牠小，就能輕易的由籠子縫隙鑽出身。看，多麼像牠的母親：紅嘴紅腳，灰藍色的毛，只是還沒有生出珍珠似的圓圓白點，整個身子好像一顆鬆軟的球兒。
+起先，這小傢伙只在籠子四周活動，隨後就在屋裡飛來飛去。牠一會兒落在櫃頂上，一會兒神氣十足的站在書架上，啄著書背上那些大文豪的名字，一會兒把燈繩撞得來回搖動，又趕忙逃到畫框上去。只要大鳥在籠子裡生氣的叫一聲，牠立即飛回籠裡去。我不去理會牠，這樣久了，即使打開窗子，牠最多只在窗框上站一會兒，絕不飛出去。
+漸漸的，牠膽子大了，就飛到我的書桌上。
+這小傢伙先是離我較遠，見我不去傷害牠，便一點一點挨近，然後蹦到我的杯子上，俯下頭來喝茶，再偏過臉看看我的反應。我只是微微一笑，照樣寫東西，牠就放開膽子跳到稿紙上，繞著我的筆尖蹦來蹦去，跳動的小紅爪子在紙上發出細微的ㄘㄚㄘㄚ聲響。
+我不動聲色的繼續寫，默默享受著這小傢伙親近的情意。這樣，牠完全放心了，索性用那小紅嘴，ㄉㄚㄉㄚ啄著我顫動的筆尖。我用手輕輕摸一摸牠柔細的短毛，牠也不怕，反而友好的啄兩下我的手指。白天，牠這樣淘氣的陪伴我，天色入暮，牠就在父母的再三呼喚聲中，飛向籠子，擺動滾圓的身子，擠開那些綠葉鑽進去。
+有一天，我正專注寫作時，牠居然落到我的肩上。我手中的筆不覺停了，生怕嚇跑牠。待一會兒，轉頭一看，這小傢伙竟趴在我的肩頭上睡著了，銀灰色的眼皮蓋住了眸子，小紅腳也剛好被胸上長長的絨毛蓋住。我輕輕抬一抬肩，牠沒醒，睡得好熟！還咂咂嘴，難道在做夢？
+我筆尖一動，流瀉下一時的感受：信賴，往往能創造出美好的境界。`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
   },
   {
-    id: 'article-3',
-    title: '守株待兔',
-    titlePinyin: 'shǒu zhū dài tù',
-    level: '中級',
-    category: '成語典故',
-    content: '古代有一個農夫在田裡辛苦幹活。突然，一隻兔子慌忙跑過來，撞在大樹樁上折斷脖子死了。農夫白白得到一隻兔子，非常高興。從此，他放下農具，天天坐在樹樁旁等待兔子再次出現。結果，他再也沒等到兔子，莊稼也全荒廢了。',
-    createdAt: '2026-08-11',
-    updatedAt: '2026-08-11',
-    author: '韓非子',
-    words: [
-      { id: 'w1', text: '古代', pinyin: 'gǔ dài', explanation: '歷史上距離現代很久遠的時代。', english: 'ancient times', example: '古代人們用竹簡記錄文字。', examplePinyin: 'gǔ dài rén men yòng zhú jiǎn jì lù wén zì.' },
-      { id: 'w2', text: '有一個', pinyin: 'yǒu yī gè', explanation: '指某一個特定人或物。', english: 'there was a', example: '山腳下有一個安靜的小村莊。', examplePinyin: 'shān jiǎo xià yǒu yī gè ān jìng de xiǎo cūn zhuāng.' },
-      { id: 'w3', text: '農夫', pinyin: 'nóng fū', explanation: '從事農業耕作勞動的人。', english: 'farmer', example: '農夫辛勤地在稻田裡播種。', examplePinyin: 'nóng fū xīn qín de zài dào tián lǐ bō zhǒng.' },
-      { id: 'w4', text: '在', pinyin: 'zài', explanation: '介詞，引出地點。', english: 'at / in', example: '學生們在圖書館讀書。', examplePinyin: 'xué shēng men zài tú shū guǎn dú shū.' },
-      { id: 'w5', text: '田裡', pinyin: 'tián lǐ', explanation: '農田之中。', english: 'in the field', example: '麥田裡長滿了金黃的麥穗。', examplePinyin: 'mài tián lǐ zhǎng mǎn le jīn huáng de mài suì.' },
-      { id: 'w6', text: '辛苦', pinyin: 'xīn kǔ', explanation: '身心勞累付出的代價。', english: 'hardworking / painstaking', example: '父母養育我們非常辛苦。', examplePinyin: 'fù mǔ yǎng yù wǒ men fēi cháng xīn kǔ.' },
-      { id: 'w7', text: '幹活', pinyin: 'gàn huó', explanation: '從事體力工作或勞動。', english: 'work / labor', example: '工人們在工地裡認真幹活。', examplePinyin: 'gōng rén men zài gōng dì lǐ rèn zhēn gàn huó.' },
-      { id: 'p1', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w8', text: '突然', pinyin: 'tū rán', explanation: '事發出乎意料，時間非常短暫。', english: 'suddenly', example: '天空突然下起了傾盆大雨。', examplePinyin: 'tiān kōng tū rán xià qǐ le qīng pén dà yǔ.' },
-      { id: 'p2', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w9', text: '一隻', pinyin: 'yī zhī', explanation: '量詞，用於動物。', english: 'one (animal)', example: '樹上有一隻可愛的小鳥。', examplePinyin: 'shù shàng yǒu yī zhī kě ài de xiǎo niǎo.' },
-      { id: 'w10', text: '兔子', pinyin: 'tù zi', explanation: '小動物。', english: 'rabbit', example: '這隻兔子白如雪花。', examplePinyin: 'zhè zhī tù zi bái rú xuě huā.' },
-      { id: 'w11', text: '慌忙', pinyin: 'huāng máng', explanation: '急迫慌亂的樣子。', english: 'hurriedly / in a rush', example: '他慌忙中拿錯了自己的書包。', examplePinyin: 'tā huāng máng zhōng ná cuò le zì jǐ de shū bāo.' },
-      { id: 'w12', text: '跑過來', pinyin: 'pǎo guò lái', explanation: '朝說話者方向奔跑而至。', english: 'ran over', example: '弟弟開心地向我跑過來。', examplePinyin: 'dì di kāi xīn de xiàng wǒ pǎo guò lái.' },
-      { id: 'p3', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w13', text: '撞在', pinyin: 'zhuàng zài', explanation: '猛烈碰撞於某物上。', english: 'bumped into / hit', example: '足球撞在了球門柱上。', examplePinyin: 'zú qiú zhuàng zài le qiú mén zhù shàng.' },
-      { id: 'w14', text: '大樹樁', pinyin: 'dà shù zhuāng', explanation: '樹木砍伐後留下的巨大根部殘株。', english: 'big tree stump', example: '樹林裡留著一個古老的大樹樁。', examplePinyin: 'shù lín lǐ liú zhe yī gè gǔ lǎo de dà shù zhuāng.' },
-      { id: 'w15', text: '上', pinyin: 'shàng', explanation: '方位詞。', english: 'on / upon', example: '桌子上放著一杯茶。', examplePinyin: 'zhuō zi shàng fàng zhe yī bēi chá.' },
-      { id: 'w16', text: '折斷', pinyin: 'zhé duàn', explanation: '因外力作用而斷裂。', english: 'broke / snapped', example: '強風折斷了細弱的樹枝。', examplePinyin: 'qiáng fēng zhé duàn le xì ruò de shù zhī.' },
-      { id: 'w17', text: '脖子', pinyin: 'bó zi', explanation: '頭部與軀幹連接的頸部。', english: 'neck', example: '長頸鹿有非常長的脖子。', examplePinyin: 'cháng jǐng lù yǒu fēi cháng cháng de bó zi.' },
-      { id: 'w18', text: '死了', pinyin: 'sǐ le', explanation: '失去生命迹象。', english: 'died / deceased', example: '乾旱讓花園的花全枯死了。', examplePinyin: 'gān hàn ràng huā yuán de huā quán kū sǐ le.' },
-      { id: 'p4', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w19', text: '農夫', pinyin: 'nóng fū', explanation: '農民。', english: 'farmer', example: '農夫臉上露出了笑容。', examplePinyin: 'nóng fū liǎn shàng lù chū le xiào róng.' },
-      { id: 'w20', text: '白白', pinyin: 'bái bái', explanation: '不費力氣或無代價地獲得。', english: 'for nothing / in vain', example: '天下沒有白白得來的財富。', examplePinyin: 'tiān xià méi yǒu bái bái dé lái de cái fù.' },
-      { id: 'w21', text: '得到', pinyin: 'dé dào', explanation: '獲得、取得。', english: 'get / obtain', example: '小明得到了一張優秀獎狀。', examplePinyin: 'xiǎo míng dé dào le yī zhāng yōu xiù jiǎng zhuàng.' },
-      { id: 'w22', text: '一隻兔子', pinyin: 'yī zhī tù zi', explanation: '兔子一隻。', english: 'a rabbit', example: '草叢裡藏著一隻兔子。', examplePinyin: 'cǎo cóng lǐ cáng zhe yī zhī tù zi.' },
-      { id: 'p5', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w23', text: '非常高興', pinyin: 'fēi cháng gāo xìng', explanation: '心靈感到極大的愉悅歡喜。', english: 'very happy / delighted', example: '接到朋友的來信，我非常高興。', examplePinyin: 'jiē dào péng yǒu de lái xìn, wǒ fēi cháng gāo xìng.' },
-      { id: 'p6', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w24', text: '從此', pinyin: 'cóng cǐ', explanation: '自這個時間點以後。', english: 'from then on', example: '從此，他每天堅持鍛鍊身體。', examplePinyin: 'cóng cǐ, tā měi tiān jiān chí duàn liàn shēn tǐ.' },
-      { id: 'p7', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w25', text: '他', pinyin: 'tā', explanation: '第三人稱代詞。', english: 'he / him', example: '他是一位親切的老師。', examplePinyin: 'tā shì yī wèi qīn qiè de lǎo shī.' },
-      { id: 'w26', text: '放下', pinyin: 'fàng xià', explanation: '把手中的物品停止使用。', english: 'put down', example: '請大家放下手頭的工作，聽我說明。', examplePinyin: 'qǐng dà jiā fàng xià shǒu tóu de gōng zuò.' },
-      { id: 'w27', text: '農具', pinyin: 'nóng jù', explanation: '從事農業生產所用的工具。', english: 'farm tools', example: '農夫把農具整齊整理在倉庫裡。', examplePinyin: 'nóng fū bǎ nóng jù zhěng qí zhěng lǐ zài cāng kù lǐ.' },
-      { id: 'p8', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w28', text: '天天', pinyin: 'tiān tiān', explanation: '每天、日日。', english: 'every day', example: '他天天閱讀英語書籍。', examplePinyin: 'tā tiān tiān yuè dú yīng yǔ shū jí.' },
-      { id: 'w29', text: '坐在', pinyin: 'zuò zài', explanation: '身體臀部著座於某處。', english: 'sit at / sitting on', example: '奶奶坐在椅上織毛衣。', examplePinyin: 'nǎi nai zuò zài yǐ shàng zhī máo yī.' },
-      { id: 'w30', text: '樹樁旁', pinyin: 'shù zhuāng páng', explanation: '殘留樹樁的旁邊。', english: 'beside the stump', example: '小狗安靜地趴在樹樁旁。', examplePinyin: 'xiǎo gǒu ān jìng de pā zài shù zhuāng páng.' },
-      { id: 'w31', text: '等待', pinyin: 'děng dài', explanation: '不採取行動，期待某情況發生。', english: 'to wait for', example: '我們在車站耐心等待公車。', examplePinyin: 'wǒ men zài chē zhàn nài xīn děng dài gōng chē.' },
-      { id: 'w32', text: '兔子', pinyin: 'tù zi', explanation: '兔子。', english: 'rabbit', example: '兔子又跑走了。', examplePinyin: 'tù zi yòu pǎo zǒu le.' },
-      { id: 'w33', text: '再次', pinyin: 'zài cì', explanation: '重新第二次。', english: 'once again', example: '期待我們下次再次相聚！', examplePinyin: 'qī dài wǒ men xià cì zài cì xiāng jù!' },
-      { id: 'w34', text: '出現', pinyin: 'chū xiàn', explanation: '顯露出來，被人看見。', english: 'to appear', example: '雨後彩虹出現在東方天空。', examplePinyin: 'yǔ hòu cǎi hóng chū xiàn zài dōng fāng tiān kōng.' },
-      { id: 'p9', text: '。', pinyin: '', isPunctuation: true },
-      { id: 'w35', text: '結果', pinyin: 'jié guǒ', explanation: '事情最後演變的狀況。', english: 'as a result / in the end', example: '由於沒有準備，結果考試不理想。', examplePinyin: 'yóu yú méi yǒu zhǔn bèi, jié guǒ kǎo shì bù lǐ xiǎng.' },
-      { id: 'p10', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w36', text: '他', pinyin: 'tā', explanation: '代詞。', english: 'he', example: '他後悔自己的選擇。', examplePinyin: 'tā hòu huǐ zì jǐ de xuǎn zhé.' },
-      { id: 'w37', text: '再也沒', pinyin: 'zài yě méi', explanation: '從此以後完全沒有。', english: 'never again', example: '自從搬家後，我再也没見過他。', examplePinyin: 'zì cóng bān jiā hòu, wǒ zài yě méi jiàn guò tā.' },
-      { id: 'w38', text: '等到', pinyin: 'děng dào', explanation: '盼望到了某時刻或目標。', english: 'waited for / caught', example: '經過漫長等待，他終於等到好消息。', examplePinyin: 'jīng guò màn cháng děng dài, tā zhōng yú děng dào hǎo xiāo xi.' },
-      { id: 'w39', text: '兔子', pinyin: 'tù zi', explanation: '兔子。', english: 'rabbit', example: '兔子沒有再出現。', examplePinyin: 'tù zi méi yǒu zài chū xiàn.' },
-      { id: 'p11', text: '，', pinyin: '', isPunctuation: true },
-      { id: 'w40', text: '莊稼', pinyin: 'zhuāng jia', explanation: '農田裡種植的農作物。', english: 'crops', example: '秋天到了，莊稼都成熟豐收了。', examplePinyin: 'qiū tiān dào le, zhuāng jia dōu chéng shú fēng shōu le.' },
-      { id: 'w41', text: '也', pinyin: 'yě', explanation: '副詞，同樣。', english: 'also', example: '這本書我也讀過了。', examplePinyin: 'zhè běn shū wǒ yě dú guò le.' },
-      { id: 'w42', text: '全荒廢了', pinyin: 'quán huāng fèi le', explanation: '農作物完全因無人照顧而廢棄枯死。', english: 'were all ruined / abandoned', example: '長期沒有灌溉，土地全荒廢了。', examplePinyin: 'cháng qī méi yǒu guàn gài, tǔ dì quán huāng fèi le.' },
-      { id: 'p12', text: '。', pinyin: '', isPunctuation: true }
-    ]
+    id: 'art-g6-3',
+    title: '三、客至',
+    titlePinyin: 'kè zhì',
+    level: '六上 第3課',
+    category: '古典詩詞',
+    author: '杜甫',
+    content: `舍南舍北皆春水，但見群鷗日日來。
+花徑不曾緣客掃，蓬門今始為君開。
+盤飧市遠無兼味，樽酒家貧只舊醅。
+肯與鄰翁相對飲，隔籬呼取盡餘杯。
+
+【注釋】
+①舍：房屋。指杜甫在成都的草堂。
+②但：僅、只。
+③花徑：長滿花草的小路。
+④緣：因為、由於。
+⑤蓬門：用蓬草編成的門戶，形容房屋簡陋。
+⑥盤飧：盤中的食物。
+⑦市遠：離城鎮太遠。
+⑧兼味：多種菜色。「無兼味」指菜色簡單。
+⑨樽酒：酒器中的酒。
+⑩舊醅：存放一段時間，沒過濾的酒。
+⑪肯：願意。有向客人詢問意願的意思。
+⑫呼取：叫，招呼。
+⑬盡餘杯：把剩下的酒喝光。
+
+【語譯】
+春天來臨，我家的南面、北面都被潺潺溪水環繞，每天只見成群的水鳥不斷飛來。長滿花草的小路，我還沒有因為客人到訪而打掃，今天特別為你打掃，這扇蓬草編成的小門，也特地為你打開。
+家裡距離城鎮太遠，買不到更多的食材，因此飯菜不豐盛，又因家中貧窮，未造新酒，只好拿沒有過濾的舊酒招待你。如果你願意與隔壁的老翁共飲，我可以隔著籬笆呼喚，請他過來和我們一起喝完這幾杯。`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-4',
+    title: '四、贏得喝采的輸家',
+    titlePinyin: 'yíng dé hè cǎi de shū jiā',
+    level: '六上 第4課',
+    category: '記敘故事',
+    author: '真實故事改寫',
+    content: `十二月的寒風，一陣陣吹進運動衫，但我絲毫不覺得冷，因為我的肌膚發燙，內心正沸騰著。我想贏，但就在我的前方不遠處，那位來自肯亞的運動員阿貝爾‧穆太（Abel Mutai）卻一路領先，兀自把我拋在後頭，讓我苦苦追趕。
+整場馬拉松比賽中，我唯一能做的，就是盯著穆太的後腦勺，想著何時能追過他而逆轉局勢。就剩幾十公尺，我想大勢已去了吧？場邊的西班牙觀眾正熱烈的為我們加油著，「還沒結束，在前面！」「再跑！再跑！」前方的觀眾忽然開始吶喊。我不解的望向前方，就在終點前十公尺處，穆太停下腳步了。
+穆太握拳做了個滿意的手勢，並望向群眾享受歡呼，穿過拱門的他以為自己已經抵達終點。但他不懂得西班牙語，根本不知道，大家是要他趕緊繼續往前跑。我知道那道氣球拱門不是終點，而是主辦單位設置的頒獎地點。
+我們的距離漸漸拉近了，眼看我就要追過他，這場比賽的勝利即將屬於我，這面金牌將榮耀我的家鄉西班牙。只要再幾步，我就能反敗為勝。但，這是屬於我的勝利嗎？穆太才是這場比賽的勝利者，他一直領先著，而我似乎也早已沒有追過他的力氣，若他知道終點的正確位置，我根本就不可能獲勝。可是，這是一場公平公開的比賽，比賽不就是為了要求得勝利，追求第一個抵達終點嗎？搞錯的人是他，不是我，知道正確終點位置的我，不就應該是比賽的獲勝者嗎？面對這近在眼前的勝利，我該怎麼做……。
+現在，穆太就在我面前了，他笑得開懷，黝黑的肌膚襯得一口白牙，更顯亮眼。看著他高興的樣子，我伸出手，輕輕拍了他的背，我不會說肯亞的語言，但我伸長食指，指向前方。穆太露出訝異的表情，接著繼續往前跑了起來，跑到那原本就屬於他的勝利終點。
+我們一前一後的抵達終點，穆太搭上我的肩膀，向我直道謝。我對穆太報以淺淺的微笑，然後準備走向教練，我想著也許會惹來他一頓責罵吧！沒想到教練竟摟著我的肩膀，對我說：「比賽就是要贏，你沒有成為優秀的運動員，但成了一個更優秀的人。」優秀的人？我沒聽錯吧？我抬頭看向場邊歡聲雷動的群眾，我心愛的西班牙觀眾，用最熱烈的掌聲及喝采告訴我，我做對了！
+我，艾文‧費南德茲‧安納亞（Iván Fernández Anaya），用我的方式讓家鄉為我感到榮耀，讓所有人知道：名次不是唯一，更重要的是，身為運動員對自己的要求與可貴的運動家精神。`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-5',
+    title: '五、哇！原來如此',
+    titlePinyin: 'wā ！ yuán lái rú cǐ',
+    level: '六上 第5課',
+    category: '知識說明',
+    author: '科普說明文',
+    content: `提到生活中常見的職業，你會想到什麼呢？有些職業我們耳熟能詳，能大致描繪出它們的樣貌，不足為奇。不過，有些職業的工作內容，背後隱藏了一些祕密，解開後，可能會令你大吃一驚呵！
+【為什麼表演者要戴耳機？】
+觀賞自己喜歡的偶像明星在舞臺上載歌載舞，真是一大享受。不過，表演者明明能聽到舞臺上的音樂，為什麼還要戴著耳機呢？
+或許你會猜，戴耳機對表演者有所助益，但不確定這副耳機真正的功能。表演者在臺上戴的是「入耳式監聽耳機」，和一般的耳機不同：它的一耳會傳出伴奏的音樂，另一耳讓表演者聽到自己的聲音。兩耳都戴上則可以阻絕現場噪音，讓表演者掌握實際的演唱情況，避免走音或音樂跟歌聲不同步的情形。可以同時聽到伴奏和自己歌聲的耳機，是不是很神奇呢？
+【為什麼消防衣能不怕火？】
+每當發生火災時，消防人員總是迅速趕往現場撲滅火勢，救援受困者。不過，火場這麼危險，消防員為什麼能穿上消防衣便能「反其道而行」，朝火場前進呢？
+也許你知道，消防衣有保護的作用，但你可能不知道，它為什麼不怕火燒。消防衣總共有三層：表面是反射層，上頭有金屬塗料，可以將大部分的熱輻射反射回去。中間是防水層，主要防止有毒液體腐蝕。內裡則是隔熱層，能隔絕肌膚接觸到環境的高溫。這件耐燃隔熱的消防衣，至多能承受攝氏八百度的高溫，替勇闖火場的消防人員，爭取多一些時間救援受困民眾，也能保護他們的生命安全。
+【為什麼拍電影需要打板？】
+說到拍電影，大家應該對「打板」這個動作不陌生。不過，為什麼拍影片前，工作人員要在鏡頭前拿著板子打板呢？
+可能你會猜想跟現場的拍攝工作有關，但你也許沒想到，「打板」主要是為了影片後製。製作影片時，需要將影像和聲音分開錄製，避免錄到現場的環境噪音，以確保影音的品質。一部影片拍完，會產生大量的影像和聲音檔案，若沒有妥善安排，要找到同一幕的影音並將它們合在一起，無疑是大海撈針。因此，在拍攝現場，工作人員會利用「場記板」註明資訊，並藉由打板的聲音，提醒錄製的起始點。這樣，可以讓後製人員準確、有效率的將影音同步。場記板對現場的拍攝人員和後製人員，都是相當重要的小幫手呢！
+在常見的職業裡，隱藏了許多有趣的祕密。你還想到哪些令你好奇的內容呢？設法找出答案，從中得到「哇！原來如此」的樂趣吧！`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-6',
+    title: '六、登月先鋒',
+    titlePinyin: 'dēng yuè xiān fēng',
+    level: '六上 第6課',
+    category: '歷史傳記',
+    author: '傳記報導',
+    content: `「這是我的一小步，卻是人類的一大步。」阿姆斯壯走出登月小艇，左腳踩在細細的沙土上，留下一枚清晰的腳印。他緩慢冷靜的聲音劃破荒涼寂靜，在無垠的宇宙，翻開不朽的一頁。
+西元一九三六年，六歲的阿姆斯壯初次搭上飛機，從此，對飛行著迷不已。他一頭栽進飛機模型的製作，閱讀飛行雜誌，鑽研航空學問，立志當飛行員。他在十六歲生日當天如願以償，獲得學生飛行員執照。此後，阿姆斯壯參與各種飛行測試，很快的，眼前的天空已經無法滿足他。
+「我要成為第一個站在月球上的太空人。」西元一九六五年，阿姆斯壯加入一系列太空計畫。然而，要成為太空人並不容易。登月前，他必須進行不斷翻轉的無重力訓練、火箭發射和衝進大氣層的衝擊訓練，適應種種令人難耐的機械聲，還要身穿沉重的太空衣走上幾個小時。因此，手腳動彈不得，眼睛張不開，身體像要炸裂一般，都成了家常便飯。
+西元一九六九年七月十六日下午一時三十二分，倒數聲夾雜震耳的響聲，「３、２、１、０」火箭伴隨濃濃白煙，拖著火紅的尾巴直衝雲霄。阿姆斯壯和兩位搭檔飛出地球，穿越太空，一百多小時後，又大又圓的月亮近在眼前。登月的時刻到了，阿姆斯壯和其中一位搭檔脫離指揮艙，駕駛小艇，成功降落在月球上。
+七月二十一日凌晨二時五十六分，阿姆斯壯踏上月球，眼前盡是大大小小的隕石坑，一望無際的沙灰色就像沉睡的巨人。極目遠眺，太空一片象灰與濃黑，寂靜而神祕。漸漸的，微微光彩閃動，太空中緩緩升起一輪藍綠的星球，圓滿豐潤，彷彿是黑絲絨上一顆滾圓的夜明珠，燦爛奪目。阿姆斯壯抬頭望著眼前的家鄉，熟悉卻又如此陌生，內心暗自驚呼：「它是如此美麗！」
+兩位太空人在月球上漫步，像袋鼠輕巧的跳躍，忙著採集月球表面的樣本、拍照，安置研究設備。兩個半小時後，他們完成工作，返回小艇休息，準備啟程回航。七月二十四日，指揮艙衝入大氣層，降落在太平洋。這四十萬人參與的任務，六億人關注的壯舉，人類首次遠征月球的旅程結束了。
+回地球後，阿姆斯壯全心投入太空工程與教學。他用輕描淡寫的幽默話語，鼓勵後人繼續探索宇宙：「有一天，人類會飛回月球，撿起我掉下的攝影機，順便把我的腳印擦掉。」`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-7',
+    title: '七、明智的抉擇',
+    titlePinyin: 'míng zhì de jué zé',
+    level: '六上 第7課',
+    category: '哲理散文',
+    author: '王溢嘉',
+    content: `人生不只要有目標，有時可能還不止一個目標。因為人生有很多面向，我們也有各種潛能及才藝，多重目標讓生活變得多采多姿。然而，若每個目標都想達到，勞心又費力，最後可能全都做不好。想達到目標就得做出抉擇，但要如何做出明智的抉擇呢？
+有個少年到鄉下探望爺爺，興高采烈的告訴爺爺：他除了學校的功課外，還參加心算班，星期六學跆拳道，星期日學鋼琴，更抽空看自然科學叢書，打算三個月將它看完……。爺爺聽完笑了笑，連聲讚許：「很好！很好！」
+接著，爺爺步履蹣跚的帶少年到廚房一起燒開水。廚房裡是老式的灶，爺爺用一個很大的水壺裝滿水放在灶上，然後將幾根木柴放入灶內點燃。少年注意到廚房內剩下的木柴很少，根本不可能將那一大壺水燒開，便將自己的疑慮告訴爺爺。爺爺要他到屋後的林間去撿些枯枝回來，少年卻說等撿到夠用的枯枝回來，燒到一半的水就冷了。
+爺爺意味深長的看著少年：「那怎麼辦呢？」少年搔搔頭想了想，回道：「我們把水倒掉一半，就能用這些柴火把水燒開。」爺爺高興的說：「這就對了！」他拍拍少年的肩膀，接著說：「人生當然要有一些追求的目標，但每個人的時間和才情有限，目標太多就好像水壺裡裝太多的水，有限的柴火是無法將水燒開的。」換句話說，水多柴少難燒開，若無法擁有更多時間或才能，就必須減少目標的量。
+種花的人都知道，養盆栽不容易，要留意的事很多：土壤、水分、日照……每件事都會影響生長。其中，在養分有限的情況下，要種成什麼樣，得先想清楚。若想花朵開得又大又美，就要摘除一些不大理想的花苞，只保留幾個較好的，讓它們能得到更多的養分。若希望種成一簇繁花，得適時修剪雜枝，才能爭取更多空間生長新芽。如同我們在抉擇時，也該衡量自己的時間和能力，依設定的目標，將心力優先放在最重要的事情上。
+俗話說：「貪多嚼不爛。」當無法兼顧目標完成的質與量時，要維持或提高品質，首先就必須犧牲「量」。確定目標後，再依照輕重緩急，投入適當的時間及心力，才能做出明智的抉擇。`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-8',
+    title: '八、飢渴好「火」伴',
+    titlePinyin: 'jī kě hǎo 「 huǒ 」 bàn',
+    level: '六上 第8課',
+    category: '冒險小說',
+    author: '蓋瑞‧伯森',
+    content: `【前言】
+十三歲的布萊恩從小在繁華的城市長大，他的爸爸在偏遠的森林裡從事油田開採工作。暑假時，布萊恩搭乘單引擎小飛機，前往油田探視爸爸，他是機上唯一的乘客。
+未料，飛機起飛不久，駕駛員卻心臟病突發猝死，飛機摔落在杳無人煙的森林深處。死裡逃生的布萊恩，憑著上飛機前媽媽送的一把手斧，在荒野中求生。他必須忍受身上的傷痛、飢餓及漫無邊際的孤獨。
+
+第三天深夜，剛被豪豬攻擊的布萊恩，忍著劇痛從腿上拔出斷刺，加上連日來由黑夜引發的恐懼，開始自怨自艾：「我不能再這樣下去了，獨自一個人，在沒有火光的黑暗中度日。下次也許會是更可怕的東西，不只是在腿上扎幾根刺了。」
+布萊恩在洞穴一角，坐直，頭枕著手臂趴在膝上哭著。他哭到筋疲力盡，卻什麼也沒改變：腿依然負傷，四周依然一片漆黑，他也依然孤獨一人。他終於又睡著了。
+布萊恩張開眼睛，洞裡有光，一道灰暗的晨光。此時，另一道金屬閃光引起他的注意，他看見沙地上的手斧——前一晚豪豬衝進洞穴，他摸黑丟向豪豬的手斧。他靈光一閃，火！這把手斧就是關鍵。當他朝豪豬丟手斧，手斧擊中岩壁時，擦出一串火花。他可以設法從手斧上得到火，火花能引燃成火焰。
+布萊恩試著用斧背輕敲黑色岩壁。太輕了，什麼也沒有。他更用力的敲，兩、三點微弱火星由岩石蹦出，隨即消逝。
+布萊恩發現，從火花到火焰是一段漫長的過程。顯然，得有什麼可以讓火花著火的東西，比如火種或乾木柴。但是有什麼呢？他到外頭拿了些乾草進來，在乾草堆中敲出火花，卻眼巴巴看火花熄滅。他苦惱的跌坐在地上，望著那堆乾草。他需要更有用的東西，可以引燃星星之火，絨毛般既細又軟的東西。碎紙片應該不錯，可惜他沒有紙。
+「就差一點點！」他大叫，「就差那麼一點點！」
+布萊恩拖著疼痛的腳走出洞穴。湖邊有好幾棵樺樹斜向水面，他呆望著它們足足半分鐘，心中才閃過一絲念念：它們漂亮的白色樹皮，就像乾淨而微帶小斑點的紙張。他朝那幾棵樹走過去，樹皮乾裂的地方，伸出細細的小毛鬚。他採集了一些毛鬚，繞在指間，直至收集到棒球般大小的量。
+隨後布萊恩回到洞穴，將那顆樺樹皮球剝開，排放在岩石底部。斧頭一敲，一道火花竄入樹皮之中，而後瞬間消失。但這一回，一點小火星掉落在乾樹皮的毛鬚上──幾乎可以說是一塊樹皮了──而且熄滅前似乎燒旺了些。
+「是我的問題，我一定做錯了什麼。我不會，連山頂洞人都會生火，但我就是不會。」布萊恩心想。
+「好餓！」布萊恩頹然跌坐，他想著：「那些火花跟我一樣，也快被餓死了。」
+火到底如何生成？他回想起學校，回想起所有科學課程。他曾學過如何生火嗎？老師好像曾站在講臺上說道：「生火的方法就是……。」他搖搖頭，集中精神思索。生火需要什麼？得有燃料，這個已經有了，樹皮鬚就是燃料。他忽然想起：氧氣，燃燒需要有氧氣。
+布萊恩緊握手斧，靜心凝神，然後快速的連敲。火花落下時，他盡快的向前俯身吹氣。太賣力了，原有一道亮光，幾乎可以說是烈焰，但被他吹熄了。
+再次連連出擊，敲出更多火花。這回輕輕的吹，火花在他輕柔的吹呼下成長。紅色熾熱由小火花竄進樹皮，移動，長大，變成了火蟲。熾熱的火蟲爬上樹皮毛鬚，與其他樹皮會合，壯大，大到成為一塊紅炭。當他吹完氣，停下來再吸口氣時，那顆火球瞬間化為烈焰。
+「火！」布萊恩大叫，「有火了！有了，有了，有火了！」
+這道濃密的火焰燒得好快，布萊恩必須讓它持續燃燒。他跑出洞穴，到松林間折取枯死的細樹枝丟進飢渴的烈焰中。當小樹枝燃燒穩定後，他出去找較大的木頭，直到大木頭也燒得很好，才鬆了口氣。他斜靠在洞穴入口，微微笑著，心裡直歡呼：「我有朋友了，我現在有個朋友了。雖然是個飢渴的朋友，卻是好朋友。我有個名叫『火』的朋友。」
+「你好，火。」要是能維持這堆小火，就可以防止豪豬等動物闖進來。火，既是朋友，也是守衛。
+布萊恩四下環顧，真希望有人可以聊聊這件事，展現一下他的成果。但除了樹木、太陽、微風、湖泊之外，空無一人。
+裊裊輕煙盤旋在他的腦袋上方，未消失的那抹微笑仍掛在臉上，思緒翻騰的他心想：「真想知道爸爸、媽媽現在正在做什麼？」`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-9',
+    title: '九、火燒連環船',
+    titlePinyin: 'huǒ shāo lián huán chuán',
+    level: '六上 第9課',
+    category: '古典小說',
+    author: '羅貫中',
+    content: `【人物介紹】
+【孫權】字仲謀。三國時代吳國的君主。
+【黃蓋】字公覆。吳國三代老臣，立下許多汗馬功勞。
+【曹操】字孟德。三國時代魏國建立前，北方勢力的領導人。
+【劉備】字玄德。三國時代蜀國的君主。
+【諸葛亮】字孔明，號「臥龍」。蜀國軍師，胸懷經世之策，智謀過人，有「三國第一軍師」之稱。
+【周瑜】字公瑾。吳國大將。智謀、才藝皆很出眾，善於運籌帷幄。
+【龐統】字士元。先仕於孫權，後仕於劉備。足智多謀，有「鳳雛」稱號，與諸葛亮齊名。
+
+【前情提要】
+東漢末年，群雄並起，其中以曹操的勢力最為強大。漢獻帝建安十三年（西元二○八年），野心勃勃的曹操親自率領二十多萬大軍南下，企圖消滅劉備和孫權。為了對抗曹操，孫權和劉備組成聯軍，雙方於赤壁相遇。曹操的軍隊來自北方，不擅水戰，以致出師不利，只得退守長江以北，與孫劉聯軍隔江對峙。
+
+周瑜和諸葛亮商討攻擊曹軍的計策，他們認為：若是正面交戰，將如同以卵擊石，於是決定採取「火攻」。但是要完成這項計畫，得要有人去曹營詐降。正當周瑜苦思適當人選時，老將黃蓋悄悄來到周瑜營帳，兩人密談了一陣子……。
+這天，周瑜召開作戰會議，黃蓋主張敵我軍力懸殊，與其以寡擊眾，不如乾脆投降。周瑜聽了勃然大怒，下令將他處死。在其他將軍的請求下，黃蓋雖免除一死，卻被罰打五十下軍棍。被責打的黃蓋心中不滿，當天夜裡便暗中讓人送信給曹操，表示自己會奪下一批軍糧投奔他。曹操在確認黃蓋被責打的消息屬實之後，高興的接受了。
+而在曹營裡，士兵因為不習慣船上的顛簸而紛紛生病，士氣低落。正當曹操苦無應對之法時，名士龐統前來投效他，曹操大喜，立即請教應戰之道。龐統獻計說：「若能將戰船以數十艘排成一列，頭尾都以鐵鍊鎖起來，船和船之間釘上寬木板，士兵就能像在地面上行走一樣平穩，即使在船上操練也不會感到暈眩。」
+曹操心想：「這個方法不錯，即使風大浪高都不怕了。」於是依計行事，夜以繼日的趕工。戰船連在一起之後，果然一點也不顛簸了。曹操看見這個景象，滿意極了，他的策士卻說：「這個計策雖好，不過萬一敵人使用火攻，我們的連環船怎麼脫逃？」
+曹操得意的說：「我們的船在敵軍的西北方，若他們要用火攻，必須藉助東南風才行，否則會燒到他們自己的船。現在是冬天，只吹西北風，不必擔心！」
+另一邊，周瑜因為「萬事俱備，只欠東風」而憂心如焚。精通天文的諸葛亮，卻早已觀察到近日會颳起東南風，一副氣定神閒的樣子。
+幾天後的傍晚，曹操帶了將領在船頭等候，遠遠的看見黃蓋依約，領著二十幾艘小船前來投降。小船緩緩駛向曹軍，滿頭白髮的黃蓋將軍一招手，只見小船突然起火，火光四射，江面映照的波光如白日般明亮。原來，小船上裝的都是乾柴和油等易燃物。
+順著東南風，二十幾艘火船攻入曹軍，連環戰船無法逃脫。火勢一發不可收拾，煙霧瀰漫江面十餘里，燒得曹軍驚慌不已，四處逃竄。曹操眼看大勢已去，倉皇上岸，率軍向北方逃去。
+赤壁一戰，讓孫權鞏固了江南的統治，劉備也藉機占領荊州大部分地區。此後，形成曹操、孫權及劉備三足鼎立的局面。`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-10',
+    title: '十、戲術',
+    titlePinyin: 'xì shù',
+    level: '六上 第10課',
+    category: '文言短篇',
+    author: '蒲松齡',
+    content: `有桶戲者，桶可容升，無底，中空，亦如俗戲。戲人以二席置街上，持一升入桶中，旋出，即有白米滿升。傾注席上，又取又傾，頃刻兩席皆滿。然後一一量入，畢而舉之，猶空桶。奇在多也！
+
+【注釋】
+①可容升：能裝進一個升。升，方形的量米工具。
+②亦如俗戲：就像民間的戲法。
+③席：用草莖、竹片等編成的墊子。同「蓆」。
+④置：擺放。
+⑤旋出：很快拿出。
+⑥傾注：全部倒出來。
+⑦頃刻：極短時間。
+⑧一一量入：一一舀回桶子內。
+⑨畢：結束。
+⑩舉之：高舉桶子。「之」在這裡指桶子。
+⑪猶：依然。
+⑫也：表示感嘆的語氣。
+
+【語譯】
+有個表演桶子戲法的人，他的桶子能裝進一個升，這桶子沒有底，中間是空的，就像民間戲法用的桶子一般。表演者先把兩張蓆子放在街上，拿一個升放進桶內，又很快拿出來，升裡就有滿滿的白米。他把白米倒在蓆子上，重複的舀取、傾倒，一下子，兩張蓆子就堆滿白米。然後，他把米一一舀回桶內，結束時高舉桶子，仍是原本那個空蕩蕩的桶子。能在無底的桶中，變出那麼多白米，真是奇妙哇！`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-11',
+    title: '十一、紀念照',
+    titlePinyin: 'jì niàn zhào',
+    level: '六上 第11課',
+    category: '記敘散文',
+    author: '向田邦子',
+    content: `近來拍攝紀念照時，大家都會勾肩搭背，做出自然的表情，但在從前，如果露出笑容是會被嚴厲斥責的。我手邊就有一張小學五年級時，在鹿兒島的家門口拍的紀念照，全家七人神情嚴肅的一字排開。
+還記得拍照師傅要來的前一天，我們小孩子就被帶去理髮。我當天一大早便起床了，其實也沒有必要早起，只是因為過於興奮睡不著。我一遍又一遍的將排好在玄關前的鞋子擦了又擦，動不動就跑去摸摸母親前一晚為我們準備好的外出服。兩、三天前，我的鼻頭長了顆青春痘，即使拍照的日子已近，卻沒有好轉的跡象，我不時擔心的用手去抓，反而讓它更加紅腫。父親見我又適用冷水敷，又是愁眉苦臉的照鏡子，責罵我：「又不是要拍你的鼻子！」
+母親趕緊央求父親：「拜託！今天請不要發脾氣，你一生氣就會影響到孩子們的表情。」
+「我什麼時候生氣了，你在胡說些什麼！」父親已經是怒火沖天了。
+五歲的妹妹興奮的跑來跑去，結果從玄關前的石階上跌下來，擦傷了膝蓋而哇哇哭叫。
+「我會瞞著你父親，請照相師傅將你鼻子上的青春痘修掉。」
+我正因母親的安慰而鬆了口氣時，照相師傅剛好帶著助手上門了。
+即使冬天，鹿兒島也很暖和，因此我們決定到庭院拍照。先是從客廳搬出兩張椅子讓父親和祖母坐著，然後排定父親的旁邊是弟弟，祖母的身邊站著我和妹妹，母親則是抱著小妹站在後面。完成照片的構圖後，我已經覺得整個場景十分好笑。
+首先，又不是過年，好端端的一個大人，居然頭上蓋著外紅裡黑的布，鼻尖冒著汗珠的鑽進鑽出。這已經很好笑了，而他還高舉著一個好像煎蛋用的銀色東西。一想到待會兒裡面會「ㄆㄥ」的一響，冒出白色煙霧，我就因強忍著笑意而渾身顫抖。
+父親穿著印有家徽圖案的傳統褲裝，一臉嚴肅的整理鼻下的鬍子。祖母從袖口取出草紙大聲的擤鼻涕。不知道是以前的人都如此，還是只有我們家的人這麼做──擤過一次鼻涕的草紙絕對不會丟掉，而是收回衣袖裡，等風乾之後再度拿出來摺疊使用。
+一向愛笑的弟弟終於忍不住大笑了。
+「不可以亂笑！」父親才罵完，鎂光燈便閃了，我們家的混亂景象也終於告一段落。
+如今再看這張泛黃的相片，卻發現照片中，穿著制服的弟弟，握緊了小拳頭，強忍著渾身的笑意。更仔細的端詳，似乎從七個家人的身後，可以看見原本不是拍攝背景的櫻島影像。因為我好像聞到了茂密生長在後山上，颳大風的日子會被吹落，敲打我們家遮雨板的橘子和枇杷香。`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
+  },
+  {
+    id: 'art-g6-12',
+    title: '十二、少年筆耕',
+    titlePinyin: 'shào nián bǐ gēng',
+    level: '六上 第12課',
+    category: '經典名著',
+    author: '亞米契斯',
+    content: `敘里奧今年十二歲，他的爸爸是一名鐵路局員工。雖然家中人口多，生活拮据，爸爸對子女仍疼愛有加，對於長子敘里奧的課業更絲毫不放鬆。
+為了增加收入，最近爸爸兼職工作，為某雜誌社抄寫訂單，每五百張訂單可賺三個銅幣。但爸爸年事已高，不堪疲累，經常叫苦連天。
+「爸爸，我來替你寫吧！」敘里奧說。
+「不，你應該專心學習，你的學業比訂單更重要，我不願剝奪你的時間。」
+敘里奧清楚自己無法說服爸爸，不再固執己見，但心中已產生了想法。
+當天晚上，敘里奧等爸爸睡了以後，躡手躡腳的走進爸爸的書房，點上油燈，模仿爸爸的筆跡寫了起來，心裡既歡喜又有些恐懼。他一面寫一面側耳細聽動靜，當寫到一百七十張，算起來值一個銅幣，才停筆熄了燈，回到床上睡覺。
+第二天，爸爸很高興，拍著敘里奧的肩說：「你爸爸還沒老呢！昨晚工作三小時裡，比平常多做三分之一。手還很俐落，眼力也還沒有花。」
+這次成功的經驗大大的鼓舞了敘里奧。
+這樣過了好幾天，爸爸還是什麼也沒發現。只是有一次晚餐時，爸爸困惑的說：「奇怪！近來燈油突然用多了。」敘里奧心裡一陣緊張，幸好爸爸沒多說什麼，所以他還是一直做下去。
+敘里奧每天晚上都沒睡好覺，早上起床常覺得渾身無力，晚間複習功課總打瞌睡。那一夜，他第一次趴在作業本上睡熟了。
+「喂！快起來做功課！」爸爸擊掌向他吼叫著。敘里奧從夢中驚醒，繼續做功課。接連幾個晚上依舊如此，爸爸見這情形，忍不住責備他：「你最近行為反常，和從前判若兩人，我們一家的希望都寄託在你身上，你讓我太失望了！」
+「爸爸，事實不是這樣的。」敘里奧難過極了，但為了助爸爸一臂之力，他硬是把真相吞回去，不做辯解。
+敘里奧繼續拖著疲憊偷偷的工作，父親依然見了他就動怒。敘里奧知道這件事非停止不可，可是每天一到午夜，又讓他覺得不幫忙，好像偷用了一個銅幣，受不了內心煎熬，無法停息。
+過了兩個月，某天吃晚飯時，媽媽看著愈來愈消瘦的敘里奧，十分擔心。爸爸看了他一眼說：「以前他是個用功的好孩子，現在完全變了。」敘里奧聽了爸爸的話，心如刀割，以前他只要咳一聲，爸爸就會非常擔心，現在竟然不愛他了。
+「停止吧！只要爸爸能再愛我，我一定好好用功，我這次真的下定決心了！」但敘里奧的決心仍是徒然。
+當天夜裡他習慣性的起床，進去書房點著了燈，又情不自禁的執筆書寫。忽然，他不小心把一本書碰落到地，發出「啪」的聲響，嚇了自己一大跳。停了一會兒，他沒聽到什麼動靜，就專心抄寫起來。此時，敘里奧完全沒有察覺到，爸爸已經站在他的身後。爸爸看著在紙上不停滑動的筆尖，頓時恍然，胸中充滿了無限的懊悔和慈愛。
+敘里奧突然感覺有人用顫抖的雙手抱住他，不覺「啊！」的叫了出來，後來聽出爸爸的啜泣聲，急忙說：「爸爸！原諒我！原諒我！」
+爸爸含著淚，親吻兒子的臉：「我全明白了！孩子，是我對不起你呀！」然後心疼的把兒子抱到床上去，氣喘吁吁的撫摸著他，拉著他的手，想親眼看著他睡。
+敘里奧因為太疲倦了，很快就進入夢鄉。早晨醒來，他看見一頭白髮靠在床沿上。原來爸爸把額頭貼近他的胸口，正在酣睡，就這樣度過了一夜時光。`,
+    createdAt: '2026-08-12',
+    updatedAt: '2026-08-12',
+    words: []
   }
 ];
