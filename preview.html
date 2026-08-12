@@ -676,6 +676,58 @@
 
     const INITIAL_ARTICLES = [
       {
+        id: 'art-poem-1',
+        title: '在天晴了的時候',
+        titlePinyin: 'zài tiān qíng le de shí hòu',
+        level: '中級 (五年級精選)',
+        category: '現代詩歌',
+        author: '戴望舒',
+        content: `在天晴了的時候，
+該到小徑中去走走：
+給雨潤過的泥路，
+一定是涼爽又溫柔。
+炫耀著新綠的小草，
+已一下子洗淨了塵垢。
+不再膽怯的小白菊，
+慢慢的抬起它們的頭，
+試試寒，試試暖，
+然後一瓣瓣的綻透。
+抖去水珠的鳳蝶兒
+在木葉間自在閒遊，
+把牠的飾彩的智慧書頁
+曝著陽光一開一收。
+到小徑中去走走吧！
+在天晴了的時候：
+赤著腳，攜著手，
+踏著新泥，涉過溪流。
+新陽推開了陰霾了，
+溪水在溫風中暈皺，
+看山間移動的暗綠——
+雲的腳跡——它也在閒遊。`,
+        words: autoSegmentChinese(`在天晴了的時候，
+該到小徑中去走走：
+給雨潤過的泥路，
+一定是涼爽又溫柔。
+炫耀著新綠的小草，
+已一下子洗淨了塵垢。
+不再膽怯的小白菊，
+慢慢的抬起它們的頭，
+試試寒，試試暖，
+然後一瓣瓣的綻透。
+抖去水珠的鳳蝶兒
+在木葉間自在閒遊，
+把牠的飾彩的智慧書頁
+曝著陽光一開一收。
+到小徑中去走走吧！
+在天晴了的時候：
+赤著腳，攜著手，
+踏著新泥，涉過溪流。
+新陽推開了陰霾了，
+溪水在溫風中暈皺，
+看山間移動的暗綠——
+雲的腳跡——它也在閒遊。`)
+      },
+      {
         id: 'art-1',
         title: '龜兔賽跑',
         titlePinyin: 'guī tù sài pǎo',
@@ -700,7 +752,7 @@
     function App() {
       const [mode, setMode] = useState('student'); // 'student' | 'teacher'
       const [articles, setArticles] = useState(() => {
-        const saved = localStorage.getItem('zh_reading_articles_v9');
+        const saved = localStorage.getItem('zh_reading_articles_v11');
         if (saved) {
           try {
             const parsed = JSON.parse(saved);
@@ -712,7 +764,7 @@
         }
         return INITIAL_ARTICLES;
       });
-      const [activeArticleId, setActiveArticleId] = useState(() => articles[0]?.id || 'art-1');
+      const [activeArticleId, setActiveArticleId] = useState('art-poem-1');
       const [phoneticMode, setPhoneticMode] = useState('zhuyin'); // 'zhuyin' | 'pinyin' | 'none'
       const [fontSize, setFontSize] = useState('large');
       const [isPlaying, setIsPlaying] = useState(false);
@@ -834,7 +886,7 @@
 
       // Auto-save articles to localStorage on change
       useEffect(() => {
-        localStorage.setItem('zh_reading_articles_v9', JSON.stringify(articles));
+        localStorage.setItem('zh_reading_articles_v11', JSON.stringify(articles));
       }, [articles]);
 
       const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0] || INITIAL_ARTICLES[0];
