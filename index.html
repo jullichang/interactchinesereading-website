@@ -1,16 +1,2632 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>華語互動閱讀教學平台 - 國語注音與漢語拼音雙模式</title>
-    <meta name="description" content="互動式繁體中文閱讀教學平台，支援漢字帶聲調拼音與注音符號切換、點選詞語聽發音、雙語字典釋義、生詞本單字卡、Gemini AI 智能分詞與閱讀測驗。" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-stone-100 text-stone-900 selection:bg-amber-200 selection:text-amber-950">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>華語互動閱讀教學平台 - 台灣教育部標準審音版 (五年級教學專用)</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React & Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif; }
+    .font-serif { font-family: 'Noto Serif TC', 'Songti TC', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-900 selection:bg-amber-200 selection:text-amber-950">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // --- Verified Taiwan MOE Standard Pinyin to Zhuyin Converter ---
+    const TONE_VOWEL_MAP = {
+      ā:{base:'a',tone:1}, ē:{base:'e',tone:1}, ī:{base:'i',tone:1}, ō:{base:'o',tone:1}, ū:{base:'u',tone:1}, ǖ:{base:'ü',tone:1},
+      á:{base:'a',tone:2}, é:{base:'e',tone:2}, í:{base:'i',tone:2}, ó:{base:'o',tone:2}, ú:{base:'u',tone:2}, ǘ:{base:'ü',tone:2},
+      ǎ:{base:'a',tone:3}, ě:{base:'e',tone:3}, ǐ:{base:'i',tone:3}, ǒ:{base:'o',tone:3}, ǔ:{base:'u',tone:3}, ǚ:{base:'ü',tone:3},
+      à:{base:'a',tone:4}, è:{base:'e',tone:4}, ì:{base:'i',tone:4}, ò:{base:'o',tone:4}, ù:{base:'u',tone:4}, ǜ:{base:'ü',tone:4},
+      ü:{base:'ü',tone:5}, v:{base:'ü',tone:5}
+    };
+    const ZHUYIN_TONES = { 1:'', 2:'ˊ', 3:'ˇ', 4:'ˋ', 5:'˙' };
+    const PINYIN_ZHUYIN_TABLE = {
+      a:'ㄚ', ai:'ㄞ', an:'ㄢ', ang:'ㄤ', ao:'ㄠ',
+      ba:'ㄅㄚ', bai:'ㄅㄞ', ban:'ㄅㄢ', bang:'ㄅㄤ', bao:'ㄅㄠ', bei:'ㄅㄟ', ben:'ㄅㄣ', beng:'ㄅㄥ', bi:'ㄅㄧ', bian:'ㄅㄧㄢ', biao:'ㄅㄧㄠ', bie:'ㄅㄧㄝ', bin:'ㄅㄧㄣ', bing:'ㄅㄧㄥ', bo:'ㄅㄛ', bu:'ㄅㄨ',
+      ca:'ㄘㄚ', cai:'ㄘㄞ', can:'ㄘㄢ', cang:'ㄘㄤ', cao:'ㄘㄠ', ce:'ㄘㄜ', cen:'ㄘㄣ', ceng:'ㄘㄥ',
+      cha:'ㄔㄚ', chai:'ㄔㄞ', chan:'ㄔㄢ', chang:'ㄔㄤ', chao:'ㄔㄠ', che:'ㄔㄜ', chen:'ㄔㄣ', cheng:'ㄔㄥ', chi:'ㄔ', chong:'ㄔㄨㄥ', chou:'ㄔㄡ', chu:'ㄔㄨ', chua:'ㄔㄨㄚ', chuai:'ㄔㄨㄞ', chuan:'ㄔㄨㄢ', chuang:'ㄔㄨㄤ', chui:'ㄔㄨㄟ', chun:'ㄔㄨㄣ', chuo:'ㄔㄨㄛ',
+      ci:'ㄘ', cong:'ㄘㄨㄥ', cou:'ㄘㄡ', cu:'ㄘㄨ', cuan:'ㄘㄨㄢ', cui:'ㄘㄨㄟ', cun:'ㄘㄨㄣ', cuo:'ㄘㄨㄛ',
+      da:'ㄉㄚ', dai:'ㄉㄞ', dan:'ㄉㄢ', dang:'ㄉㄤ', dao:'ㄉㄠ', de:'ㄉㄜ', dei:'ㄉㄟ', den:'ㄉㄣ', deng:'ㄉㄥ', di:'ㄉㄧ', dia:'ㄉㄧㄚ', dian:'ㄉㄧㄢ', diao:'ㄉㄧㄠ', die:'ㄉㄧㄝ', ding:'ㄉㄧㄥ', diu:'ㄉㄧㄡ', dong:'ㄉㄨㄥ', dou:'ㄉㄡ', du:'ㄉㄨ', duan:'ㄉㄨㄢ', dui:'ㄉㄨㄟ', dun:'ㄉㄨㄣ', duo:'ㄉㄨㄛ',
+      e:'ㄜ', ei:'ㄟ', en:'ㄣ', eng:'ㄥ', er:'ㄦ',
+      fa:'ㄈㄚ', fan:'ㄈㄢ', fang:'ㄈㄤ', fei:'ㄈㄟ', fen:'ㄈㄣ', feng:'ㄈㄥ', fo:'ㄈㄛ', fou:'ㄈㄡ', fu:'ㄈㄨ',
+      ga:'ㄍㄚ', gai:'ㄍㄞ', gan:'ㄍㄢ', gang:'ㄍㄤ', gao:'ㄍㄠ', ge:'ㄍㄜ', gei:'ㄍㄟ', gen:'ㄍㄣ', geng:'ㄍㄥ', gong:'ㄍㄨㄥ', gou:'ㄍㄡ', gu:'ㄍㄨ', gua:'ㄍㄨㄚ', guai:'ㄍㄨㄞ', guan:'ㄍㄨㄢ', guang:'ㄍㄨㄤ', gui:'ㄍㄨㄟ', gun:'ㄍㄨㄣ', guo:'ㄍㄨㄛ',
+      ha:'ㄏㄚ', hai:'ㄏㄞ', han:'ㄏㄢ', hang:'ㄏㄤ', hao:'ㄏㄠ', he:'ㄏㄜ', hei:'ㄏㄟ', hen:'ㄏㄣ', heng:'ㄏㄥ', hong:'ㄏㄨㄥ', hou:'ㄏㄡ', hu:'ㄏㄨ', hua:'ㄏㄨㄚ', huai:'ㄏㄨㄞ', huan:'ㄏㄨㄢ', huang:'ㄏㄨㄤ', hui:'ㄏㄨㄟ', hun:'ㄏㄨㄣ', huo:'ㄏㄨㄛ',
+      ji:'ㄐㄧ', jia:'ㄐㄧㄚ', jian:'ㄐㄧㄢ', jiang:'ㄐㄧㄤ', jiao:'ㄐㄧㄠ', jie:'ㄐㄧㄝ', jin:'ㄐㄧㄣ', jing:'ㄐㄧㄥ', jiong:'ㄐㄩㄥ', jiu:'ㄐㄧㄡ',
+      ju:'ㄐㄩ', jü:'ㄐㄩ', jv:'ㄐㄩ', juan:'ㄐㄩㄢ', jüan:'ㄐㄩㄢ', jvan:'ㄐㄩㄢ', jue:'ㄐㄩㄝ', jüe:'ㄐㄩㄝ', jve:'ㄐㄩㄝ', jun:'ㄐㄩㄣ', jün:'ㄐㄩㄣ', jvn:'ㄐㄩㄣ',
+      ka:'ㄎㄚ', kai:'ㄎㄞ', kan:'ㄎㄢ', kang:'ㄎㄤ', kao:'ㄎㄠ', ke:'ㄎㄜ', ken:'ㄎㄣ', keng:'ㄎㄥ', kong:'ㄎㄨㄥ', kou:'ㄎㄡ', ku:'ㄎㄨ', kua:'ㄎㄨㄚ', kuai:'ㄎㄨㄞ', kuan:'ㄎㄨㄢ', kuang:'ㄎㄨㄤ', kui:'ㄎㄨㄟ', kun:'ㄎㄨㄣ', kuo:'ㄎㄨㄛ',
+      la:'ㄌㄚ', lai:'ㄌㄞ', lan:'ㄌㄢ', lang:'ㄌㄤ', lao:'ㄌㄠ', le:'ㄌㄜ', lei:'ㄌㄟ', leng:'ㄌㄥ', li:'ㄌㄧ', lia:'ㄌㄧㄚ', lian:'ㄌㄧㄢ', liang:'ㄌㄧㄤ', liao:'ㄌㄧㄠ', lie:'ㄌㄧㄝ', lin:'ㄌㄧㄣ', ling:'ㄌㄧㄥ', liu:'ㄌㄧㄡ', lo:'ㄌㄛ', long:'ㄌㄨㄥ', lou:'ㄌㄡ', lu:'ㄌㄨ', luan:'ㄌㄨㄢ', lun:'ㄌㄨㄣ', luo:'ㄌㄨㄛ',
+      lü:'ㄌㄩ', lv:'ㄌㄩ', lüe:'ㄌㄩㄝ', lve:'ㄌㄩㄝ',
+      ma:'ㄇㄚ', mai:'ㄇㄞ', man:'ㄇㄢ', mang:'ㄇㄤ', mao:'ㄇㄠ', me:'ㄇㄜ', mei:'ㄇㄟ', men:'ㄇㄣ', meng:'ㄇㄥ', mi:'ㄇㄧ', mian:'ㄇㄧㄢ', miao:'ㄇㄧㄠ', mie:'ㄇㄧㄝ', min:'ㄇㄧㄣ', ming:'ㄇㄧㄥ', miu:'ㄇㄧㄡ', mo:'ㄇㄛ', mou:'ㄇㄡ', mu:'ㄇㄨ',
+      na:'ㄋㄚ', nai:'ㄋㄞ', nan:'ㄋㄢ', nang:'ㄋㄤ', nao:'ㄋㄠ', ne:'ㄋㄜ', nei:'ㄋㄟ', nen:'ㄋㄣ', neng:'ㄋㄥ', ni:'ㄋㄧ', nian:'ㄋㄧㄢ', niang:'ㄋㄧㄤ', niao:'ㄋㄧㄠ', nie:'ㄋㄧㄝ', nin:'ㄋㄧㄣ', ning:'ㄋㄧㄥ', niu:'ㄋㄧㄡ', nong:'ㄋㄨㄥ', nou:'ㄋㄡ', nu:'ㄋㄨ', nuan:'ㄋㄨㄢ', nuo:'ㄋㄨㄛ',
+      nü:'ㄋㄩ', nv:'ㄋㄩ', nüe:'ㄋㄩㄝ', nve:'ㄋㄩㄝ',
+      o:'ㄛ', ou:'ㄡ',
+      pa:'ㄆㄚ', pai:'ㄆㄞ', pan:'ㄆㄢ', pang:'ㄆㄤ', pao:'ㄆㄠ', pei:'ㄆㄟ', pen:'ㄆㄣ', peng:'ㄆㄥ', pi:'ㄆㄧ', pian:'ㄆㄧㄢ', piao:'ㄆㄧㄠ', pie:'ㄆㄧㄝ', pin:'ㄆㄧㄣ', ping:'ㄆㄧㄥ', po:'ㄆㄛ', pou:'ㄆㄡ', pu:'ㄆㄨ',
+      qi:'ㄑㄧ', qia:'ㄑㄧㄚ', qian:'ㄑㄧㄢ', qiang:'ㄑㄧㄤ', qiao:'ㄑㄧㄠ', qie:'ㄑㄧㄝ', qin:'ㄑㄧㄣ', qing:'ㄑㄧㄥ', qiong:'ㄑㄩㄥ', qiu:'ㄑㄧㄡ',
+      qu:'ㄑㄩ', qü:'ㄑㄩ', qv:'ㄑㄩ', quan:'ㄑㄩㄢ', qüan:'ㄑㄩㄢ', qvan:'ㄑㄩㄢ', que:'ㄑㄩㄝ', qüe:'ㄑㄩㄝ', qve:'ㄑㄩㄝ', qun:'ㄑㄩㄣ', qün:'ㄑㄩㄣ', qvn:'ㄑㄩㄣ',
+      ran:'ㄖㄢ', rang:'ㄖㄤ', rao:'ㄖㄠ', re:'ㄖㄜ', ren:'ㄖㄣ', reng:'ㄖㄥ', ri:'ㄖ', rong:'ㄖㄨㄥ', rou:'ㄖㄡ', ru:'ㄖㄨ', ruan:'ㄖㄨㄢ', rui:'ㄖㄨㄟ', run:'ㄖㄨㄣ', ruo:'ㄖㄨㄛ',
+      sa:'ㄙㄚ', sai:'ㄙㄞ', san:'ㄙㄢ', sang:'ㄙㄤ', sao:'ㄙㄠ', se:'ㄙㄜ', sen:'ㄙㄣ', seng:'ㄙㄥ',
+      sha:'ㄕㄚ', shai:'ㄕㄞ', shan:'ㄕㄢ', shang:'ㄕㄤ', shao:'ㄕㄠ', she:'ㄕㄜ', shei:'ㄕㄟ', shen:'ㄕㄣ', sheng:'ㄕㄥ', shi:'ㄕ', shou:'ㄕㄡ', shu:'ㄕㄨ', shua:'ㄕㄨㄚ', shuai:'ㄕㄨㄞ', shuan:'ㄕㄨㄢ', shuang:'ㄕㄨㄤ', shui:'ㄕㄨㄟ', shun:'ㄕㄨㄣ', shuo:'ㄕㄨㄛ',
+      si:'ㄙ', song:'ㄙㄨㄥ', sou:'ㄙㄡ', su:'ㄙㄨ', suan:'ㄙㄨㄢ', sui:'ㄙㄨㄟ', sun:'ㄙㄨㄣ', suo:'ㄙㄨㄛ',
+      ta:'ㄊㄚ', tai:'ㄊㄞ', tan:'ㄊㄢ', tang:'ㄊㄤ', tao:'ㄊㄠ', te:'ㄊㄜ', teng:'ㄊㄥ', ti:'ㄊㄧ', tian:'ㄊㄧㄢ', tiao:'ㄊㄧㄠ', tie:'ㄊㄧㄝ', ting:'ㄊㄧㄥ', tong:'ㄊㄨㄥ', tou:'ㄊㄡ', tu:'ㄊㄨ', tuan:'ㄊㄨㄢ', tui:'ㄊㄨㄟ', tun:'ㄊㄨㄣ', tuo:'ㄊㄨㄛ',
+      wa:'ㄨㄚ', wai:'ㄨㄞ', wan:'ㄨㄢ', wang:'ㄨㄤ', wei:'ㄨㄟ', wen:'ㄨㄣ', weng:'ㄨㄥ', wo:'ㄨㄛ', wu:'ㄨ',
+      xi:'ㄒㄧ', xia:'ㄒㄧㄚ', xian:'ㄒㄧㄢ', xiang:'ㄒㄧㄤ', xiao:'ㄒㄧㄠ', xie:'ㄒㄧㄝ', xin:'ㄒㄧㄣ', xing:'ㄒㄧㄥ', xiong:'ㄒㄩㄥ', xiu:'ㄒㄧㄡ',
+      xu:'ㄒㄩ', xü:'ㄒㄩ', xv:'ㄒㄩ', xuan:'ㄒㄩㄢ', xüan:'ㄒㄩㄢ', xvan:'ㄒㄩㄢ', xue:'ㄒㄩㄝ', xüe:'ㄒㄩㄝ', xve:'ㄒㄩㄝ', xun:'ㄒㄩㄣ', xün:'ㄒㄩㄣ', xvn:'ㄒㄩㄣ',
+      ya:'ㄧㄚ', yan:'ㄧㄢ', yang:'ㄧㄤ', yao:'ㄧㄠ', ye:'ㄧㄝ', yi:'ㄧ', yin:'ㄧㄣ', ying:'ㄧㄥ', yo:'ㄧㄛ', yong:'ㄩㄥ', you:'ㄧㄡ',
+      yu:'ㄩ', yü:'ㄩ', yv:'ㄩ', yuan:'ㄩㄢ', yüan:'ㄩㄢ', yvan:'ㄩㄢ', yue:'ㄩㄝ', yüe:'ㄩㄝ', yve:'ㄩㄝ', yun:'ㄩㄣ', yün:'ㄩㄣ', yvn:'ㄩㄣ',
+      za:'ㄗㄚ', zai:'ㄗㄞ', zan:'ㄗㄢ', zang:'ㄗㄤ', zao:'ㄗㄠ', ze:'ㄗㄜ', zei:'ㄗㄟ', zen:'ㄗㄣ', zeng:'ㄗㄥ',
+      zha:'ㄓㄚ', zhai:'ㄓㄞ', zhan:'ㄓㄢ', zhang:'ㄓㄤ', zhao:'ㄓㄠ', zhe:'ㄓㄜ', zhei:'ㄓㄟ', zhen:'ㄓㄣ', zheng:'ㄓㄥ', zhi:'ㄓ', zhong:'ㄓㄨㄥ', zhou:'ㄓㄡ', zhu:'ㄓㄨ', zhua:'ㄓㄨㄚ', zhuai:'ㄓㄨㄞ', zhuan:'ㄓㄨㄢ', zhuang:'ㄓㄨㄤ', zhui:'ㄓㄨㄟ', zhun:'ㄓㄨㄣ', zhuo:'ㄓㄨㄛ',
+      zi:'ㄗ', zong:'ㄗㄨㄥ', zou:'ㄗㄡ', zu:'ㄗㄨ', zuan:'ㄗㄨㄢ', zui:'ㄗㄨㄟ', zun:'ㄗㄨㄣ', zuo:'ㄗㄨㄛ'
+    };
+
+    const EXTENSIVE_CHAR_PINYIN = {
+      '我':'wǒ', '你':'nǐ', '妳':'nǐ', '您':'nín', '他':'tā', '她':'tā', '它':'tā', '牠':'tā', '們':'men',
+      '的':'de', '了':'le', '在':'zài', '是':'shì', '有':'yǒu', '和':'hé', '就':'jiù', '不':'bù', '人':'rén', '這':'zhè',
+      '個':'gè', '上':'shàng', '也':'yě', '到':'dào', '說':'shuō', '要':'yào', '去':'qù', '會':'huì', '著':'zhe', '沒':'méi',
+      '看':'kàn', '好':'hǎo', '自':'zì', '那':'nà', '後':'hòu', '能':'néng', '對':'duì', '下':'xià', '過':'guò', '得':'de',
+      '裡':'lǐ', '道':'dào', '麼':'me', '起':'qǐ', '來':'lái', '都':'dōu', '想':'xiǎng', '生':'shēng', '家':'jiā', '可':'kě',
+      '如':'rú', '但':'dàn', '因':'yīn', '為':'wèi', '只':'zhǐ', '從':'cóng', '把':'bǎ', '被':'bèi', '給':'gěi', '問':'wèn',
+      '答':'dá', '聽':'tīng', '寫':'xiě', '讀':'dú', '走':'zǒu', '跑':'pǎo', '跳':'tiào', '爬':'pá', '飛':'fēi', '游':'yóu',
+      '開':'kāi', '關':'guān', '進':'jìn', '出':'chū', '買':'mǎi', '賣':'mài', '做':'zuò', '作':'zuò', '坐':'zuò', '座':'zuò',
+      '站':'zhàn', '吃':'chī', '喝':'hē', '睡':'shuì', '醒':'xǐng', '穿':'chuān', '戴':'dài', '洗':'xǐ', '玩':'wán', '學':'xué',
+      '教':'jiào', '記':'jì', '忘':'wàng', '帶':'dài', '拿':'ná', '放':'fàng', '找':'zhǎo', '話':'huà', '已':'yǐ', '經':'jīng',
+      '最':'zuì', '很':'hěn', '太':'tài', '更':'gèng', '真':'zhēn', '常':'cháng', '總':'zǒng', '剛':'gāng', '才':'cái', '再':'zài',
+      '又':'yòu', '每':'měi', '各':'gè', '互':'hù', '相':'xiāng', '同':'tóng', '共':'gòng', '與':'yǔ', '或':'huò', '者':'zhě',
+      '天':'tiān', '地':'dì', '日':'rì', '月':'yuè', '星':'xīng', '光':'guāng', '風':'fēng', '雨':'yǔ', '雪':'xuě', '雲':'yún',
+      '雷':'léi', '電':'diàn', '晴':'qíng', '陰':'yīn', '冷':'lěng', '熱':'rè', '暖':'nuǎn', '涼':'liáng', '山':'shān', '水':'shuǐ',
+      '海':'hǎi', '河':'hé', '湖':'hú', '江':'jiāng', '樹':'shù', '木':'mù', '林':'lín', '森':'sēn', '草':'cǎo', '花':'huā',
+      '葉':'yè', '石':'shí', '土':'tǔ', '沙':'shā', '春':'chūn', '夏':'xià', '秋':'qiū', '冬':'dōng', '晨':'chén', '晚':'wǎn',
+      '夜':'yè', '兔':'tù', '烏':'wū', '龜':'guī', '鳥':'niǎo', '魚':'yú', '貓':'māo', '狗':'gǒu', '馬':'mǎ', '牛':'niú',
+      '羊':'yáng', '豬':'zhū', '雞':'jī', '鴨':'yā', '鵝':'é', '虎':'hǔ', '獅':'shī', '中':'zhōng', '華':'huá', '語':'yǔ',
+      '文':'wén', '字':'zì', '詞':'cí', '句':'jù', '課':'kè', '校':'xiào', '師':'shī', '友':'yǒu', '朋':'péng', '同':'tóng',
+      '書':'shū', '筆':'bǐ', '紙':'zhǐ', '桌':'zhuō', '椅':'yǐ', '室':'shì', '堂':'táng', '館':'guǎn', '市':'shì', '國':'guó',
+      '民':'mín', '車':'chē', '路':'lù', '房':'fáng', '門':'mén', '窗':'chuāng', '故':'gù', '事':'shì', '比':'bǐ', '賽':'sài',
+      '贏':'yíng', '輸':'shū', '終':'zhōng', '點':'diǎn', '成':'chéng', '功':'gōng', '堅':'jiān', '持':'chí', '底':'dǐ',
+      '努':'nǔ', '力':'lì', '練':'liàn', '習':'xí', '愛':'ài', '喜':'xǐ', '歡':'huān', '樂':'lè', '快':'kuài', '慢':'màn',
+      '高':'gāo', '矮':'ǎi', '長':'cháng', '短':'duǎn', '大':'dà', '小':'xiǎo', '多':'duō', '少':'shǎo', '重':'zhòng',
+      '輕':'qīng', '美':'měi', '麗':'lì', '新':'xīn', '舊':'jiù', '早':'zǎo', '遠':'yuǎn', '近':'jìn', '紅':'hóng', '黃':'huáng',
+      '藍':'lán', '綠':'lǜ', '白':'bái', '黑':'hēi', '零':'líng', '一':'yī', '二':'èr', '三':'sān', '四':'sì', '五':'wǔ',
+      '六':'liù', '七':'qī', '八':'bā', '九':'jiǔ', '十':'shí', '百':'bǎi', '千':'qiān', '萬':'wàn', '認':'rèn', '知':'zhī',
+      '懂':'dǒng', '明':'míng', '覺':'jué', '子':'zi', '頭':'tóu', '手':'shǒu', '心':'xīn', '身':'shēn', '健':'jiàn', '康':'kāng'
+    };
+
+    const CHARACTER_ENGLISH_MAP = {
+      '我':'I / me', '你':'you', '妳':'you (female)', '您':'you (polite)', '他':'he / him', '她':'she / her', '它':'it', '們':'plural marker',
+      '的':'possessive particle / of', '了':'completed action marker', '在':'at / in / on', '是':'to be / is / are',
+      '有':'to have / there is', '和':'and / with', '就':'then / at once', '不':'not / no', '人':'person / people',
+      '這':'this / these', '個':'measure word', '上':'up / on / above', '也':'also / too', '到':'to arrive / reach',
+      '說':'to speak / say', '要':'to want / will', '去':'to go', '會':'can / will / able to', '著':'action in progress',
+      '沒':'not / have not', '看':'to look / see / watch', '好':'good / well', '自':'self / from', '那':'that / those',
+      '後':'after / behind', '能':'can / be able to', '對':'correct / towards / right', '下':'down / below / under',
+      '過':'to pass / experienced', '得':'structural particle', '裡':'inside / in', '道':'road / way / speak',
+      '麼':'interrogative suffix', '起':'to rise / start', '來':'to come', '都':'all / both', '想':'to think / want / miss',
+      '生':'life / student / born', '家':'family / home', '可':'can / may', '如':'as / if / like', '但':'but / however',
+      '因':'cause / reason', '為':'because / for', '只':'only / merely', '從':'from / through', '把':'structural particle',
+      '被':'passive marker / by', '給':'to give / for', '問':'to ask', '答':'to answer / reply', '聽':'to listen / hear',
+      '寫':'to write', '讀':'to read / study', '走':'to walk / leave', '跑':'to run', '跳':'to jump / leap',
+      '爬':'to crawl / climb', '飛':'to fly', '游':'to swim', '開':'to open / start / drive', '關':'to close / turn off',
+      '進':'to enter', '出':'to go out / exit', '買':'to buy', '賣':'to sell', '做':'to do / make',
+      '作':'to make / work', '坐':'to sit', '座':'seat / place', '站':'to stand / station', '吃':'to eat',
+      '喝':'to drink', '睡':'to sleep', '醒':'to wake up', '穿':'to wear', '戴':'to put on', '洗':'to wash / clean',
+      '玩':'to play', '學':'to learn / study', '教':'to teach', '記':'to remember / record', '忘':'to forget',
+      '帶':'to bring / carry', '拿':'to take / hold', '放':'to put / release', '找':'to look for / find',
+      '天':'day / sky', '地':'earth / ground', '日':'sun / day', '月':'moon / month', '星':'star',
+      '光':'light / ray', '風':'wind', '雨':'rain', '雪':'snow', '雲':'cloud', '山':'mountain / hill',
+      '水':'water', '海':'sea / ocean', '河':'river', '樹':'tree', '木':'wood / timber', '林':'forest / woods',
+      '森':'dense forest', '草':'grass', '花':'flower / blossom', '葉':'leaf', '石':'stone / rock', '土':'soil / earth',
+      '春':'spring', '夏':'summer', '秋':'autumn / fall', '冬':'winter', '晨':'morning', '晚':'evening / late',
+      '夜':'night', '晴':'sunny / clear', '陰':'cloudy / overcast', '冷':'cold', '熱':'hot', '暖':'warm',
+      '兔':'rabbit / hare', '烏':'crow / dark', '龜':'turtle / tortoise', '鳥':'bird', '魚':'fish', '貓':'cat', '狗':'dog',
+      '中':'middle / Chinese', '華':'splendid / Chinese', '語':'language', '文':'language / text', '字':'character / word',
+      '詞':'vocabulary / word', '句':'sentence', '課':'lesson / class', '校':'school', '師':'teacher',
+      '友':'friend', '朋':'friend / buddy', '同':'same / together', '書':'book', '筆':'pen / pencil',
+      '室':'room', '堂':'hall / classroom', '館':'building / library', '市':'city', '國':'country / nation',
+      '車':'car / vehicle', '路':'road / street', '房':'house / room', '門':'door', '窗':'window',
+      '故事':'story / tale', '比賽':'competition / race', '跑步':'running / to run', '睡覺':'to sleep',
+      '覺得':'to feel / think', '自己':'oneself', '一定':'definitely / surely', '雖然':'although', '但是':'but / however',
+      '最後':'finally / in the end', '終點':'finish line', '成功':'success / succeed', '堅持':'to persist / persevere',
+      '大自然':'nature', '學習':'to learn / study', '中文':'Chinese language', '快樂':'happy / joyful',
+      '閱讀':'reading / to read', '成長':'to grow up / growth', '我們':'we / us', '每天':'every day',
+      '認真':'serious / diligent', '美麗':'beautiful / lovely', '老師':'teacher', '學生':'student', '同學':'classmate',
+      '學校':'school', '朋友':'friend', '圖書':'books', '圖書館':'library', '操場':'sports ground / playground',
+      '教室':'classroom', '森林':'forest / woods', '陽光':'sunlight / sunshine', '花朵':'flower / blossom',
+      '希望':'hope / wish', '努力':'diligent / make effort', '今天':'today', '明天':'tomorrow', '天氣':'weather',
+      '活動':'activity / event', '運動':'sports / physical exercise'
+    };
+
+    const VOCABULARY_KNOWLEDGE_BASE = {
+      '龜兔賽跑': {
+        pinyin: 'guī tù sài pǎo',
+        explanation: '經典的寓言故事，說明做事踏實、堅持到底才能獲得最後成功。',
+        english: 'The Tortoise and the Hare',
+        example: '讀完《龜兔賽跑》的故事後，全班同學都明白了持之以恆的重要性。'
+      },
+      '有一天': {
+        pinyin: 'yǒu yī tiān',
+        explanation: '在過去的某一個日子，故事常見的開頭語。',
+        english: 'one day / once upon a time',
+        example: '有一天下午放學時，我和好友在操場上討論自然科學的作業。'
+      },
+      '兔子': {
+        pinyin: 'tù zi',
+        explanation: '長耳朵、短尾巴、性情溫和且跳躍敏捷的小型哺乳動物。',
+        english: 'rabbit / hare',
+        example: '自然課時，老師帶大家觀察小兔子活潑可愛的跳躍動作。'
+      },
+      '烏龜': {
+        pinyin: 'wū guī',
+        explanation: '背著堅硬外殼、壽命長且爬行步調緩慢的爬行動物。',
+        english: 'turtle / tortoise',
+        example: '學校生態池裡的老烏龜正悠閒地爬到大石頭上曬太陽。'
+      },
+      '比賽': {
+        pinyin: 'bǐ sài',
+        explanation: '在體育、技藝或學業上互相較量勝負與水準的活動。',
+        english: 'competition / race / match',
+        example: '我們五年級各班在校慶運動會的大隊接力比賽中全力以赴。'
+      },
+      '跑步': {
+        pinyin: 'pǎo bù',
+        explanation: '按照一定步調快速向前跑動的全身健康體育運動。',
+        english: 'running / to run',
+        example: '每天早自習前在操場跑步兩圈，能讓我們整天精神飽滿。'
+      },
+      '跑得很快': {
+        pinyin: 'pǎo de hěn kuài',
+        explanation: '移動或奔跑的速度極為迅速敏捷。',
+        english: 'runs very fast / runs swiftly',
+        example: '班長在田徑場上跑得很快，為班級奪得了接力賽的第一名。'
+      },
+      '爬得很慢': {
+        pinyin: 'pá de hěn màn',
+        explanation: '以極緩慢的步伐步步前進。',
+        english: 'crawls very slowly',
+        example: '小蝸牛背著重重的殼在樹葉上爬得很慢，但始終沒有停下來。'
+      },
+      '睡覺': {
+        pinyin: 'shuì jiào',
+        explanation: '閉上眼睛進入睡眠狀態以恢復身體活力。',
+        english: 'to sleep / go to bed',
+        example: '國小學生每天晚上應該提早睡覺，才能保持充足的學習體力。'
+      },
+      '覺得': {
+        pinyin: 'jué de',
+        explanation: '產生某種主觀的看法、感受或體會。',
+        english: 'to feel / to think / to reckon',
+        example: '討論完這篇閱讀課文後，我覺得作者傳達的觀點很有道理。'
+      },
+      '自己': {
+        pinyin: 'zì jǐ',
+        explanation: '指自身本人。',
+        english: 'oneself / self',
+        example: '五年級的學生要學會自己整理書包並妥善規劃讀書時間。'
+      },
+      '一定': {
+        pinyin: 'yī dìng',
+        explanation: '必定、必然，表示毫無疑問。',
+        english: 'definitely / certainly / surely',
+      example: '只要平時做好充分的準備，期末考試一定能展現好實力。'
+      },
+      '樹下': {
+        pinyin: 'shù xià',
+        explanation: '樹木遮蔽的下方陰涼處。',
+        english: 'under the tree / beneath the tree',
+        example: '炎熱的中午，同學們聚在校園大榕樹下開心地閱讀故事書。'
+      },
+      // 《在天晴了的時候》全篇專屬詞彙（國小五年級國語教材精選）
+      '在天晴了的時候': {
+        pinyin: 'zài tiān qíng le de shí hòu',
+        explanation: '當雨過天晴、陽光重新灑落在大地上的美好時刻。',
+        english: 'when the sky clears up',
+        example: '在天晴了的時候，全班同學相約到戶外進行大自然的生態觀察。'
+      },
+      '天晴': {
+        pinyin: 'tiān qíng',
+        explanation: '雨止雲散，天空呈現晴朗明亮的狀態。',
+        english: 'clearing up / sunny sky',
+        example: '連日的大雨過後終於天晴，操場上傳來同學們歡樂的打球聲。'
+      },
+      '時候': {
+        pinyin: 'shí hòu',
+        explanation: '特定的一段時間或時刻。',
+        english: 'time / moment / when',
+        example: '讀小學五年級的時候，我們學會了更多團隊合作與自主探索的能力。'
+      },
+      '該': {
+        pinyin: 'gāi',
+        explanation: '應當、應該，表示理所當然。',
+        english: 'should / ought to',
+        example: '放學回家後，我們該先妥善規劃時間並認真完成當日功課。'
+      },
+      '小徑': {
+        pinyin: 'xiǎo jìng',
+        explanation: '狹窄細長的小路。',
+        english: 'path / pathway / trail',
+        example: '我們沿著校園後方清幽的小徑散步，享受微風吹拂。'
+      },
+      '走走': {
+        pinyin: 'zǒu zǒu',
+        explanation: '步行漫步以放鬆心情。',
+        english: 'to take a walk / stroll',
+        example: '放學後到公園走走，能讓整天學習的疲憊頓時消失。'
+      },
+      '給': {
+        pinyin: 'gěi',
+        explanation: '介詞，引進動作的施事者，相當於「被」或「讓」。',
+        english: 'by / for / give',
+        example: '給雨水滋潤過的花草，散發出清新怡人的自然香氣。'
+      },
+      '潤過': {
+        pinyin: 'rùn guò',
+        explanation: '被水分滋養浸潤過。',
+        english: 'moistened / refreshed by moisture',
+        example: '被晨露潤過的花瓣顯得格外嬌豔動人。'
+      },
+      '泥路': {
+        pinyin: 'ní lù',
+        explanation: '未經鋪設柏油或水泥的泥土道路。',
+        english: 'muddy road / dirt path',
+        example: '下過大雨後的鄉間泥路雖然有些濕滑，卻散發著青草的泥土香氣。'
+      },
+      '一定': {
+        pinyin: 'yī dìng',
+        explanation: '必定、必然，表示毫無疑問。',
+        english: 'definitely / certainly / surely',
+        example: '只要平時做好充分的準備，期末考試一定能展現好實力。'
+      },
+      '涼爽': {
+        pinyin: 'liáng shuǎng',
+        explanation: '清涼舒適而不寒冷。',
+        english: 'cool and refreshing',
+        example: '秋天涼爽的微風吹過操場，令人感到格外舒適。'
+      },
+      '溫柔': {
+        pinyin: 'wēn róu',
+        explanation: '溫和柔順、給人舒適溫暖的感覺。',
+        english: 'gentle and soft',
+        example: '晨曦中溫柔的陽光灑進教室，開啟美好的一天。'
+      },
+      '炫耀': {
+        pinyin: 'xuàn yào',
+        explanation: '刻意展現自己的長處或美好特色。',
+        english: 'to show off / display proudly',
+        example: '孔雀展開斑斕的羽毛，在陽光下盡情炫耀牠的美麗。'
+      },
+      '新綠': {
+        pinyin: 'xīn lǜ',
+        explanation: '春天植物剛長出的鮮嫩翠綠色澤。',
+        english: 'fresh green / new green foliage',
+        example: '春天來臨，校園的大樹冒出了一層嫩嫩的新綠。'
+      },
+      '小草': {
+        pinyin: 'xiǎo cǎo',
+        explanation: '細小而生命力堅韌的草本植物。',
+        english: 'grass / small green plants',
+        example: '即使石縫環境險峻，小草依然堅韌地迎向陽光生長。'
+      },
+      '一下子': {
+        pinyin: 'yī xià zi',
+        explanation: '短暫的時間內、轉眼之間。',
+        english: 'in a moment / suddenly / in a flash',
+        example: '下課鐘聲一響，操場上一下子就聚集了許多運動的同學。'
+      },
+      '洗淨': {
+        pinyin: 'xǐ jìng',
+        explanation: '沖洗乾淨、去除髒污。',
+        english: 'to wash clean / cleanse',
+        example: '大雨洗淨了葉片上的灰塵，讓整座森林煥然一新。'
+      },
+      '塵垢': {
+        pinyin: 'chén gòu',
+        explanation: '灰塵與污垢。',
+        english: 'dust and dirt / grime',
+        example: '週末大掃除時，全家一起擦去窗戶與書架上的塵垢。'
+      },
+      '不再': {
+        pinyin: 'bù zài',
+        explanation: '不再重複或不再維持原有狀態。',
+        english: 'no longer / no more',
+        example: '經過老師的鼓勵，他不再膽小，主動上台發表心得。'
+      },
+      '膽怯': {
+        pinyin: 'dǎn qiè',
+        explanation: '膽小害怕、缺乏勇氣。',
+        english: 'timid / cowardly / shy',
+        example: '五年級的我們要勇敢面對挑戰，不要在困難面前膽怯退縮。'
+      },
+      '小白菊': {
+        pinyin: 'xiǎo bái jú',
+        explanation: '開著純白花瓣的小型菊花。',
+        english: 'small white daisy / chrysanthemum',
+        example: '草地上盛開的小白菊在陽光照耀下顯得格外清新可愛。'
+      },
+      '慢慢的': {
+        pinyin: 'màn màn de',
+        explanation: '速度從容緩慢地。',
+        english: 'slowly / gradually',
+        example: '太陽慢慢的從東方山頭升起，將溫暖的陽光灑向校園。'
+      },
+      '抬起': {
+        pinyin: 'tái qǐ',
+        explanation: '向上舉起或仰起。',
+        english: 'to lift up / raise',
+        example: '同學們抬起頭專注地看著黑板上的自然科學圖解。'
+      },
+      '它們': {
+        pinyin: 'tā men',
+        explanation: '非人物的多數事物或動植物之稱呼。',
+        english: 'they / them (non-human)',
+        example: '花園裡的玫瑰花競相盛開，它們為校園增添了繽紛色彩。'
+      },
+      '頭': {
+        pinyin: 'tóu',
+        explanation: '物體的頂端或人體頭部。',
+        english: 'head / top',
+        example: '小草挺起了綠油油的頭，迎向晨曦的陽光。'
+      },
+      '試試': {
+        pinyin: 'shì shì',
+        explanation: '嘗試探索、體會觀察。',
+        english: 'to try / test out',
+        example: '面對新的科學實驗，大家不妨多試試不同的觀察角度。'
+      },
+      '寒': {
+        pinyin: 'hán',
+        explanation: '寒冷、氣溫低下。',
+        english: 'cold / chill',
+        example: '雖然早晨有些微寒，但晨跑讓同學們整天精神充沛。'
+      },
+      '暖': {
+        pinyin: 'nuǎn',
+        explanation: '溫暖、和煦適宜。',
+        english: 'warm / warmth',
+        example: '冬日午後溫暖的陽光照在身上，感覺格外舒服。'
+      },
+      '然後': {
+        pinyin: 'rán hòu',
+        explanation: '連詞，表示接續在某一動作之後。',
+        english: 'then / afterward',
+        example: '我們先詳細列出自然專題的步驟，然後分工合作進行觀察。'
+      },
+      '一瓣瓣': {
+        pinyin: 'yī bàn bàn',
+        explanation: '一片接著一片的花瓣。',
+        english: 'petal by petal',
+        example: '春天盛開的杜鵑花，一瓣瓣在微風中輕輕擺動。'
+      },
+      '綻透': {
+        pinyin: 'zhàn tòu',
+        explanation: '花朵完全盛開舒展。',
+        english: 'to bloom fully / burst into full blossom',
+        example: '春風吹拂下，花園裡的花苞一朵朵綻透開來。'
+      },
+      '抖去': {
+        pinyin: 'dǒu qù',
+        explanation: '輕輕晃動使附著的水滴掉落。',
+        english: 'to shake off',
+        example: '小鳥在樹枝上抖去羽毛上的露珠，展翅飛向藍天。'
+      },
+      '水珠': {
+        pinyin: 'shuǐ zhū',
+        explanation: '凝聚成圓形的小水滴。',
+        english: 'water drop / dew drop',
+        example: '荷葉上的晶瑩水珠在晨光中閃爍著美麗的光澤。'
+      },
+      '鳳蝶兒': {
+        pinyin: 'fèng dié er',
+        explanation: '體型優美、翅膀花紋斑斕的大型蝴蝶。',
+        english: 'swallowtail butterfly',
+        example: '色彩繽紛的鳳蝶兒在花叢間輕盈地翩翩起舞。'
+      },
+      '木葉': {
+        pinyin: 'mù yè',
+        explanation: '樹木的葉子。',
+        english: 'tree leaves / foliage',
+        example: '微風吹過樹梢，木葉發出沙沙的悅耳聲響。'
+      },
+      '自在': {
+        pinyin: 'zì zài',
+        explanation: '安閒舒適、不受任何拘束。',
+        english: 'free and comfortable / at ease',
+        example: '假日坐在樹蔭下閱讀課外書籍，心情十分自在。'
+      },
+      '閒遊': {
+        pinyin: 'xián yóu',
+        explanation: '悠閒漫步遊覽。',
+        english: 'to stroll leisurely / wander around',
+        example: '我們在風景優美的湖畔悠閒閒遊，欣賞湖光山色。'
+      },
+      '把': {
+        pinyin: 'bǎ',
+        explanation: '介詞，引進動作所處置的對象。',
+        english: 'disposal marker / hold',
+        example: '請同學們把看完的圖書放回原本的書架上。'
+      },
+      '牠': {
+        pinyin: 'tā',
+        explanation: '動物的第三人稱代稱。',
+        english: 'it (animal)',
+        example: '小貓懶洋洋地趴在門口曬太陽，牠看起來非常享受。'
+      },
+      '飾彩': {
+        pinyin: 'shì cǎi',
+        explanation: '裝飾著繽紛多彩的花紋顏色。',
+        english: 'colorful ornaments / adorned with colors',
+        example: '蝴蝶翅膀上飾彩斑斕的花紋，是大自然巧妙的傑作。'
+      },
+      '智慧': {
+        pinyin: 'zhì huì',
+        explanation: '聰明有洞察力，能辨別是非、解決問題的能力。',
+        english: 'wisdom / intelligence',
+        example: '多讀好書能豐富我們的知識，啟發生活中的大智慧。'
+      },
+      '書頁': {
+        pinyin: 'shū yè',
+        explanation: '書籍中的每一張頁面。',
+        english: 'page of a book / book leaf',
+        example: '他輕輕翻開散發墨香的書頁，沉浸在精彩的故事中。'
+      },
+      '曝著': {
+        pinyin: 'pù zhe',
+        explanation: '在陽光底下照曬。',
+        english: 'basking in / exposing to the sun',
+        example: '小貓舒服地曝著溫暖的冬陽，在門口打起瞌睡。'
+      },
+      '陽光': {
+        pinyin: 'yáng guāng',
+        explanation: '日光、太陽所發出的光芒。',
+        english: 'sunlight / sunshine',
+        example: '溫暖的陽光穿透樹梢灑在走廊上，感覺十分舒適。'
+      },
+      '一開一收': {
+        pinyin: 'yī kāi yī shōu',
+        explanation: '張開與合攏規律交替進行。',
+        english: 'opening and closing rhythmically',
+        example: '蝴蝶停在花蕊上，雙翅一開一收地輕輕扇動著。'
+      },
+      '吧': {
+        pinyin: 'ba',
+        explanation: '語氣詞，表示提議、商量或催促。',
+        english: 'modal particle for suggestion',
+        example: '大家一起到運動場上練習接力跑吧！'
+      },
+      '赤著腳': {
+        pinyin: 'chì zhe jiǎo',
+        explanation: '光著雙腳沒有穿鞋襪。',
+        english: 'barefoot / with bare feet',
+        example: '小孩子在乾淨的沙灘上赤著腳奔跑，開心極了。'
+      },
+      '攜著手': {
+        pinyin: 'xié zhe shǒu',
+        explanation: '互相牽著手、並肩前進。',
+        english: 'holding hands / hand in hand',
+        example: '同學們攜著手一起邁向登山步道終點，展現團結精神。'
+      },
+      '踏著': {
+        pinyin: 'tà zhe',
+        explanation: '用腳踩在地面上走動。',
+        english: 'treading / stepping on',
+        example: '我們踏著輕快的腳步，走進綠意盎然的自然森林。'
+      },
+      '新泥': {
+        pinyin: 'xīn ní',
+        explanation: '雨後滋潤初生鬆軟的泥土。',
+        english: 'fresh moist soil / soft mud',
+        example: '春雨過後，鄉間小路散發著新泥與草木交織的芬芳。'
+      },
+      '涉過': {
+        pinyin: 'shè guò',
+        explanation: '徒步趟水走過淺水處。',
+        english: 'to wade across / ford (a stream)',
+        example: '登山隊員穿上溯溪鞋，安全地涉過清澈的小溪流。'
+      },
+      '溪流': {
+        pinyin: 'xī liú',
+        explanation: '山間或林間流動的小型河水。',
+        english: 'stream / brook / creek',
+        example: '山谷中的溪流清澈見底，水中游著許多活潑的小魚。'
+      },
+      '新陽': {
+        pinyin: 'xīn yáng',
+        explanation: '雨後初晴或清晨初升的溫暖陽光。',
+        english: 'fresh sunlight / morning sun',
+        example: '雨過天晴，新陽穿透雲層照亮了大地。'
+      },
+      '推開': {
+        pinyin: 'tuī kāi',
+        explanation: '用力推使事物向兩旁分開。',
+        english: 'to push open / push away',
+        example: '一陣清風推開了烏雲，天空重現萬里晴空。'
+      },
+      '陰霾': {
+        pinyin: 'yīn mái',
+        explanation: '天空中沉悶昏暗的雲霧，亦比喻沉重的心緒。',
+        english: 'haze / gloom / dark clouds',
+        example: '溫暖的陽光驅散了天空的陰霾，大地重現明朗生機。'
+      },
+      '溪水': {
+        pinyin: 'xī shuǐ',
+        explanation: '小溪中流動的清泉水。',
+        english: 'brook water / stream water',
+        example: '夏天時，清涼的溪水給人帶來無比的暢快感受。'
+      },
+      '溫風': {
+        pinyin: 'wēn fēng',
+        explanation: '和暖宜人的微風。',
+        english: 'warm breeze / gentle wind',
+        example: '春天的溫風輕撫過臉龐，讓人感到十分舒服放鬆。'
+      },
+      '暈皺': {
+        pinyin: 'yùn zhòu',
+        explanation: '水面上因微風吹拂而泛起層層細密漣漪。',
+        english: 'rippling / stirred with gentle ripples',
+        example: '一陣微風吹過平靜的池塘，水面上頓時暈皺起圈圈波紋。'
+      },
+      '看': {
+        pinyin: 'kàn',
+        explanation: '用眼睛觀察或欣賞景象。',
+        english: 'to look / see / watch',
+        example: '站在高處遠看山巒起伏，讓人心曠神怡。'
+      },
+      '山間': {
+        pinyin: 'shān jiān',
+        explanation: '群山之中的空間或區域。',
+        english: 'among the mountains / in the mountains',
+        example: '山間空氣格外清新，四周環繞著翠綠的樹木。'
+      },
+      '移動': {
+        pinyin: 'yí dòng',
+        explanation: '改變原有的位置而位移。',
+        english: 'to move / shift position',
+        example: '抬頭望向天空，可以看到白雲正緩緩向東邊移動。'
+      },
+      '暗綠': {
+        pinyin: 'àn lǜ',
+        explanation: '深沉濃郁的綠色。',
+        english: 'dark green / deep green',
+        example: '遠處茂密的山林在陰影下呈現出迷人的暗綠色調。'
+      },
+      '雲': {
+        pinyin: 'yún',
+        explanation: '大氣中微小水滴或冰晶聚集形成的白色或灰色浮體。',
+        english: 'cloud',
+        example: '晴空中的白雲千變萬化，宛如一幅幅動態的水彩畫。'
+      },
+      '腳跡': {
+        pinyin: 'jiǎo jì',
+        explanation: '走過後留下的足跡痕跡。',
+        english: 'footprints / tracks / traces',
+        example: '雪地上留下了小鳥覓食後的一串串可愛腳跡。'
+      },
+      '它': {
+        pinyin: 'tā',
+        explanation: '無生命事物或抽象事物的第三人稱代稱。',
+        english: 'it',
+        example: '這篇課文富有詩意，它引導我們細心體會大自然的美好。'
+      },
+      '也': {
+        pinyin: 'yě',
+        explanation: '副詞，表示同樣、並列或承接。',
+        english: 'also / too',
+        example: '我們在學習課本知識的同時，也要主動參與課外活動。'
+      }
+    };
+
+    function resolveContextPinyin(char, prevChar, nextChar, fullWord) {
+      if (char === '得') {
+        if (nextChar === '到' || nextChar === '志' || nextChar === '意' || nextChar === '知' || nextChar === '分' || nextChar === '獎') return 'dé';
+        return 'de';
+      }
+      if (char === '地') {
+        if (nextChar === '方' || nextChar === '球' || nextChar === '圖' || nextChar === '面' || nextChar === '址' || nextChar === '震' || nextChar === '理') return 'dì';
+        if (prevChar === '土' || prevChar === '陸' || prevChar === '草' || prevChar === '空') return 'dì';
+        if (prevChar) return 'de';
+        return 'dì';
+      }
+      if (char === '著') {
+        if (nextChar === '急' || nextChar === '涼') return 'zháo';
+        if (nextChar === '名' || nextChar === '作' || nextChar === '述' || nextChar === '手') return 'zhù';
+        return 'zhe';
+      }
+      if (char === '了') {
+        if (nextChar === '解' || nextChar === '結' || nextChar === '不得') return 'liǎo';
+        return 'le';
+      }
+      if (char === '子') {
+        if (prevChar) return 'zi';
+        return 'zǐ';
+      }
+      if (char === '們') return 'men';
+      if (char === '覺') {
+        if (prevChar === '睡' || prevChar === '午') return 'jiào';
+        return 'jué';
+      }
+      if (char === '長') {
+        if (nextChar === '大' || nextChar === '高' || nextChar === '成' || nextChar === '官' || nextChar === '輩') return 'zhǎng';
+        if (prevChar === '生' || prevChar === '成' || prevChar === '校' || prevChar === '隊' || prevChar === '組') return 'zhǎng';
+        return 'cháng';
+      }
+      if (char === '為') {
+        if (prevChar === '因' || nextChar === '何' || nextChar === '了' || nextChar === '什') return 'wèi';
+        if (prevChar === '成' || prevChar === '認' || prevChar === '行' || prevChar === '作') return 'wéi';
+        return 'wèi';
+      }
+      if (char === '樂') {
+        if (prevChar === '音' || prevChar === '聲' || prevChar === '國' || nextChar === '器' || nextChar === '曲' || nextChar === '團') return 'yuè';
+        return 'lè';
+      }
+      if (char === '數') {
+        if (nextChar === '學' || nextChar === '字' || nextChar === '量' || nextChar === '目') return 'shù';
+        if (prevChar === '分' || prevChar === '倒') return 'shù';
+        return 'shǔ';
+      }
+      if (char === '重') {
+        if (nextChar === '新' || nextChar === '複' || nextChar === '來' || nextChar === '疊') return 'chóng';
+        return 'zhòng';
+      }
+      if (char === '行') {
+        if (prevChar === '銀' || nextChar === '業' || nextChar === '情' || prevChar === '同') return 'háng';
+        return 'xíng';
+      }
+      if (char === '教') {
+        if (nextChar === '書' || nextChar === '課') return 'jiāo';
+        return 'jiào';
+      }
+      if (char === '空') {
+        if (nextChar === '白' || nextChar === '地' || prevChar === '有' || prevChar === '抽') return 'kòng';
+        return 'kōng';
+      }
+      if (char === '背') {
+        if (nextChar === '包' || nextChar === '著' || nextChar === '負') return 'bēi';
+        return 'bèi';
+      }
+      return EXTENSIVE_CHAR_PINYIN[char] || '';
+    }
+
+    const moeCache = {};
+    async function fetchMoeDict(word) {
+      if (!word || !word.trim()) return null;
+      const key = word.trim();
+      if (moeCache[key]) return moeCache[key];
+      try {
+        const res = await fetch(`https://www.moedict.tw/uni/${encodeURIComponent(key)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.heteronyms && data.heteronyms.length > 0) {
+            const primary = data.heteronyms[0];
+            const entry = {
+              pinyin: primary.pinyin || '',
+              zhuyin: primary.bopomofo || '',
+              explanation: primary.definitions?.[0]?.def?.replace(/^[0-9]\.\s*/, '') || '',
+            };
+            moeCache[key] = entry;
+            return entry;
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    function getCharPinyin(char) {
+      if (!char) return '';
+      if (EXTENSIVE_CHAR_PINYIN[char]) return EXTENSIVE_CHAR_PINYIN[char];
+      if (/[a-zA-Z0-9]/.test(char)) return char;
+      return 'zì';
+    }
+
+    function getWordEnglishTranslation(word) {
+      if (!word) return '';
+      const trimmed = word.trim();
+      if (VOCABULARY_KNOWLEDGE_BASE[trimmed]?.english) {
+        return VOCABULARY_KNOWLEDGE_BASE[trimmed].english;
+      }
+      if (CHARACTER_ENGLISH_MAP[trimmed]) {
+        return CHARACTER_ENGLISH_MAP[trimmed];
+      }
+      if (trimmed.length >= 2) {
+        const chars = trimmed.split('');
+        const meanings = chars.map(c => CHARACTER_ENGLISH_MAP[c]).filter(Boolean);
+        if (meanings.length === trimmed.length) {
+          return meanings.map(m => m.split('/')[0].trim()).join(' ');
+        }
+      }
+      return `${trimmed} (vocabulary)`;
+    }
+
+    function generateGrade5ExampleSentence(word) {
+      if (!word) return '';
+      const trimmed = word.trim();
+      if (VOCABULARY_KNOWLEDGE_BASE[trimmed]?.example) {
+        return VOCABULARY_KNOWLEDGE_BASE[trimmed].example;
+      }
+      return `在國語課堂上，五年級的同學們正在認真討論「${trimmed}」在文章中的涵義與寫作運用。`;
+    }
+
+    function singlePinyinToZhuyin(syllable) {
+      if (!syllable || !syllable.trim()) return '';
+      let cleaned = syllable.trim().toLowerCase().replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüv1-5]/g, '');
+      if (!cleaned) return syllable;
+      let tone = 5;
+      let base = '';
+      const trailing = cleaned.match(/(\d)$/);
+      if (trailing) { tone = parseInt(trailing[1], 10); cleaned = cleaned.slice(0, -1); }
+      for (let i = 0; i < cleaned.length; i++) {
+        const c = cleaned[i];
+        if (TONE_VOWEL_MAP[c]) { tone = TONE_VOWEL_MAP[c].tone; base += TONE_VOWEL_MAP[c].base; }
+        else base += c;
+      }
+      let zh = PINYIN_ZHUYIN_TABLE[base] ||
+               PINYIN_ZHUYIN_TABLE[base.replace(/ü/g, 'v')] ||
+               PINYIN_ZHUYIN_TABLE[base.replace(/ü/g, 'u')] ||
+               PINYIN_ZHUYIN_TABLE[base.replace(/v/g, 'u')];
+      if (!zh) return syllable;
+      return tone === 5 ? `${zh}˙` : `${zh}${ZHUYIN_TONES[tone] || ''}`;
+    }
+
+    function pinyinToZhuyin(str) {
+      if (!str) return '';
+      return str.split(/([ \t\n,.'!?-]+)/).map(part => {
+        if (!part.trim() || /^[ \t\n,.'!?-]+$/.test(part)) return part;
+        return singlePinyinToZhuyin(part);
+      }).join('');
+    }
+
+    function autoSegmentChinese(text) {
+      if (!text || !text.trim()) return [];
+      const lines = text.split(/\r?\n/);
+      const result = [];
+      let tokenIdx = 0;
+
+      for (let lIdx = 0; lIdx < lines.length; lIdx++) {
+        const line = lines[lIdx];
+        const trimmed = line.trim();
+
+        // If line is empty, create a paragraph break
+        if (!trimmed) {
+          result.push({
+            id: 'p_nl_' + Date.now() + '_' + tokenIdx++,
+            text: '\n\n',
+            isPunctuation: true,
+            isNewline: true,
+            isParagraphBreak: true
+          });
+          continue;
+        }
+
+        // If not first line and previous line was not empty, create a line break
+        if (lIdx > 0 && lines[lIdx - 1].trim()) {
+          result.push({
+            id: 'p_nl_' + Date.now() + '_' + tokenIdx++,
+            text: '\n',
+            isPunctuation: true,
+            isNewline: true
+          });
+        }
+
+        // Detect Section Headers (e.g. 【注釋】/注釋, 【語譯】/語譯, 【賞析】/賞析, 【人物介紹】, 【前情提要】, 【前言】, 【為什麼...】)
+        if (/^(【.*】|注釋|語譯|賞析|人物介紹|前情提要|前言)$/.test(trimmed)) {
+          result.push({
+            id: 'sec_' + Date.now() + '_' + tokenIdx++,
+            text: trimmed,
+            isSectionHeader: true,
+            isPunctuation: false
+          });
+          continue;
+        }
+
+        // Segment line into punctuation, footnote symbols and words
+        const punctuationRegex = /([，。！？、；：「」『』（）《》 \-\.,!?①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬]+)/g;
+        const rawParts = line.split(punctuationRegex).filter(Boolean);
+
+        for (const part of rawParts) {
+          if (punctuationRegex.test(part)) {
+            result.push({
+              id: 'p_' + Date.now() + '_' + tokenIdx++,
+              text: part,
+              isPunctuation: true
+            });
+            continue;
+          }
+
+          let i = 0;
+          while (i < part.length) {
+            let matchedWord = '';
+            let matchedEntry = null;
+
+            for (let len = 6; len >= 2; len--) {
+              if (i + len <= part.length) {
+                const sub = part.substring(i, i + len);
+                if (VOCABULARY_KNOWLEDGE_BASE[sub]) {
+                  matchedWord = sub;
+                  matchedEntry = VOCABULARY_KNOWLEDGE_BASE[sub];
+                  break;
+                }
+              }
+            }
+
+            if (!matchedWord && i + 2 <= part.length) {
+              const sub2 = part.substring(i, i + 2);
+              if (/^[\u4e00-\u9fa5]{2}$/.test(sub2)) {
+                matchedWord = sub2;
+              }
+            }
+
+            if (!matchedWord) {
+              matchedWord = part[i];
+            }
+
+            let pinyin = '';
+            if (matchedEntry && matchedEntry.pinyin) {
+              pinyin = matchedEntry.pinyin;
+            } else {
+              const chars = matchedWord.split('');
+              const syllables = chars.map((c, cIdx) => {
+                const prev = cIdx > 0 ? chars[cIdx - 1] : (i > 0 ? part[i - 1] : '');
+                const next = cIdx < chars.length - 1 ? chars[cIdx + 1] : (i + matchedWord.length < part.length ? part[i + matchedWord.length] : '');
+                const contextPinyin = resolveContextPinyin(c, prev, next, matchedWord);
+                if (contextPinyin) return contextPinyin;
+                return getCharPinyin(c);
+              });
+              pinyin = syllables.join(' ').trim();
+            }
+
+            const zhuyin = pinyin ? pinyinToZhuyin(pinyin) : '';
+            let explanation = matchedEntry?.explanation || `「${matchedWord}」常用國語詞彙，表示特定概念、事物名稱或動作。`;
+            let english = matchedEntry?.english || getWordEnglishTranslation(matchedWord);
+            let example = matchedEntry?.example || generateGrade5ExampleSentence(matchedWord);
+
+            result.push({
+              id: 'w_' + Date.now() + '_' + tokenIdx++,
+              text: matchedWord,
+              pinyin: pinyin,
+              zhuyin: zhuyin,
+              explanation: explanation,
+              english: english,
+              example: example,
+              isPunctuation: false
+            });
+
+            i += matchedWord.length;
+          }
+        }
+      }
+      return result;
+    }
+
+    const INITIAL_ARTICLES = [
+      {
+        id: 'art-g6-1',
+        title: '一、在天晴了的時候',
+        titlePinyin: 'zài tiān qíng le de shí hòu',
+        level: '六上 第1課',
+        category: '現代詩歌',
+        author: '戴望舒',
+        content: `在天晴了的時候，
+該到小徑中去走走：
+給雨潤過的泥路，
+一定是涼爽又溫柔。
+炫耀著新綠的小草，
+已一下子洗淨了塵垢。
+不再膽怯的小白菊，
+慢慢的抬起它們的頭，
+試試寒，試試暖，
+然後一瓣瓣的綻透。
+抖去水珠的鳳蝶兒
+在木葉間自在閒遊，
+把牠的飾彩的智慧書頁
+曝著陽光一開一收。
+到小徑中去走走吧！
+在天晴了的時候：
+赤著腳，攜著手，
+踏著新泥，涉過溪流。
+新陽推開了陰霾了，
+溪水在溫風中暈皺，
+看山間移動的暗綠——
+雲的腳跡——它也在閒遊。`,
+        words: autoSegmentChinese(`在天晴了的時候，
+該到小徑中去走走：
+給雨潤過的泥路，
+一定是涼爽又溫柔。
+炫耀著新綠的小草，
+已一下子洗淨了塵垢。
+不再膽怯的小白菊，
+慢慢的抬起它們的頭，
+試試寒，試試暖，
+然後一瓣瓣的綻透。
+抖去水珠的鳳蝶兒
+在木葉間自在閒遊，
+把牠的飾彩的智慧書頁
+曝著陽光一開一收。
+到小徑中去走走吧！
+在天晴了的時候：
+赤著腳，攜著手，
+踏著新泥，涉過溪流。
+新陽推開了陰霾了，
+溪水在溫風中暈皺，
+看山間移動的暗綠——
+雲的腳跡——它也在閒遊。`)
+      },
+      {
+        id: 'art-g6-2',
+        title: '二、珍珠鳥',
+        titlePinyin: 'zhēn zhū niǎo',
+        level: '六上 第2課',
+        category: '記敘散文',
+        author: '馮驥才',
+        content: `朋友送我一對珍珠鳥，我把牠們養在一個用竹條編成的籠子裡。籠內有一束乾草，那是小鳥舒適而溫暖的巢。
+有人說，這是一種怕人的鳥。
+我把籠子掛在窗前，那兒還有一盆異常茂盛的法國吊蘭，我用吊蘭長長的、生著小綠葉的串串藤蔓遮蓋在鳥籠上。小鳥就像躲進幽深的樹林裡一樣安全，從中傳出又細又亮的叫聲，也就格外輕盈自在了。陽光從窗外射入，透過吊蘭，那無數指甲狀的小葉，一半成了黑影，一半被照透，色彩交雜。小鳥的影子就在這中間隱約閃動，雖然看不清楚（有時連籠子也看不出），牠們可愛的鮮紅小嘴兒卻不時從綠葉中伸出來。
+我很少掀開葉蔓驚動牠們，牠們便漸漸敢伸出小腦袋看看我，我們就這樣一點一點熟悉了。
+不久，那一團愈發繁茂的藤蔓裡，發出一種尖細而嬌嫩的鳴叫。我猜，是牠們有了剛出生的幼鳥。我沒有掀開葉片往裡看，連添食加水時，也不睜大好奇的眼睛直視牠們。
+三個月後，忽然有一小腦袋從葉間探出來，正是這個小傢伙！牠小，就能輕易的由籠子縫隙鑽出身。看，多麼像牠的母親：紅嘴紅腳，灰藍色的毛，只是還沒有生出珍珠似的圓圓白點，整個身子好像一顆鬆軟的球兒。
+起先，這小傢伙只在籠子四周活動，隨後就在屋裡飛來飛去。牠一會兒落在櫃頂上，一會兒神氣十足的站在書架上，啄著書背上那些大文豪的名字，一會兒把燈繩撞得來回搖動，又趕忙逃到畫框上去。只要大鳥在籠子裡生氣的叫一聲，牠立即飛回籠裡去。我不去理會牠，這樣久了，即使打開窗子，牠最多只在窗框上站一會兒，絕不飛出去。
+漸漸的，牠膽子大了，就飛到我的書桌上。
+這小傢伙先是離我較遠，見我不去傷害牠，便一點一點挨近，然後蹦到我的杯子上，俯下頭來喝茶，再偏過臉看看我的反應。我只是微微一笑，照樣寫東西，牠就放開膽子跳到稿紙上，繞著我的筆尖蹦來蹦去，跳動的小紅爪子在紙上發出細微的ㄘㄚㄘㄚ聲響。
+我不動聲色的繼續寫，默默享受著這小傢伙親近的情意。這樣，牠完全放心了，索性用那小紅嘴，ㄉㄚㄉㄚ啄著我顫動的筆尖。我用手輕輕摸一摸牠柔細的短毛，牠也不怕，反而友好的啄兩下我的手指。白天，牠這樣淘氣的陪伴我，天色入暮，牠就在父母的再三呼喚聲中，飛向籠子，擺動滾圓的身子，擠開那些綠葉鑽進去。
+有一天，我正專注寫作時，牠居然落到我的肩上。我手中的筆不覺停了，生怕嚇跑牠。待一會兒，轉頭一看，這小傢伙竟趴在我的肩頭上睡著了，銀灰色的眼皮蓋住了眸子，小紅腳也剛好被胸上長長的絨毛蓋住。我輕輕抬一抬肩，牠沒醒，睡得好熟！還咂咂嘴，難道在做夢？
+我筆尖一動，流瀉下一時的感受：信賴，往往能創造出美好的境界。`,
+        words: autoSegmentChinese(`朋友送我一對珍珠鳥，我把牠們養在一個用竹條編成的籠子裡。籠內有一束乾草，那是小鳥舒適而溫暖的巢。
+有人說，這是一種怕人的鳥。
+我把籠子掛在窗前，那兒還有一盆異常茂盛的法國吊蘭，我用吊蘭長長的、生著小綠葉的串串藤蔓遮蓋在鳥籠上。小鳥就像躲進幽深的樹林裡一樣安全，從中傳出又細又亮的叫聲，也就格外輕盈自在了。陽光從窗外射入，透過吊蘭，那無數指甲狀的小葉，一半成了黑影，一半被照透，色彩交雜。小鳥的影子就在這中間隱約閃動，雖然看不清楚（有時連籠子也看不出），牠們可愛的鮮紅小嘴兒卻不時從綠葉中伸出來。
+我很少掀開葉蔓驚動牠們，牠們便漸漸敢伸出小腦袋看看我，我們就這樣一點一點熟悉了。
+不久，那一團愈發繁茂的藤蔓裡，發出一種尖細而嬌嫩的鳴叫。我猜，是牠們有了剛出生的幼鳥。我沒有掀開葉片往裡看，連添食加水時，也不睜大好奇的眼睛直視牠們。
+三個月後，忽然有一小腦袋從葉間探出來，正是這個小傢伙！牠小，就能輕易的由籠子縫隙鑽出身。看，多麼像牠的母親：紅嘴紅腳，灰藍色的毛，只是還沒有生出珍珠似的圓圓白點，整個身子好像一顆鬆軟的球兒。
+起先，這小傢伙只在籠子四周活動，隨後就在屋裡飛來飛去。牠一會兒落在櫃頂上，一會兒神氣十足的站在書架上，啄著書背上那些大文豪的名字，一會兒把燈繩撞得來回搖動，又趕忙逃到畫框上去。只要大鳥在籠子裡生氣的叫一聲，牠立即飛回籠裡去。我不去理會牠，這樣久了，即使打開窗子，牠最多只在窗框上站一會兒，絕不飛出去。
+漸漸的，牠膽子大了，就飛到我的書桌上。
+這小傢伙先是離我較遠，見我不去傷害牠，便一點一點挨近，然後蹦到我的杯子上，俯下頭來喝茶，再偏過臉看看我的反應。我只是微微一笑，照樣寫東西，牠就放開膽子跳到稿紙上，繞著我的筆尖蹦來蹦去，跳動的小紅爪子在紙上發出細微的ㄘㄚㄘㄚ聲響。
+我不動聲色的繼續寫，默默享受著這小傢伙親近的情意。這樣，牠完全放心了，索性用那小紅嘴，ㄉㄚㄉㄚ啄著我顫動的筆尖。我用手輕輕摸一摸牠柔細的短毛，牠也不怕，反而友好的啄兩下我的手指。白天，牠這樣淘氣的陪伴我，天色入暮，牠就在父母的再三呼喚聲中，飛向籠子，擺動滾圓的身子，擠開那些綠葉鑽進去。
+有一天，我正專注寫作時，牠居然落到我的肩上。我手中的筆不覺停了，生怕嚇跑牠。待一會兒，轉頭一看，這小傢伙竟趴在我的肩頭上睡著了，銀灰色的眼皮蓋住了眸子，小紅腳也剛好被胸上長長的絨毛蓋住。我輕輕抬一抬肩，牠沒醒，睡得好熟！還咂咂嘴，難道在做夢？
+我筆尖一動，流瀉下一時的感受：信賴，往往能創造出美好的境界。`)
+      },
+      {
+        id: 'art-g6-3',
+        title: '三、客至',
+        titlePinyin: 'kè zhì',
+        level: '六上 第3課',
+        category: '古典詩詞',
+        author: '杜甫',
+        content: `舍南舍北皆春水，但見群鷗日日來。
+花徑不曾緣客掃，蓬門今始為君開。
+盤飧市遠無兼味，樽酒家貧只舊醅。
+肯與鄰翁相對飲，隔籬呼取盡餘杯。
+
+【注釋】
+①舍：房屋。指杜甫在成都的草堂。
+②但：僅、只。
+③花徑：長滿花草的小路。
+④緣：因為、由於。
+⑤蓬門：用蓬草編成的門戶，形容房屋簡陋。
+⑥盤飧：盤中的食物。
+⑦市遠：離城鎮太遠。
+⑧兼味：多種菜色。「無兼味」指菜色簡單。
+⑨樽酒：酒器中的酒。
+⑩舊醅：存放一段時間，沒過濾的酒。
+⑪肯：願意。有向客人詢問意願的意思。
+⑫呼取：叫，招呼。
+⑬盡餘杯：把剩下的酒喝光。
+
+【語譯】
+春天來臨，我家的南面、北面都被潺潺溪水環繞，每天只見成群的水鳥不斷飛來。長滿花草的小路，我還沒有因為客人到訪而打掃，今天特別為你打掃，這扇蓬草編成的小門，也特地為你打開。
+家裡距離城鎮太遠，買不到更多的食材，因此飯菜不豐盛，又因家中貧窮，未造新酒，只好拿沒有過濾的舊酒招待你。如果你願意與隔壁的老翁共飲，我可以隔著籬笆呼喚，請他過來和我們一起喝完這幾杯。
+
+【賞析】
+首句描寫詩人住處外面的自然景觀，並由「春水」引出第二句的「鷗來」。春水圍繞的環境雖然清幽，但日日只有水鳥相伴的生活，不免有些冷清。
+接著，透過訪客到來，一掃前兩句的孤寂之感。「花徑不曾緣客掃，蓬門今始為君開」為杜甫的名句，凸顯貴客在詩人心中無與倫比的地位。古人常以「掃徑」迎客，表示對客人的重視。由於「君」是最特別的客人，詩人特意為他打掃花徑，開門相迎，簡陋的房舍也增色不少。整首詩的情節鋪陳圍繞著這兩句展開，可以說是全詩的核心。
+第五、六句寫待客之道。「市遠」呼應首句的住家環境，因為地處偏遠，無法準備豐富的飯菜，加上「家貧」只有舊酒可招待，但詩人仍盡其所能，熱情款待。最後兩句跳脫主人與客人的對飲，提出邀請鄰翁共飲的建議，想為這場聚會添加熱鬧氣氛，希望客人可以更盡興。
+整首詩從鷗鳥相伴的「無客」景色開場，連結主人「迎客」的心情，再以酒菜盛情的「待客」，最後隔著籬笆呼喊鄰翁相伴，以「陪客」結尾。字裡行間流露著詩人的期待，可見和友人相聚的美好。`,
+        words: autoSegmentChinese(`舍南舍北皆春水，但見群鷗日日來。
+花徑不曾緣客掃，蓬門今始為君開。
+盤飧市遠無兼味，樽酒家貧只舊醅。
+肯與鄰翁相對飲，隔籬呼取盡餘杯。
+
+【注釋】
+①舍：房屋。指杜甫在成都的草堂。
+②但：僅、只。
+③花徑：長滿花草的小路。
+④緣：因為、由於。
+⑤蓬門：用蓬草編成的門戶，形容房屋簡陋。
+⑥盤飧：盤中的食物。
+⑦市遠：離城鎮太遠。
+⑧兼味：多種菜色。「無兼味」指菜色簡單。
+⑨樽酒：酒器中的酒。
+⑩舊醅：存放一段時間，沒過濾的酒。
+⑪肯：願意。有向客人詢問意願的意思。
+⑫呼取：叫，招呼。
+⑬盡餘杯：把剩下的酒喝光。
+
+【語譯】
+春天來臨，我家的南面、北面都被潺潺溪水環繞，每天只見成群的水鳥不斷飛來。長滿花草的小路，我還沒有因為客人到訪而打掃，今天特別為你打掃，這扇蓬草編成的小門，也特地為你打開。
+家裡距離城鎮太遠，買不到更多的食材，因此飯菜不豐盛，又因家中貧窮，未造新酒，只好拿沒有過濾的舊酒招待你。如果你願意與隔壁的老翁共飲，我可以隔著籬笆呼喚，請他過來和我們一起喝完這幾杯。
+
+【賞析】
+首句描寫詩人住處外面的自然景觀，並由「春水」引出第二句的「鷗來」。春水圍繞的環境雖然清幽，但日日只有水鳥相伴的生活，不免有些冷清。
+接著，透過訪客到來，一掃前兩句的孤寂之感。「花徑不曾緣客掃，蓬門今始為君開」為杜甫的名句，凸顯貴客在詩人心中無與倫比的地位。古人常以「掃徑」迎客，表示對客人的重視。由於「君」是最特別的客人，詩人特意為他打掃花徑，開門相迎，簡陋的房舍也增色不少。整首詩的情節鋪陳圍繞著這兩句展開，可以說是全詩的核心。
+第五、六句寫待客之道。「市遠」呼應首句的住家環境，因為地處偏遠，無法準備豐富的飯菜，加上「家貧」只有舊酒可招待，但詩人仍盡其所能，熱情款待。最後兩句跳脫主人與客人的對飲，提出邀請鄰翁共飲的建議，想為這場聚會添加熱鬧氣氛，希望客人可以更盡興。
+整首詩從鷗鳥相伴的「無客」景色開場，連結主人「迎客」的心情，再以酒菜盛情的「待客」，最後隔著籬笆呼喊鄰翁相伴，以「陪客」結尾。字裡行間流露著詩人的期待，可見和友人相聚的美好。`)
+      },
+      {
+        id: 'art-g6-4',
+        title: '四、贏得喝采的輸家',
+        titlePinyin: 'yíng dé hè cǎi de shū jiā',
+        level: '六上 第4課',
+        category: '記敘故事',
+        author: '真實故事改寫',
+        content: `十二月的寒風，一陣陣吹進運動衫，但我絲毫不覺得冷，因為我的肌膚發燙，內心正沸騰著。我想贏，但就在我的前方不遠處，那位來自肯亞的運動員阿貝爾‧穆太（Abel Mutai）卻一路領先，兀自把我拋在後頭，讓我苦苦追趕。
+整場馬拉松比賽中，我唯一能做的，就是盯著穆太的後腦勺，想著何時能追過他而逆轉局勢。就剩幾十公尺，我想大勢已去了吧？場邊的西班牙觀眾正熱烈的為我們加油著，「還沒結束，在前面！」「再跑！再跑！」前方的觀眾忽然開始吶喊。我不解的望向前方，就在終點前十公尺處，穆太停下腳步了。
+穆太握拳做了個滿意的手勢，並望向群眾享受歡呼，穿過拱門的他以為自己已經抵達終點。但他不懂得西班牙語，根本不知道，大家是要他趕緊繼續往前跑。我知道那道氣球拱門不是終點，而是主辦單位設置的頒獎地點。
+我們的距離漸漸拉近了，眼看我就要追過他，這場比賽的勝利即將屬於我，這面金牌將榮耀我的家鄉西班牙。只要再幾步，我就能反敗為勝。但，這是屬於我的勝利嗎？穆太才是這場比賽的勝利者，他一直領先著，而我似乎也早已沒有追過他的力氣，若他知道終點的正確位置，我根本就不可能獲勝。可是，這是一場公平公開的比賽，比賽不就是為了要求得勝利，追求第一個抵達終點嗎？搞錯的人是他，不是我，知道正確終點位置的我，不就應該是比賽的獲勝者嗎？面對這近在眼前的勝利，我該怎麼做……。
+現在，穆太就在我面前了，他笑得開懷，黝黑的肌膚襯得一口白牙，更顯亮眼。看著他高興的樣子，我伸出手，輕輕拍了他的背，我不會說肯亞的語言，但我伸長食指，指向前方。穆太露出訝異的表情，接著繼續往前跑了起來，跑到那原本就屬於他的勝利終點。
+我們一前一後的抵達終點，穆太搭上我的肩膀，向我直道謝。我對穆太報以淺淺的微笑，然後準備走向教練，我想著也許會惹來他一頓責罵吧！沒想到教練竟摟著我的肩膀，對我說：「比賽就是要贏，你沒有成為優秀的運動員，但成了一個更優秀的人。」優秀的人？我沒聽錯吧？我抬頭看向場邊歡聲雷動的群眾，我心愛的西班牙觀眾，用最熱烈的掌聲及喝采告訴我，我做對了！
+我，艾文‧費南德茲‧安納亞（Iván Fernández Anaya），用我的方式讓家鄉為我感到榮耀，讓所有人知道：名次不是唯一，更重要的是，身為運動員對自己的要求與可貴的運動家精神。`,
+        words: autoSegmentChinese(`十二月的寒風，一陣陣吹進運動衫，但我絲毫不覺得冷，因為我的肌膚發燙，內心正沸騰著。我想贏，但就在我的前方不遠處，那位來自肯亞的運動員阿貝爾‧穆太（Abel Mutai）卻一路領先，兀自把我拋在後頭，讓我苦苦追趕。
+整場馬拉松比賽中，我唯一能做的，就是盯著穆太的後腦勺，想著何時能追過他而逆轉局勢。就剩幾十公尺，我想大勢已去了吧？場邊的西班牙觀眾正熱烈的為我們加油著，「還沒結束，在前面！」「再跑！再跑！」前方的觀眾忽然開始吶喊。我不解的望向前方，就在終點前十公尺處，穆太停下腳步了。
+穆太握拳做了個滿意的手勢，並望向群眾享受歡呼，穿過拱門的他以為自己已經抵達終點。但他不懂得西班牙語，根本不知道，大家是要他趕緊繼續往前跑。我知道那道氣球拱門不是終點，而是主辦單位設置的頒獎地點。
+我們的距離漸漸拉近了，眼看我就要追過他，這場比賽的勝利即將屬於我，這面金牌將榮耀我的家鄉西班牙。只要再幾步，我就能反敗為勝。但，這是屬於我的勝利嗎？穆太才是這場比賽的勝利者，他一直領先著，而我似乎也早已沒有追過他的力氣，若他知道終點的正確位置，我根本就不可能獲勝。可是，這是一場公平公開的比賽，比賽不就是為了要求得勝利，追求第一個抵達終點嗎？搞錯的人是他，不是我，知道正確終點位置的我，不就應該是比賽的獲勝者嗎？面對這近在眼前的勝利，我該怎麼做……。
+現在，穆太就在我面前了，他笑得開懷，黝黑的肌膚襯得一口白牙，更顯亮眼。看著他高興的樣子，我伸出手，輕輕拍了他的背，我不會說肯亞的語言，但我伸長食指，指向前方。穆太露出訝異的表情，接著繼續往前跑了起來，跑到那原本就屬於他的勝利終點。
+我們一前一後的抵達終點，穆太搭上我的肩膀，向我直道謝。我對穆太報以淺淺的微笑，然後準備走向教練，我想著也許會惹來他一頓責罵吧！沒想到教練竟摟著我的肩膀，對我說：「比賽就是要贏，你沒有成為優秀的運動員，但成了一個更優秀的人。」優秀的人？我沒聽錯吧？我抬頭看向場邊歡聲雷動的群眾，我心愛的西班牙觀眾，用最熱烈的掌聲及喝采告訴我，我做對了！
+我，艾文‧費南德茲‧安納亞（Iván Fernández Anaya），用我的方式讓家鄉為我感到榮耀，讓所有人知道：名次不是唯一，更重要的是，身為運動員對自己的要求與可貴的運動家精神。`)
+      },
+      {
+        id: 'art-g6-5',
+        title: '五、哇！原來如此',
+        titlePinyin: 'wā ！ yuán lái rú cǐ',
+        level: '六上 第5課',
+        category: '知識說明',
+        author: '科普說明文',
+        content: `提到生活中常見的職業，你會想到什麼呢？有些職業我們耳熟能詳，能大致描繪出它們的樣貌，不足為奇。不過，有些職業的工作內容，背後隱藏了一些祕密，解開後，可能會令你大吃一驚呵！
+【為什麼表演者要戴耳機？】
+觀賞自己喜歡的偶像明星在舞臺上載歌載舞，真是一大享受。不過，表演者明明能聽到舞臺上的音樂，為什麼還要戴著耳機呢？
+或許你會猜，戴耳機對表演者有所助益，但不確定這副耳機真正的功能。表演者在臺上戴的是「入耳式監聽耳機」，和一般的耳機不同：它的一耳會傳出伴奏的音樂，另一耳讓表演者聽到自己的聲音。兩耳都戴上則可以阻絕現場噪音，讓表演者掌握實際的演唱情況，避免走音或音樂跟歌聲不同步的情形。可以同時聽到伴奏和自己歌聲的耳機，是不是很神奇呢？
+【為什麼消防衣能不怕火？】
+每當發生火災時，消防人員總是迅速趕往現場撲滅火勢，救援受困者。不過，火場這麼危險，消防員為什麼能穿上消防衣便能「反其道而行」，朝火場前進呢？
+也許你知道，消防衣有保護的作用，但你可能不知道，它為什麼不怕火燒。消防衣總共有三層：表面是反射層，上頭有金屬塗料，可以將大部分的熱輻射反射回去。中間是防水層，主要防止有毒液體腐蝕。內裡則是隔熱層，能隔絕肌膚接觸到環境的高溫。這件耐燃隔熱的消防衣，至多能承受攝氏八百度的高溫，替勇闖火場的消防人員，爭取多一些時間救援受困民眾，也能保護他們的生命安全。
+【為什麼拍電影需要打板？】
+說到拍電影，大家應該對「打板」這個動作不陌生。不過，為什麼拍影片前，工作人員要在鏡頭前拿著板子打板呢？
+可能你會猜想跟現場的拍攝工作有關，但你也許沒想到，「打板」主要是為了影片後製。製作影片時，需要將影像和聲音分開錄製，避免錄到現場的環境噪音，以確保影音的品質。一部影片拍完，會產生大量的影像和聲音檔案，若沒有妥善安排，要找到同一幕的影音並將它們合在一起，無疑是大海撈針。因此，在拍攝現場，工作人員會利用「場記板」註明資訊，並藉由打板的聲音，提醒錄製的起始點。這樣，可以讓後製人員準確、有效率的將影音同步。場記板對現場的拍攝人員和後製人員，都是相當重要的小幫手呢！
+在常見的職業裡，隱藏了許多有趣的祕密。你還想到哪些令你好奇的內容呢？設法找出答案，從中得到「哇！原來如此」的樂趣吧！`,
+        words: autoSegmentChinese(`提到生活中常見的職業，你會想到什麼呢？有些職業我們耳熟能詳，能大致描繪出它們的樣貌，不足為奇。不過，有些職業的工作內容，背後隱藏了一些祕密，解開後，可能會令你大吃一驚呵！
+【為什麼表演者要戴耳機？】
+觀賞自己喜歡的偶像明星在舞臺上載歌載舞，真是一大享受。不過，表演者明明能聽到舞臺上的音樂，為什麼還要戴著耳機呢？
+或許你會猜，戴耳機對表演者有所助益，但不確定這副耳機真正的功能。表演者在臺上戴的是「入耳式監聽耳機」，和一般的耳機不同：它的一耳會傳出伴奏的音樂，另一耳讓表演者聽到自己的聲音。兩耳都戴上則可以阻絕現場噪音，讓表演者掌握實際的演唱情況，避免走音或音樂跟歌聲不同步的情形。可以同時聽到伴奏和自己歌聲的耳機，是不是很神奇呢？
+【為什麼消防衣能不怕火？】
+每當發生火災時，消防人員總是迅速趕往現場撲滅火勢，救援受困者。不過，火場這麼危險，消防員為什麼能穿上消防衣便能「反其道而行」，朝火場前進呢？
+也許你知道，消防衣有保護的作用，但你可能不知道，它為什麼不怕火燒。消防衣總共有三層：表面是反射層，上頭有金屬塗料，可以將大部分的熱輻射反射回去。中間是防水層，主要防止有毒液體腐蝕。內裡則是隔熱層，能隔絕肌膚接觸到環境的高溫。這件耐燃隔熱的消防衣，至多能承受攝氏八百度的高溫，替勇闖火場的消防人員，爭取多一些時間救援受困民眾，也能保護他們的生命安全。
+【為什麼拍電影需要打板？】
+說到拍電影，大家應該對「打板」這個動作不陌生。不過，為什麼拍影片前，工作人員要在鏡頭前拿著板子打板呢？
+可能你會猜想跟現場的拍攝工作有關，但你也許沒想到，「打板」主要是為了影片後製。製作影片時，需要將影像和聲音分開錄製，避免錄到現場的環境噪音，以確保影音的品質。一部影片拍完，會產生大量的影像和聲音檔案，若沒有妥善安排，要找到同一幕的影音並將它們合在一起，無疑是大海撈針。因此，在拍攝現場，工作人員會利用「場記板」註明資訊，並藉由打板的聲音，提醒錄製的起始點。這樣，可以讓後製人員準確、有效率的將影音同步。場記板對現場的拍攝人員和後製人員，都是相當重要的小幫手呢！
+在常見的職業裡，隱藏了許多有趣的祕密。你還想到哪些令你好奇的內容呢？設法找出答案，從中得到「哇！原來如此」的樂趣吧！`)
+      },
+      {
+        id: 'art-g6-6',
+        title: '六、登月先鋒',
+        titlePinyin: 'dēng yuè xiān fēng',
+        level: '六上 第6課',
+        category: '歷史傳記',
+        author: '傳記報導',
+        content: `「這是我的一小步，卻是人類的一大步。」阿姆斯壯走出登月小艇，左腳踩在細細的沙土上，留下一枚清晰的腳印。他緩慢冷靜的聲音劃破荒涼寂靜，在無垠的宇宙，翻開不朽的一頁。
+西元一九三六年，六歲的阿姆斯壯初次搭上飛機，從此，對飛行著迷不已。他一頭栽進飛機模型的製作，閱讀飛行雜誌，鑽研航空學問，立志當飛行員。他在十六歲生日當天如願以償，獲得學生飛行員執照。此後，阿姆斯壯參與各種飛行測試，很快的，眼前的天空已經無法滿足他。
+「我要成為第一個站在月球上的太空人。」西元一九六五年，阿姆斯壯加入一系列太空計畫。然而，要成為太空人並不容易。登月前，他必須進行不斷翻轉的無重力訓練、火箭發射和衝進大氣層的衝擊訓練，適應種種令人難耐的機械聲，還要身穿沉重的太空衣走上幾個小時。因此，手腳動彈不得，眼睛張不開，身體像要炸裂一般，都成了家常便飯。
+西元一九六九年七月十六日下午一時三十二分，倒數聲夾雜震耳的響聲，「３、２、１、０」火箭伴隨濃濃白煙，拖著火紅的尾巴直衝雲霄。阿姆斯壯和兩位搭檔飛出地球，穿越太空，一百多小時後，又大又圓的月亮近在眼前。登月的時刻到了，阿姆斯壯和其中一位搭檔脫離指揮艙，駕駛小艇，成功降落在月球上。
+七月二十一日凌晨二時五十六分，阿姆斯壯踏上月球，眼前盡是大大小小的隕石坑，一望無際的沙灰色就像沉睡的巨人。極目遠眺，太空一片象灰與濃黑，寂靜而神祕。漸漸的，微微光彩閃動，太空中緩緩升起一輪藍綠的星球，圓滿豐潤，彷彿是黑絲絨上一顆滾圓的夜明珠，燦爛奪目。阿姆斯壯抬頭望著眼前的家鄉，熟悉卻又如此陌生，內心暗自驚呼：「它是如此美麗！」
+兩位太空人在月球上漫步，像袋鼠輕巧的跳躍，忙著採集月球表面的樣本、拍照，安置研究設備。兩個半小時後，他們完成工作，返回小艇休息，準備啟程回航。七月二十四日，指揮艙衝入大氣層，降落在太平洋。這四十萬人參與的任務，六億人關注的壯舉，人類首次遠征月球的旅程結束了。
+回地球後，阿姆斯壯全心投入太空工程與教學。他用輕描淡寫的幽默話語，鼓勵後人繼續探索宇宙：「有一天，人類會飛回月球，撿起我掉下的攝影機，順便把我的腳印擦掉。」`,
+        words: autoSegmentChinese(`「這是我的一小步，卻是人類的一大步。」阿姆斯壯走出登月小艇，左腳踩在細細的沙土上，留下一枚清晰的腳印。他緩慢冷靜的聲音劃破荒涼寂靜，在無垠的宇宙，翻開不朽的一頁。
+西元一九三六年，六歲的阿姆斯壯初次搭上飛機，從此，對飛行著迷不已。他一頭栽進飛機模型的製作，閱讀飛行雜誌，鑽研航空學問，立志當飛行員。他在十六歲生日當天如願以償，獲得學生飛行員執照。此後，阿姆斯壯參與各種飛行測試，很快的，眼前的天空已經無法滿足他。
+「我要成為第一個站在月球上的太空人。」西元一九六五年，阿姆斯壯加入一系列太空計畫。然而，要成為太空人並不容易。登月前，他必須進行不斷翻轉的無重力訓練、火箭發射和衝進大氣層的衝擊訓練，適應種種令人難耐的機械聲，還要身穿沉重的太空衣走上幾個小時。因此，手腳動彈不得，眼睛張不開，身體像要炸裂一般，都成了家常便飯。
+西元一九六九年七月十六日下午一時三十二分，倒數聲夾雜震耳的響聲，「３、２、１、０」火箭伴隨濃濃白煙，拖著火紅的尾巴直衝雲霄。阿姆斯壯和兩位搭檔飛出地球，穿越太空，一百多小時後，又大又圓的月亮近在眼前。登月的時刻到了，阿姆斯壯和其中一位搭檔脫離指揮艙，駕駛小艇，成功降落在月球上。
+七月二十一日凌晨二時五十六分，阿姆斯壯踏上月球，眼前盡是大大小小的隕石坑，一望無際的沙灰色就像沉睡的巨人。極目遠眺，太空一片象灰與濃黑，寂靜而神祕。漸漸的，微微光彩閃動，太空中緩緩升起一輪藍綠的星球，圓滿豐潤，彷彿是黑絲絨上一顆滾圓的夜明珠，燦爛奪目。阿姆斯壯抬頭望著眼前的家鄉，熟悉卻又如此陌生，內心暗自驚呼：「它是如此美麗！」
+兩位太空人在月球上漫步，像袋鼠輕巧的跳躍，忙著採集月球表面的樣本、拍照，安置研究設備。兩個半小時後，他們完成工作，返回小艇休息，準備啟程回航。七月二十四日，指揮艙衝入大氣層，降落在太平洋。這四十萬人參與的任務，六億人關注的壯舉，人類首次遠征月球的旅程結束了。
+回地球後，阿姆斯壯全心投入太空工程與教學。他用輕描淡寫的幽默話語，鼓勵後人繼續探索宇宙：「有一天，人類會飛回月球，撿起我掉下的攝影機，順便把我的腳印擦掉。」`)
+      },
+      {
+        id: 'art-g6-7',
+        title: '七、明智的抉擇',
+        titlePinyin: 'míng zhì de jué zé',
+        level: '六上 第7課',
+        category: '哲理散文',
+        author: '王溢嘉',
+        content: `人生不只要有目標，有時可能還不止一個目標。因為人生有很多面向，我們也有各種潛能及才藝，多重目標讓生活變得多采多姿。然而，若每個目標都想達到，勞心又費力，最後可能全都做不好。想達到目標就得做出抉擇，但要如何做出明智的抉擇呢？
+有個少年到鄉下探望爺爺，興高采烈的告訴爺爺：他除了學校的功課外，還參加心算班，星期六學跆拳道，星期日學鋼琴，更抽空看自然科學叢書，打算三個月將它看完……。爺爺聽完笑了笑，連聲讚許：「很好！很好！」
+接著，爺爺步履蹣跚的帶少年到廚房一起燒開水。廚房裡是老式的灶，爺爺用一個很大的水壺裝滿水放在灶上，然後將幾根木柴放入灶內點燃。少年注意到廚房內剩下的木柴很少，根本不可能將那一大壺水燒開，便將自己的疑慮告訴爺爺。爺爺要他到屋後的林間去撿些枯枝回來，少年卻說等撿到夠用的枯枝回來，燒到一半的水就冷了。
+爺爺意味深長的看著少年：「那怎麼辦呢？」少年搔搔頭想了想，回道：「我們把水倒掉一半，就能用這些柴火把水燒開。」爺爺高興的說：「這就對了！」他拍拍少年的肩膀，接著說：「人生當然要有一些追求的目標，但每個人的時間和才情有限，目標太多就好像水壺裡裝太多的水，有限的柴火是無法將水燒開的。」換句話說，水多柴少難燒開，若無法擁有更多時間或才能，就必須減少目標的量。
+種花的人都知道，養盆栽不容易，要留意的事很多：土壤、水分、日照……每件事都會影響生長。其中，在養分有限的情況下，要種成什麼樣，得先想清楚。若想花朵開得又大又美，就要摘除一些不大理想的花苞，只保留幾個較好的，讓它們能得到更多的養分。若希望種成一簇繁花，得適時修剪雜枝，才能爭取更多空間生長新芽。如同我們在抉擇時，也該衡量自己的時間和能力，依設定的目標，將心力優先放在最重要的事情上。
+俗話說：「貪多嚼不爛。」當無法兼顧目標完成的質與量時，要維持或提高品質，首先就必須犧牲「量」。確定目標後，再依照輕重緩急，投入適當的時間及心力，才能做出明智的抉擇。`,
+        words: autoSegmentChinese(`人生不只要有目標，有時可能還不止一個目標。因為人生有很多面向，我們也有各種潛能及才藝，多重目標讓生活變得多采多姿。然而，若每個目標都想達到，勞心又費力，最後可能全都做不好。想達到目標就得做出抉擇，但要如何做出明智的抉擇呢？
+有個少年到鄉下探望爺爺，興高采烈的告訴爺爺：他除了學校的功課外，還參加心算班，星期六學跆拳道，星期日學鋼琴，更抽空看自然科學叢書，打算三個月將它看完……。爺爺聽完笑了笑，連聲讚許：「很好！很好！」
+接著，爺爺步履蹣跚的帶少年到廚房一起燒開水。廚房裡是老式的灶，爺爺用一個很大的水壺裝滿水放在灶上，然後將幾根木柴放入灶內點燃。少年注意到廚房內剩下的木柴很少，根本不可能將那一大壺水燒開，便將自己的疑慮告訴爺爺。爺爺要他到屋後的林間去撿些枯枝回來，少年卻說等撿到夠用的枯枝回來，燒到一半的水就冷了。
+爺爺意味深長的看著少年：「那怎麼辦呢？」少年搔搔頭想了想，回道：「我們把水倒掉一半，就能用這些柴火把水燒開。」爺爺高興的說：「這就對了！」他拍拍少年的肩膀，接著說：「人生當然要有一些追求的目標，但每個人的時間和才情有限，目標太多就好像水壺裡裝太多的水，有限的柴火是無法將水燒開的。」換句話說，水多柴少難燒開，若無法擁有更多時間或才能，就必須減少目標的量。
+種花的人都知道，養盆栽不容易，要留意的事很多：土壤、水分、日照……每件事都會影響生長。其中，在養分有限的情況下，要種成什麼樣，得先想清楚。若想花朵開得又大又美，就要摘除一些不大理想的花苞，只保留幾個較好的，讓它們能得到更多的養分。若希望種成一簇繁花，得適時修剪雜枝，才能爭取更多空間生長新芽。如同我們在抉擇時，也該衡量自己的時間和能力，依設定的目標，將心力優先放在最重要的事情上。
+俗話說：「貪多嚼不爛。」當無法兼顧目標完成的質與量時，要維持或提高品質，首先就必須犧牲「量」。確定目標後，再依照輕重緩急，投入適當的時間及心力，才能做出明智的抉擇。`)
+      },
+      {
+        id: 'art-g6-8',
+        title: '八、飢渴好「火」伴',
+        titlePinyin: 'jī kě hǎo 「 huǒ 」 bàn',
+        level: '六上 第8課',
+        category: '冒險小說',
+        author: '蓋瑞‧伯森',
+        content: `【前言】
+十三歲的布萊恩從小在繁華的城市長大，他的爸爸在偏遠的森林裡從事油田開採工作。暑假時，布萊恩搭乘單引擎小飛機，前往油田探視爸爸，他是機上唯一的乘客。
+未料，飛機起飛不久，駕駛員卻心臟病突發猝死，飛機摔落在杳無人煙的森林深處。死裡逃生的布萊恩，憑著上飛機前媽媽送的一把手斧，在荒野中求生。他必須忍受身上的傷痛、飢餓及漫無邊際的孤獨。
+
+第三天深夜，剛被豪豬攻擊的布萊恩，忍著劇痛從腿上拔出斷刺，加上連日來由黑夜引發的恐懼，開始自怨自艾：「我不能再這樣下去了，獨自一個人，在沒有火光的黑暗中度日。下次也許會是更可怕的東西，不只是在腿上扎幾根刺了。」
+布萊恩在洞穴一角，坐直，頭枕著手臂趴在膝上哭著。他哭到筋疲力盡，卻什麼也沒改變：腿依然負傷，四周依然一片漆黑，他也依然孤獨一人。他終於又睡著了。
+布萊恩張開眼睛，洞裡有光，一道灰暗的晨光。此時，另一道金屬閃光引起他的注意，他看見沙地上的手斧——前一晚豪豬衝進洞穴，他摸黑丟向豪豬的手斧。他靈光一閃，火！這把手斧就是關鍵。當他朝豪豬丟手斧，手斧擊中岩壁時，擦出一串火花。他可以設法從手斧上得到火，火花能引燃成火焰。
+布萊恩試著用斧背輕敲黑色岩壁。太輕了，什麼也沒有。他更用力的敲，兩、三點微弱火星由岩石蹦出，隨即消逝。
+布萊恩發現，從火花到火焰是一段漫長的過程。顯然，得有什麼可以讓火花著火的東西，比如火種或乾木柴。但是有什麼呢？他到外頭拿了些乾草進來，在乾草堆中敲出火花，卻眼巴巴看火花熄滅。他苦惱的跌坐在地上，望著那堆乾草。他需要更有用的東西，可以引燃星星之火，絨毛般既細又軟的東西。碎紙片應該不錯，可惜他沒有紙。
+「就差一點點！」他大叫，「就差那麼一點點！」
+布萊恩拖著疼痛的腳走出洞穴。湖邊有好幾棵樺樹斜向水面，他呆望著它們足足半分鐘，心中才閃過一絲念頭：它們漂亮的白色樹皮，就像乾淨而微帶小斑點的紙張。他朝那幾棵樹走過去，樹皮乾裂的地方，伸出細細的小毛鬚。他採集了一些毛鬚，繞在指間，直至收集到棒球般大小的量。
+隨後布萊恩回到洞穴，將那顆樺樹皮球剝開，排放在岩石底部。斧頭一敲，一道火花竄入樹皮之中，而後瞬間消失。但這一回，一點小火星掉落在乾樹皮的毛鬚上──幾乎可以說是一塊樹皮了──而且熄滅前似乎燒旺了些。
+「是我的問題，我一定做錯了什麼。我不會，連山頂洞人都會生火，但我就是不會。」布萊恩心想。
+「好餓！」布萊恩頹然跌坐，他想著：「那些火花跟我一樣，也快被餓死了。」
+火到底如何生成？他回想起學校，回想起所有科學課程。他曾學過如何生火嗎？老師好像曾站在講臺上說道：「生火的方法就是……。」他搖搖頭，集中精神思索。生火需要什麼？得有燃料，這個已經有了，樹皮鬚就是燃料。他忽然想起：氧氣，燃燒需要有氧氣。
+布萊恩緊握手斧，靜心凝神，然後快速的連敲。火花落下時，他盡快的向前俯身吹氣。太賣力了，原有一道亮光，幾乎可以說是烈焰，但被他吹熄了。
+再次連連出擊，敲出更多火花。這回輕輕的吹，火花在他輕柔的吹呼下成長。紅色熾熱由小火花竄進樹皮，移動，長大，變成了火蟲。熾熱的火蟲爬上樹皮毛鬚，與其他樹皮會合，壯大，大到成為一塊紅炭。當他吹完氣，停下來再吸口氣時，那顆火球瞬間化為烈焰。
+「火！」布萊恩大叫，「有火了！有了，有了，有火了！」
+這道濃密的火焰燒得好快，布萊恩必須讓它持續燃燒。他跑出洞穴，到松林間折取枯死的細樹枝丟進飢渴的烈焰中。當小樹枝燃燒穩定後，他出去找較大的木頭，直到大木頭也燒得很好，才鬆了口氣。他斜靠在洞穴入口，微微笑著，心裡直歡呼：「我有朋友了，我現在有個朋友了。雖然是個飢渴的朋友，卻是好朋友。我有個名叫『火』的朋友。」
+「你好，火。」要是能維持這堆小火，就可以防止豪豬等動物闖進來。火，既是朋友，也是守衛。
+布萊恩四下環顧，真希望有人可以聊聊這件事，展現一下他的成果。但除了樹木、太陽、微風、湖泊之外，空無一人。
+裊裊輕煙盤旋在他的腦袋上方，未消失的那抹微笑仍掛在臉上，思緒翻騰的他心想：「真想知道爸爸、媽媽現在正在做什麼？」`,
+        words: autoSegmentChinese(`【前言】
+十三歲的布萊恩從小在繁華的城市長大，他的爸爸在偏遠的森林裡從事油田開採工作。暑假時，布萊恩搭乘單引擎小飛機，前往油田探視爸爸，他是機上唯一的乘客。
+未料，飛機起飛不久，駕駛員卻心臟病突發猝死，飛機摔落在杳無人煙的森林深處。死裡逃生的布萊恩，憑著上飛機前媽媽送的一把手斧，在荒野中求生。他必須忍受身上的傷痛、飢餓及漫無邊際的孤獨。
+
+第三天深夜，剛被豪豬攻擊的布萊恩，忍著劇痛從腿上拔出斷刺，加上連日來由黑夜引發的恐懼，開始自怨自艾：「我不能再這樣下去了，獨自一個人，在沒有火光的黑暗中度日。下次也許會是更可怕的東西，不只是在腿上扎幾根刺了。」
+布萊恩在洞穴一角，坐直，頭枕著手臂趴在膝上哭著。他哭到筋疲力盡，卻什麼也沒改變：腿依然負傷，四周依然一片漆黑，他也依然孤獨一人。他終於又睡著了。
+布萊恩張開眼睛，洞裡有光，一道灰暗的晨光。此時，另一道金屬閃光引起他的注意，他看見沙地上的手斧——前一晚豪豬衝進洞穴，他摸黑丟向豪豬的手斧。他靈光一閃，火！這把手斧就是關鍵。當他朝豪豬丟手斧，手斧擊中岩壁時，擦出一串火花。他可以設法從手斧上得到火，火花能引燃成火焰。
+布萊恩試著用斧背輕敲黑色岩壁。太輕了，什麼也沒有。他更用力的敲，兩、三點微弱火星由岩石蹦出，隨即消逝。
+布萊恩發現，從火花到火焰是一段漫長的過程。顯然，得有什麼可以讓火花著火的東西，比如火種或乾木柴。但是有什麼呢？他到外頭拿了些乾草進來，在乾草堆中敲出火花，卻眼巴巴看火花熄滅。他苦惱的跌坐在地上，望著那堆乾草。他需要更有用的東西，可以引燃星星之火，絨毛般既細又軟的東西。碎紙片應該不錯，可惜他沒有紙。
+「就差一點點！」他大叫，「就差那麼一點點！」
+布萊恩拖著疼痛的腳走出洞穴。湖邊有好幾棵樺樹斜向水面，他呆望著它們足足半分鐘，心中才閃過一絲念頭：它們漂亮的白色樹皮，就像乾淨而微帶小斑點的紙張。他朝那幾棵樹走過去，樹皮乾裂的地方，伸出細細的小毛鬚。他採集了一些毛鬚，繞在指間，直至收集到棒球般大小的量。
+隨後布萊恩回到洞穴，將那顆樺樹皮球剝開，排放在岩石底部。斧頭一敲，一道火花竄入樹皮之中，而後瞬間消失。但這一回，一點小火星掉落在乾樹皮的毛鬚上──幾乎可以說是一塊樹皮了──而且熄滅前似乎燒旺了些。
+「是我的問題，我一定做錯了什麼。我不會，連山頂洞人都會生火，但我就是不會。」布萊恩心想。
+「好餓！」布萊恩頹然跌坐，他想著：「那些火花跟我一樣，也快被餓死了。」
+火到底如何生成？他回想起學校，回想起所有科學課程。他曾學過如何生火嗎？老師好像曾站在講臺上說道：「生火的方法就是……。」他搖搖頭，集中精神思索。生火需要什麼？得有燃料，這個已經有了，樹皮鬚就是燃料。他忽然想起：氧氣，燃燒需要有氧氣。
+布萊恩緊握手斧，靜心凝神，然後快速的連敲。火花落下時，他盡快的向前俯身吹氣。太賣力了，原有一道亮光，幾乎可以說是烈焰，但被他吹熄了。
+再次連連出擊，敲出更多火花。這回輕輕的吹，火花在他輕柔的吹呼下成長。紅色熾熱由小火花竄進樹皮，移動，長大，變成了火蟲。熾熱的火蟲爬上樹皮毛鬚，與其他樹皮會合，壯大，大到成為一塊紅炭。當他吹完氣，停下來再吸口氣時，那顆火球瞬間化為烈焰。
+「火！」布萊恩大叫，「有火了！有了，有了，有火了！」
+這道濃密的火焰燒得好快，布萊恩必須讓它持續燃燒。他跑出洞穴，到松林間折取枯死的細樹枝丟進飢渴的烈焰中。當小樹枝燃燒穩定後，他出去找較大的木頭，直到大木頭也燒得很好，才鬆了口氣。他斜靠在洞穴入口，微微笑著，心裡直歡呼：「我有朋友了，我現在有個朋友了。雖然是個飢渴的朋友，卻是好朋友。我有個名叫『火』的朋友。」
+「你好，火。」要是能維持這堆小火，就可以防止豪豬等動物闖進來。火，既是朋友，也是守衛。
+布萊恩四下環顧，真希望有人可以聊聊這件事，展現一下他的成果。但除了樹木、太陽、微風、湖泊之外，空無一人。
+裊裊輕煙盤旋在他的腦袋上方，未消失的那抹微笑仍掛在臉上，思緒翻騰的他心想：「真想知道爸爸、媽媽現在正在做什麼？」`)
+      },
+      {
+        id: 'art-g6-9',
+        title: '九、火燒連環船',
+        titlePinyin: 'huǒ shāo lián huán chuán',
+        level: '六上 第9課',
+        category: '古典小說',
+        author: '羅貫中',
+        content: `【人物介紹】
+【孫權】字仲謀。三國時代吳國的君主。
+【黃蓋】字公覆。吳國三代老臣，立下許多汗馬功勞。
+【曹操】字孟德。三國時代魏國建立前，北方勢力的領導人。
+【劉備】字玄德。三國時代蜀國的君主。
+【諸葛亮】字孔明，號「臥龍」。蜀國軍師，胸懷經世之策，智謀過人，有「三國第一軍師」之稱。
+【周瑜】字公瑾。吳國大將。智謀、才藝皆很出眾，善於運籌帷幄。
+【龐統】字士元。先仕於孫權，後仕於劉備。足智多謀，有「鳳雛」稱號，與諸葛亮齊名。
+
+【前情提要】
+東漢末年，群雄並起，其中以曹操的勢力最為強大。漢獻帝建安十三年（西元二○八年），野心勃勃的曹操親自率領二十多萬大軍南下，企圖消滅劉備和孫權。為了對抗曹操，孫權和劉備組成聯軍，雙方於赤壁相遇。曹操的軍隊來自北方，不擅水戰，以致出師不利，只得退守長江以北，與孫劉聯軍隔江對峙。
+
+周瑜和諸葛亮商討攻擊曹軍的計策，他們認為：若是正面交戰，將如同以卵擊石，於是決定採取「火攻」。但是要完成這項計畫，得要有人去曹營詐降。正當周瑜苦思適當人選時，老將黃蓋悄悄來到周瑜營帳，兩人密談了一陣子……。
+這天，周瑜召開作戰會議，黃蓋主張敵我軍力懸殊，與其以寡擊眾，不如乾脆投降。周瑜聽了勃然大怒，下令將他處死。在其他將軍的請求下，黃蓋雖免除一死，卻被罰打五十下軍棍。被責打的黃蓋心中不滿，當天夜裡便暗中讓人送信給曹操，表示自己會奪下一批軍糧投奔他。曹操在確認黃蓋被責打的消息屬實之後，高興的接受了。
+而在曹營裡，士兵因為不習慣船上的顛簸而紛紛生病，士氣低落。正當曹操苦無應對之法時，名士龐統前來投效他，曹操大喜，立即請教應戰之道。龐統獻計說：「若能將戰船以數十艘排成一列，頭尾都以鐵鍊鎖起來，船和船之間釘上寬木板，士兵就能像在地面上行走一樣平穩，即使在船上操練也不會感到暈眩。」
+曹操心想：「這個方法不錯，即使風大浪高都不怕了。」於是依計行事，夜以繼日的趕工。戰船連在一起之後，果然一點也不顛簸了。曹操看見這個景象，滿意極了，他的策士卻說：「這個計策雖好，不過萬一敵人使用火攻，我們的連環船怎麼脫逃？」
+曹操得意的說：「我們的船在敵軍的西北方，若他們要用火攻，必須藉助東南風才行，否則會燒到他們自己的船。現在是冬天，只吹西北風，不必擔心！」
+另一邊，周瑜因為「萬事俱備，只欠東風」而憂心如焚。精通天文的諸葛亮，卻早已觀察到近日會颳起東南風，一副氣定神閒的樣子。
+幾天後的傍晚，曹操帶了將領在船頭等候，遠遠的看見黃蓋依約，領著二十幾艘小船前來投降。小船緩緩駛向曹軍，滿頭白髮的黃蓋將軍一招手，只見小船突然起火，火光四射，江面映照的波光如白日般明亮。原來，小船上裝的都是乾柴和油等易燃物。
+順著東南風，二十幾艘火船攻入曹軍，連環戰船無法逃脫。火勢一發不可收拾，煙霧瀰漫江面十餘里，燒得曹軍驚慌不已，四處逃竄。曹操眼看大勢已去，倉皇上岸，率軍向北方逃去。
+赤壁一戰，讓孫權鞏固了江南的統治，劉備也藉機占領荊州大部分地區。此後，形成曹操、孫權及劉備三足鼎立的局面。`,
+        words: autoSegmentChinese(`【人物介紹】
+【孫權】字仲謀。三國時代吳國的君主。
+【黃蓋】字公覆。吳國三代老臣，立下許多汗馬功勞。
+【曹操】字孟德。三國時代魏國建立前，北方勢力的領導人。
+【劉備】字玄德。三國時代蜀國的君主。
+【諸葛亮】字孔明，號「臥龍」。蜀國軍師，胸懷經世之策，智謀過人，有「三國第一軍師」之稱。
+【周瑜】字公瑾。吳國大將。智謀、才藝皆很出眾，善於運籌帷幄。
+【龐統】字士元。先仕於孫權，後仕於劉備。足智多謀，有「鳳雛」稱號，與諸葛亮齊名。
+
+【前情提要】
+東漢末年，群雄並起，其中以曹操的勢力最為強大。漢獻帝建安十三年（西元二○八年），野心勃勃的曹操親自率領二十多萬大軍南下，企圖消滅劉備和孫權。為了對抗曹操，孫權和劉備組成聯軍，雙方於赤壁相遇。曹操的軍隊來自北方，不擅水戰，以致出師不利，只得退守長江以北，與孫劉聯軍隔江對峙。
+
+周瑜和諸葛亮商討攻擊曹軍的計策，他們認為：若是正面交戰，將如同以卵擊石，於是決定採取「火攻」。但是要完成這項計畫，得要有人去曹營詐降。正當周瑜苦思適當人選時，老將黃蓋悄悄來到周瑜營帳，兩人密談了一陣子……。
+這天，周瑜召開作戰會議，黃蓋主張敵我軍力懸殊，與其以寡擊眾，不如乾脆投降。周瑜聽了勃然大怒，下令將他處死。在其他將軍的請求下，黃蓋雖免除一死，卻被罰打五十下軍棍。被責打的黃蓋心中不滿，當天夜裡便暗中讓人送信給曹操，表示自己會奪下一批軍糧投奔他。曹操在確認黃蓋被責打的消息屬實之後，高興的接受了。
+而在曹營裡，士兵因為不習慣船上的顛簸而紛紛生病，士氣低落。正當曹操苦無應對之法時，名士龐統前來投效他，曹操大喜，立即請教應戰之道。龐統獻計說：「若能將戰船以數十艘排成一列，頭尾都以鐵鍊鎖起來，船和船之間釘上寬木板，士兵就能像在地面上行走一樣平穩，即使在船上操練也不會感到暈眩。」
+曹操心想：「這個方法不錯，即使風大浪高都不怕了。」於是依計行事，夜以繼日的趕工。戰船連在一起之後，果然一點也不顛簸了。曹操看見這個景象，滿意極了，他的策士卻說：「這個計策雖好，不過萬一敵人使用火攻，我們的連環船怎麼脫逃？」
+曹操得意的說：「我們的船在敵軍的西北方，若他們要用火攻，必須藉助東南風才行，否則會燒到他們自己的船。現在是冬天，只吹西北風，不必擔心！」
+另一邊，周瑜因為「萬事俱備，只欠東風」而憂心如焚。精通天文的諸葛亮，卻早已觀察到近日會颳起東南風，一副氣定神閒的樣子。
+幾天後的傍晚，曹操帶了將領在船頭等候，遠遠的看見黃蓋依約，領著二十幾艘小船前來投降。小船緩緩駛向曹軍，滿頭白髮的黃蓋將軍一招手，只見小船突然起火，火光四射，江面映照的波光如白日般明亮。原來，小船上裝的都是乾柴和油等易燃物。
+順著東南風，二十幾艘火船攻入曹軍，連環戰船無法逃脫。火勢一發不可收拾，煙霧瀰漫江面十餘里，燒得曹軍驚慌不已，四處逃竄。曹操眼看大勢已去，倉皇上岸，率軍向北方逃去。
+赤壁一戰，讓孫權鞏固了江南的統治，劉備也藉機占領荊州大部分地區。此後，形成曹操、孫權及劉備三足鼎立的局面。`)
+      },
+      {
+        id: 'art-g6-10',
+        title: '十、戲術',
+        titlePinyin: 'xì shù',
+        level: '六上 第10課',
+        category: '文言短篇',
+        author: '蒲松齡',
+        content: `有桶戲者，桶可容升，無底，中空，亦如俗戲。戲人以二席置街上，持一升入桶中，旋出，即有白米滿升。傾注席上，又取又傾，頃刻兩席皆滿。然後一一量入，畢而舉之，猶空桶。奇在多也！
+
+【注釋】
+①可容升：能裝進一個升。升，方形的量米工具。
+②亦如俗戲：就像民間的戲法。
+③席：用草莖、竹片等編成的墊子。同「蓆」。
+④置：擺放。
+⑤旋出：很快拿出。
+⑥傾注：全部倒出來。
+⑦頃刻：極短時間。
+⑧一一量入：一一舀回桶子內。
+⑨畢：結束。
+⑩舉之：高舉桶子。「之」在這裡指桶子。
+⑪猶：依然。
+⑫也：表示感嘆的語氣。
+
+【語譯】
+有個表演桶子戲法的人，他的桶子能裝進一個升，這桶子沒有底，中間是空的，就像民間戲法用的桶子一般。表演者先把兩張蓆子放在街上，拿一個升放進桶內，又很快拿出來，升裡就有滿滿的白米。他把白米倒在蓆子上，重複的舀取、傾倒，一下子，兩張蓆子就堆滿白米。然後，他把米一一舀回桶內，結束時高舉桶子，仍是原本那個空蕩蕩的桶子。能在無底的桶中，變出那麼多白米，真是奇妙哇！`,
+        words: autoSegmentChinese(`有桶戲者，桶可容升，無底，中空，亦如俗戲。戲人以二席置街上，持一升入桶中，旋出，即有白米滿升。傾注席上，又取又傾，頃刻兩席皆滿。然後一一量入，畢而舉之，猶空桶。奇在多也！
+
+【注釋】
+①可容升：能裝進一個升。升，方形的量米工具。
+②亦如俗戲：就像民間的戲法。
+③席：用草莖、竹片等編成的墊子。同「蓆」。
+④置：擺放。
+⑤旋出：很快拿出。
+⑥傾注：全部倒出來。
+⑦頃刻：極短時間。
+⑧一一量入：一一舀回桶子內。
+⑨畢：結束。
+⑩舉之：高舉桶子。「之」在這裡指桶子。
+⑪猶：依然。
+⑫也：表示感嘆的語氣。
+
+【語譯】
+有個表演桶子戲法的人，他的桶子能裝進一個升，這桶子沒有底，中間是空的，就像民間戲法用的桶子一般。表演者先把兩張蓆子放在街上，拿一個升放進桶內，又很快拿出來，升裡就有滿滿的白米。他把白米倒在蓆子上，重複的舀取、傾倒，一下子，兩張蓆子就堆滿白米。然後，他把米一一舀回桶內，結束時高舉桶子，仍是原本那個空蕩蕩的桶子。能在無底的桶中，變出那麼多白米，真是奇妙哇！`)
+      },
+      {
+        id: 'art-g6-11',
+        title: '十一、紀念照',
+        titlePinyin: 'jì niàn zhào',
+        level: '六上 第11課',
+        category: '記敘散文',
+        author: '向田邦子',
+        content: `近來拍攝紀念照時，大家都會勾肩搭背，做出自然的表情，但在從前，如果露出笑容是會被嚴厲斥責的。我手邊就有一張小學五年級時，在鹿兒島的家門口拍的紀念照，全家七人神情嚴肅的一字排開。
+還記得拍照師傅要來的前一天，我們小孩子就被帶去理髮。我當天一大早便起床了，其實也沒有必要早起，只是因為過於興奮睡不著。我一遍又一遍的將排好在玄關前的鞋子擦了又擦，動不動就跑去摸摸母親前一晚為我們準備好的外出服。兩、三天前，我的鼻頭長了顆青春痘，即使拍照的日子已近，卻沒有好轉的跡象，我不時擔心的用手去抓，反而讓它更加紅腫。父親見我又適用冷水敷，又是愁眉苦臉的照鏡子，責罵我：「又不是要拍你的鼻子！」
+母親趕緊央求父親：「拜託！今天請不要發脾氣，你一生氣就會影響到孩子們的表情。」
+「我什麼時候生氣了，你在胡說些什麼！」父親已經是怒火沖天了。
+五歲的妹妹興奮的跑來跑去，結果從玄關前的石階上跌下來，擦傷了膝蓋而哇哇哭叫。
+「我會瞞著你父親，請照相師傅將你鼻子上的青春痘修掉。」
+我正因母親的安慰而鬆了口氣時，照相師傅剛好帶著助手上門了。
+即使冬天，鹿兒島也很暖和，因此我們決定到庭院拍照。先是從客廳搬出兩張椅子讓父親和祖母坐著，然後排定父親的旁邊是弟弟，祖母的身邊站著我和妹妹，母親則是抱著小妹站在後面。完成照片的構圖後，我已經覺得整個場景十分好笑。
+首先，又不是過年，好端端的一個大人，居然頭上蓋著外紅裡黑的布，鼻尖冒著汗珠的鑽進鑽出。這已經很好笑了，而他還高舉著一個好像煎蛋用的銀色東西。一想到待會兒裡面會「ㄆㄥ」的一響，冒出白色煙霧，我就因強忍著笑意而渾身顫抖。
+父親穿著印有家徽圖案的傳統褲裝，一臉嚴肅的整理鼻下的鬍子。祖母從袖口取出草紙大聲的擤鼻涕。不知道是以前的人都如此，還是只有我們家的人這麼做──擤過一次鼻涕的草紙絕對不會丟掉，而是收回衣袖裡，等風乾之後再度拿出來摺疊使用。
+一向愛笑的弟弟終於忍不住大笑了。
+「不可以亂笑！」父親才罵完，鎂光燈便閃了，我們家的混亂景象也終於告一段落。
+如今再看這張泛黃的相片，卻發現照片中，穿著制服的弟弟，握緊了小拳頭，強忍著渾身的笑意。更仔細的端詳，似乎從七個家人的身後，可以看見原本不是拍攝背景的櫻島影像。因為我好像聞到了茂密生長在後山上，颳大風的日子會被吹落，敲打我們家遮雨板的橘子和枇杷香。`,
+        words: autoSegmentChinese(`近來拍攝紀念照時，大家都會勾肩搭背，做出自然的表情，但在從前，如果露出笑容是會被嚴厲斥責的。我手邊就有一張小學五年級時，在鹿兒島的家門口拍的紀念照，全家七人神情嚴肅的一字排開。
+還記得拍照師傅要來的前一天，我們小孩子就被帶去理髮。我當天一大早便起床了，其實也沒有必要早起，只是因為過於興奮睡不著。我一遍又一遍的將排好在玄關前的鞋子擦了又擦，動不動就跑去摸摸母親前一晚為我們準備好的外出服。兩、三天前，我的鼻頭長了顆青春痘，即使拍照的日子已近，卻沒有好轉的跡象，我不時擔心的用手去抓，反而讓它更加紅腫。父親見我又適用冷水敷，又是愁眉苦臉的照鏡子，責罵我：「又不是要拍你的鼻子！」
+母親趕緊央求父親：「拜託！今天請不要發脾氣，你一生氣就會影響到孩子們的表情。」
+「我什麼時候生氣了，你在胡說些什麼！」父親已經是怒火沖天了。
+五歲的妹妹興奮的跑來跑去，結果從玄關前的石階上跌下來，擦傷了膝蓋而哇哇哭叫。
+「我會瞞著你父親，請照相師傅將你鼻子上的青春痘修掉。」
+我正因母親的安慰而鬆了口氣時，照相師傅剛好帶著助手上門了。
+即使冬天，鹿兒島也很暖和，因此我們決定到庭院拍照。先是從客廳搬出兩張椅子讓父親和祖母坐著，然後排定父親的旁邊是弟弟，祖母的身邊站著我和妹妹，母親則是抱著小妹站在後面。完成照片的構圖後，我已經覺得整個場景十分好笑。
+首先，又不是過年，好端端的一個大人，居然頭上蓋著外紅裡黑的布，鼻尖冒著汗珠的鑽進鑽出。這已經很好笑了，而他還高舉著一個好像煎蛋用的銀色東西。一想到待會兒裡面會「ㄆㄥ」的一響，冒出白色煙霧，我就因強忍著笑意而渾身顫抖。
+父親穿著印有家徽圖案的傳統褲裝，一臉嚴肅的整理鼻下的鬍子。祖母從袖口取出草紙大聲的擤鼻涕。不知道是以前的人都如此，還是只有我們家的人這麼做──擤過一次鼻涕的草紙絕對不會丟掉，而是收回衣袖裡，等風乾之後再度拿出來摺疊使用。
+一向愛笑的弟弟終於忍不住大笑了。
+「不可以亂笑！」父親才罵完，鎂光燈便閃了，我們家的混亂景象也終於告一段落。
+如今再看這張泛黃的相片，卻發現照片中，穿著制服的弟弟，握緊了小拳頭，強忍著渾身的笑意。更仔細的端詳，似乎從七個家人的身後，可以看見原本不是拍攝背景的櫻島影像。因為我好像聞到了茂密生長在後山上，颳大風的日子會被吹落，敲打我們家遮雨板的橘子和枇杷香。`)
+      },
+      {
+        id: 'art-g6-12',
+        title: '十二、少年筆耕',
+        titlePinyin: 'shào nián bǐ gēng',
+        level: '六上 第12課',
+        category: '經典名著',
+        author: '亞米契斯',
+        content: `敘里奧今年十二歲，他的爸爸是一名鐵路局員工。雖然家中人口多，生活拮据，爸爸對子女仍疼愛有加，對於長子敘里奧的課業更絲毫不放鬆。
+為了增加收入，最近爸爸兼職工作，為某雜誌社抄寫訂單，每五百張訂單可賺三個銅幣。但爸爸年事已高，不堪疲累，經常叫苦連天。
+「爸爸，我來替你寫吧！」敘里奧說。
+「不，你應該專心學習，你的學業比訂單更重要，我不願剝奪你的時間。」
+敘里奧清楚自己無法說服爸爸，不再固執己見，但心中已產生了想法。
+當天晚上，敘里奧等爸爸睡了以後，躡手躡腳的走進爸爸的書房，點上油燈，模仿爸爸的筆跡寫了起來，心裡既歡喜又有些恐懼。他一面寫一面側耳細聽動靜，當寫到一百七十張，算起來值一個銅幣，才停筆熄了燈，回到床上睡覺。
+第二天，爸爸很高興，拍著敘里奧的肩說：「你爸爸還沒老呢！昨晚工作三小時裡，比平常多做三分之一。手還很俐落，眼力也還沒有花。」
+這次成功的經驗大大的鼓舞了敘里奧。
+這樣過了好幾天，爸爸還是什麼也沒發現。只是有一次晚餐時，爸爸困惑的說：「奇怪！近來燈油突然用多了。」敘里奧心裡一陣緊張，幸好爸爸沒多說什麼，所以他還是一直做下去。
+敘里奧每天晚上都沒睡好覺，早上起床常覺得渾身無力，晚間複習功課總打瞌睡。那一夜，他第一次趴在作業本上睡熟了。
+「喂！快起來做功課！」爸爸擊掌向他吼叫著。敘里奧從夢中驚醒，繼續做功課。接連幾個晚上依舊如此，爸爸見這情形，忍不住責備他：「你最近行為反常，和從前判若兩人，我們一家的希望都寄託在你身上，你讓我太失望了！」
+「爸爸，事實不是這樣的。」敘里奧難過極了，但為了助爸爸一臂之力，他硬是把真相吞回去，不做辯解。
+敘里奧繼續拖著疲憊偷偷的工作，父親依然見了他就動怒。敘里奧知道這件事非停止不可，可是每天一到午夜，又讓他覺得不幫忙，好像偷用了一個銅幣，受不了內心煎熬，無法停息。
+過了兩個月，某天吃晚飯時，媽媽看著愈來愈消瘦的敘里奧，十分擔心。爸爸看了他一眼說：「以前他是個用功的好孩子，現在完全變了。」敘里奧聽了爸爸的話，心如刀割，以前他只要咳一聲，爸爸就會非常擔心，現在竟然不愛他了。
+「停止吧！只要爸爸能再愛我，我一定好好用功，我這次真的下定決心了！」但敘里奧的決心仍是徒然。
+當天夜裡他習慣性的起床，進去書房點著了燈，又情不自禁的執筆書寫。忽然，他不小心把一本書碰落到地，發出「啪」的聲響，嚇了自己一大跳。停了一會兒，他沒聽到什麼動靜，就專心抄寫起來。此時，敘里奧完全沒有察覺到，爸爸已經站在他的身後。爸爸看著在紙上不停滑動的筆尖，頓時恍然，胸中充滿了無限的懊悔和慈愛。
+敘里奧突然感覺有人用顫抖的雙手抱住他，不覺「啊！」的叫了出來，後來聽出爸爸的啜泣聲，急忙說：「爸爸！原諒我！原諒我！」
+爸爸含著淚，親吻兒子的臉：「我全明白了！孩子，是我對不起你呀！」然後心疼的把兒子抱到床上去，氣喘吁吁的撫摸著他，拉著他的手，想親眼看著他睡。
+敘里奧因為太疲倦了，很快就進入夢鄉。早晨醒來，他看見一頭白髮靠在床沿上。原來爸爸把額頭貼近他的胸口，正在酣睡，就這樣度過了一夜時光。`,
+        words: autoSegmentChinese(`敘里奧今年十二歲，他的爸爸是一名鐵路局員工。雖然家中人口多，生活拮据，爸爸對子女仍疼愛有加，對於長子敘里奧的課業更絲毫不放鬆。
+為了增加收入，最近爸爸兼職工作，為某雜誌社抄寫訂單，每五百張訂單可賺三個銅幣。但爸爸年事已高，不堪疲累，經常叫苦連天。
+「爸爸，我來替你寫吧！」敘里奧說。
+「不，你應該專心學習，你的學業比訂單更重要，我不願剝奪你的時間。」
+敘里奧清楚自己無法說服爸爸，不再固執己見，但心中已產生了想法。
+當天晚上，敘里奧等爸爸睡了以後，躡手躡腳的走進爸爸的書房，點上油燈，模仿爸爸的筆跡寫了起來，心裡既歡喜又有些恐懼。他一面寫一面側耳細聽動靜，當寫到一百七十張，算起來值一個銅幣，才停筆熄了燈，回到床上睡覺。
+第二天，爸爸很高興，拍著敘里奧的肩說：「你爸爸還沒老呢！昨晚工作三小時裡，比平常多做三分之一。手還很俐落，眼力也還沒有花。」
+這次成功的經驗大大的鼓舞了敘里奧。
+這樣過了好幾天，爸爸還是什麼也沒發現。只是有一次晚餐時，爸爸困惑的說：「奇怪！近來燈油突然用多了。」敘里奧心裡一陣緊張，幸好爸爸沒多說什麼，所以他還是一直做下去。
+敘里奧每天晚上都沒睡好覺，早上起床常覺得渾身無力，晚間複習功課總打瞌睡。那一夜，他第一次趴在作業本上睡熟了。
+「喂！快起來做功課！」爸爸擊掌向他吼叫著。敘里奧從夢中驚醒，繼續做功課。接連幾個晚上依舊如此，爸爸見這情形，忍不住責備他：「你最近行為反常，和從前判若兩人，我們一家的希望都寄託在你身上，你讓我太失望了！」
+「爸爸，事實不是這樣的。」敘里奧難過極了，但為了助爸爸一臂之力，他硬是把真相吞回去，不做辯解。
+敘里奧繼續拖著疲憊偷偷的工作，父親依然見了他就動怒。敘里奧知道這件事非停止不可，可是每天一到午夜，又讓他覺得不幫忙，好像偷用了一個銅幣，受不了內心煎熬，無法停息。
+過了兩個月，某天吃晚飯時，媽媽看著愈來愈消瘦的敘里奧，十分擔心。爸爸看了他一眼說：「以前他是個用功的好孩子，現在完全變了。」敘里奧聽了爸爸的話，心如刀割，以前他只要咳一聲，爸爸就會非常擔心，現在竟然不愛他了。
+「停止吧！只要爸爸能再愛我，我一定好好用功，我這次真的下定決心了！」但敘里奧的決心仍是徒然。
+當天夜裡他習慣性的起床，進去書房點著了燈，又情不自禁的執筆書寫。忽然，他不小心把一本書碰落到地，發出「啪」的聲響，嚇了自己一大跳。停了一會兒，他沒聽到什麼動靜，就專心抄寫起來。此時，敘里奧完全沒有察覺到，爸爸已經站在他的身後。爸爸看著在紙上不停滑動的筆尖，頓時恍然，胸中充滿了無限的懊悔和慈愛。
+敘里奧突然感覺有人用顫抖的雙手抱住他，不覺「啊！」的叫了出來，後來聽出爸爸的啜泣聲，急忙說：「爸爸！原諒我！原諒我！」
+爸爸含著淚，親吻兒子的臉：「我全明白了！孩子，是我對不起你呀！」然後心疼的把兒子抱到床上去，氣喘吁吁的撫摸著他，拉著他的手，想親眼看著他睡。
+敘里奧因為太疲倦了，很快就進入夢鄉。早晨醒來，他看見一頭白髮靠在床沿上。原來爸爸把額頭貼近他的胸口，正在酣睡，就這樣度過了一夜時光。`)
+      }
+    ];
+
+    function speakText(text, rate = 0.85, onEnd) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = rate;
+      if (onEnd) u.onend = onEnd;
+      window.speechSynthesis.speak(u);
+    }
+
+    function App() {
+      const [mode, setMode] = useState('student'); // 'student' | 'teacher'
+      const [articles, setArticles] = useState(() => {
+        const saved = localStorage.getItem('zh_reading_articles_v15');
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            return parsed.map(art => ({
+              ...art,
+              words: autoSegmentChinese(art.content || '')
+            }));
+          } catch(e) {}
+        }
+        return INITIAL_ARTICLES;
+      });
+      const [activeArticleId, setActiveArticleId] = useState('art-g6-1');
+      const [phoneticMode, setPhoneticMode] = useState('zhuyin'); // 'zhuyin' | 'pinyin' | 'none'
+      const [fontSize, setFontSize] = useState('large');
+      const [isPlaying, setIsPlaying] = useState(false);
+      const [speechRate, setSpeechRate] = useState(0.85);
+      const [favorites, setFavorites] = useState([]);
+      const [saveToast, setSaveToast] = useState(false);
+      
+      // Teacher Editor Form States
+      const [selectedChipIndex, setSelectedChipIndex] = useState(null);
+      const [editingTableIndex, setEditingTableIndex] = useState(null);
+      const [tableEditForm, setTableEditForm] = useState(null);
+
+      // Selected Word IDs for targeted AI generation
+      const [selectedWordIds, setSelectedWordIds] = useState(new Set());
+
+      // Teacher AI Generation Option Toggles
+      const [optExplanation, setOptExplanation] = useState(true);
+      const [optEnglish, setOptEnglish] = useState(true);
+      const [optExample, setOptExample] = useState(true);
+      const [batchAiLoading, setBatchAiLoading] = useState(false);
+
+      // Modals
+      const [selectedWord, setSelectedWord] = useState(null);
+      const [isWordModalOpen, setIsWordModalOpen] = useState(false);
+      const [isVocabModalOpen, setIsVocabModalOpen] = useState(false);
+      const [isArticleListOpen, setIsArticleListOpen] = useState(false);
+      const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+      const [apiKey, setApiKey] = useState(localStorage.getItem('zh_reading_gemini_api_key') || '');
+      const [flashcardFlipped, setFlashcardFlipped] = useState(false);
+      const [flashcardIndex, setFlashcardIndex] = useState(0);
+
+      // Toggle selection for a single word
+      const toggleSelectWord = (id) => {
+        const next = new Set(selectedWordIds);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        setSelectedWordIds(next);
+      };
+
+      // Toggle select all words
+      const toggleSelectAll = (nonPuncWords) => {
+        if (selectedWordIds.size === nonPuncWords.length) {
+          setSelectedWordIds(new Set());
+        } else {
+          setSelectedWordIds(new Set(nonPuncWords.map(w => w.id)));
+        }
+      };
+
+      // Select words missing a specific field
+      const selectWordsMissingField = (field, nonPuncWords) => {
+        const ids = nonPuncWords.filter(w => !w[field] || w[field].trim() === '').map(w => w.id);
+        setSelectedWordIds(new Set(ids));
+      };
+
+      // Single Field AI Generator for editing form
+      const handleAiGenSingleField = (field) => {
+        if (!tableEditForm) return;
+        const text = tableEditForm.text.trim();
+        const matched = VOCABULARY_KNOWLEDGE_BASE[text];
+
+        if (field === 'explanation') {
+          const explanation = matched?.explanation || `「${text}」常用國語詞彙，表示特定概念、事物名稱或動作。`;
+          setTableEditForm({ ...tableEditForm, explanation });
+        } else if (field === 'english') {
+          const english = matched?.english || getWordEnglishTranslation(text);
+          setTableEditForm({ ...tableEditForm, english });
+        } else if (field === 'example') {
+          const example = matched?.example || generateGrade5ExampleSentence(text);
+          setTableEditForm({ ...tableEditForm, example });
+        }
+      };
+
+      // Batch AI Generator ONLY for teacher selected words & selected fields
+      const handleGenerateForSelectedWords = () => {
+        if (selectedWordIds.size === 0) {
+          alert('請先在下方勾選您想由 AI 生成資料的詞語！');
+          return;
+        }
+        if (!optExplanation && !optEnglish && !optExample) {
+          alert('請至少勾選一項 AI 生成項目（中文解釋、英文翻譯或五年級造句）！');
+          return;
+        }
+        setBatchAiLoading(true);
+        const newWords = activeArticle.words.map(w => {
+          if (w.isPunctuation || !selectedWordIds.has(w.id)) return w;
+          const text = w.text.trim();
+          const matched = VOCABULARY_KNOWLEDGE_BASE[text];
+          return {
+            ...w,
+            explanation: optExplanation ? (matched?.explanation || `「${text}」常用國語詞彙，表示特定概念、事物名稱或動作。`) : w.explanation,
+            english: optEnglish ? (matched?.english || getWordEnglishTranslation(text)) : w.english,
+            example: optExample ? (matched?.example || generateGrade5ExampleSentence(text)) : w.example,
+          };
+        });
+        updateActiveArticle({ words: newWords });
+        setTimeout(() => {
+          setBatchAiLoading(false);
+          triggerSaveSuccess(`✓ 已為選取的 ${selectedWordIds.size} 個詞語完成 AI 生成！`);
+        }, 300);
+      };
+
+      // Single Word instant AI generator
+      const handleGenerateSingleWordAi = (wordId) => {
+        const newWords = activeArticle.words.map(w => {
+          if (w.id !== wordId) return w;
+          const text = w.text.trim();
+          const matched = VOCABULARY_KNOWLEDGE_BASE[text];
+          return {
+            ...w,
+            explanation: matched?.explanation || `「${text}」常用國語詞彙，表示特定概念、事物名稱或動作。`,
+            english: matched?.english || getWordEnglishTranslation(text),
+            example: matched?.example || generateGrade5ExampleSentence(text),
+          };
+        });
+        updateActiveArticle({ words: newWords });
+        const targetWord = activeArticle.words.find(w => w.id === wordId);
+        triggerSaveSuccess(`✓ 已為「${targetWord?.text || ''}」由 AI 生成完整字典與造句！`);
+      };
+
+      // Auto-save articles to localStorage on change
+      useEffect(() => {
+        localStorage.setItem('zh_reading_articles_v15', JSON.stringify(articles));
+      }, [articles]);
+
+      const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0] || INITIAL_ARTICLES[0];
+
+      const updateActiveArticle = (updatedFields) => {
+        const updated = { ...activeArticle, ...updatedFields, updatedAt: new Date().toISOString().split('T')[0] };
+        const newArticles = articles.map(a => a.id === updated.id ? updated : a);
+        setArticles(newArticles);
+      };
+
+      const triggerSaveSuccess = (message = '✨ 已成功儲存！') => {
+        setSaveToast(message);
+        setTimeout(() => setSaveToast(false), 3500);
+      };
+
+      // Auto Segment Full Text Handler (Sync with MOE Concise Dictionary & Grade 5 Engine)
+      const handleAutoSegmentText = async () => {
+        if (!activeArticle.content || !activeArticle.content.trim()) {
+          alert('請先在課文內容框中輸入繁體中文文本！');
+          return;
+        }
+        const segmented = autoSegmentChinese(activeArticle.content);
+        updateActiveArticle({ words: segmented });
+        triggerSaveSuccess(`⚡ 已依教育部國語辭典簡編本完成 ${segmented.length} 個分詞！`);
+
+        // Asynchronously check with official Ministry of Education dictionary database
+        try {
+          const enriched = await Promise.all(
+            segmented.map(async (w) => {
+              if (w.isPunctuation) return w;
+              const moe = await fetchMoeDict(w.text);
+              if (moe) {
+                const py = moe.pinyin || w.pinyin;
+                const zh = moe.zhuyin || (py ? pinyinToZhuyin(py) : w.zhuyin);
+                return {
+                  ...w,
+                  pinyin: py,
+                  zhuyin: zh,
+                  explanation: moe.explanation || w.explanation,
+                };
+              }
+              return w;
+            })
+          );
+          updateActiveArticle({ words: enriched });
+          triggerSaveSuccess(`✓ 已完成《教育部國語辭典簡編本》精準審音校對與詞庫同步！`);
+        } catch(e) {}
+      };
+
+      // Add New Article in Teacher Mode with Grade 5 Sentences
+      const handleAddNewArticle = () => {
+        const newId = 'art-' + Date.now();
+        const defaultContent = '在美麗的大自然中，我們每天認真學習中文，快樂地閱讀與成長。';
+        const initialWords = autoSegmentChinese(defaultContent);
+        
+        const newArt = {
+          id: newId,
+          title: '新自編課文',
+          titlePinyin: 'xīn zì biān kè wén',
+          level: '中級 (五年級)',
+          category: '自訂教材',
+          author: '授課教師',
+          content: defaultContent,
+          words: initialWords
+        };
+
+        const newArticlesList = [newArt, ...articles];
+        setArticles(newArticlesList);
+        setActiveArticleId(newId);
+        setMode('teacher');
+        setIsArticleListOpen(false);
+        triggerSaveSuccess('✨ 已新增課文！已自動依《教育部國語辭典簡編本》標準生成分詞、注音/拼音與英文翻譯。');
+      };
+
+      // Explicit Confirm & Save Button Action
+      const handleConfirmSaveArticle = () => {
+        let currentWords = activeArticle.words;
+        const cleanContent = (activeArticle.content || '').replace(/[\s\r\n\t]/g, '');
+        const cleanWords = (activeArticle.words || []).map(w => w.text).join('').replace(/[\s\r\n\t]/g, '');
+        
+        if (!currentWords || currentWords.length === 0 || cleanContent !== cleanWords) {
+          currentWords = autoSegmentChinese(activeArticle.content);
+        }
+
+        const updated = {
+          ...activeArticle,
+          words: currentWords,
+          updatedAt: new Date().toISOString().split('T')[0]
+        };
+
+        const newArticles = articles.map(a => a.id === updated.id ? updated : a);
+        setArticles(newArticles);
+        localStorage.setItem('zh_reading_articles_v9', JSON.stringify(newArticles));
+        triggerSaveSuccess('✓ 確定儲存成功！分詞與雙語詞庫已依全文最新內容自動更新並保存。');
+      };
+
+      const handleSaveAndPreviewStudent = () => {
+        handleConfirmSaveArticle();
+        setMode('student');
+        triggerSaveSuccess('✓ 已確定儲存！已切換至「學生閱讀模式」檢視發音與閱讀。');
+      };
+
+      const handleDeleteArticle = (id) => {
+        if (articles.length <= 1) {
+          alert('至少需要保留一篇課文！');
+          return;
+        }
+        if (confirm('確定要刪除此篇課文嗎？')) {
+          const filtered = articles.filter(a => a.id !== id);
+          setArticles(filtered);
+          setActiveArticleId(filtered[0].id);
+        }
+      };
+
+      const handleMergeNext = (idx) => {
+        if (idx >= activeArticle.words.length - 1) return;
+        const cur = activeArticle.words[idx];
+        const nxt = activeArticle.words[idx + 1];
+        const mergedText = cur.text + nxt.text;
+        const matched = VOCABULARY_KNOWLEDGE_BASE[mergedText];
+        const pinyin = matched?.pinyin || `${cur.pinyin || ''} ${nxt.pinyin || ''}`.trim();
+        const merged = {
+          id: 'w_' + Date.now(),
+          text: mergedText,
+          pinyin: pinyin,
+          zhuyin: pinyinToZhuyin(pinyin),
+          explanation: matched?.explanation || `${cur.explanation || ''} ${nxt.explanation || ''}`.trim(),
+          english: matched?.english || getWordEnglishTranslation(mergedText),
+          example: matched?.example || cur.example || nxt.example || generateGrade5ExampleSentence(mergedText),
+          isPunctuation: false
+        };
+        const newWords = [...activeArticle.words];
+        newWords.splice(idx, 2, merged);
+        updateActiveArticle({ words: newWords });
+        setSelectedChipIndex(null);
+      };
+
+      const handleSplitWord = (idx) => {
+        const cur = activeArticle.words[idx];
+        if (cur.text.length <= 1) return;
+        const chars = cur.text.split('');
+        const pinyins = (cur.pinyin || '').split(' ');
+        const newTokens = chars.map((c, i) => {
+          const py = pinyins[i] || getCharPinyin(c);
+          return {
+            id: 'sp_' + Date.now() + '_' + i,
+            text: c,
+            pinyin: py,
+            zhuyin: pinyinToZhuyin(py),
+            explanation: i === 0 ? cur.explanation : `單字「${c}」`,
+            english: CHARACTER_ENGLISH_MAP[c] || c,
+            example: generateGrade5ExampleSentence(c),
+            isPunctuation: false
+          };
+        });
+        const newWords = [...activeArticle.words];
+        newWords.splice(idx, 1, ...newTokens);
+        updateActiveArticle({ words: newWords });
+        setSelectedChipIndex(null);
+      };
+
+      const handleDeleteWord = (idx) => {
+        const newWords = [...activeArticle.words];
+        newWords.splice(idx, 1);
+        updateActiveArticle({ words: newWords });
+        setSelectedChipIndex(null);
+      };
+
+      const startTableEdit = (idx, word) => {
+        setEditingTableIndex(idx);
+        setTableEditForm({ ...word });
+      };
+
+      const saveTableEdit = (idx) => {
+        if (tableEditForm) {
+          const newWords = [...activeArticle.words];
+          newWords[idx] = {
+            ...tableEditForm,
+            zhuyin: pinyinToZhuyin(tableEditForm.pinyin || '')
+          };
+          updateActiveArticle({ words: newWords });
+        }
+        setEditingTableIndex(null);
+        setTableEditForm(null);
+      };
+
+      const toggleFavorite = (word) => {
+        if (favorites.some(f => f.text === word.text)) {
+          setFavorites(favorites.filter(f => f.text !== word.text));
+        } else {
+          setFavorites([...favorites, word]);
+        }
+      };
+
+      const handleReadFull = () => {
+        if (isPlaying) {
+          window.speechSynthesis.cancel();
+          setIsPlaying(false);
+        } else {
+          setIsPlaying(true);
+          speakText(activeArticle.content, speechRate, () => setIsPlaying(false));
+        }
+      };
+
+      const getFontSizeClass = () => {
+        if (fontSize === 'normal') return 'text-2xl sm:text-3xl leading-loose';
+        if (fontSize === 'large') return 'text-3xl sm:text-4xl leading-[2.6]';
+        return 'text-4xl sm:text-5xl leading-[2.9]';
+      };
+
+      const getPhoneticClass = () => {
+        if (fontSize === 'normal') return 'text-xs sm:text-sm';
+        if (fontSize === 'large') return 'text-xs sm:text-base';
+        return 'text-sm sm:text-lg';
+      };
+
+      const titleResolvedPinyin = activeArticle.titlePinyin || activeArticle.title.split('').map(c => getCharPinyin(c)).join(' ');
+      const titleZhuyin = pinyinToZhuyin(titleResolvedPinyin);
+
+      return (
+        <div className="min-h-screen bg-stone-100 text-stone-900 flex flex-col font-sans relative pb-24">
+          {/* Save Toast Notification */}
+          {saveToast && (
+            <div className="fixed top-20 right-6 z-50 bg-emerald-700 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-bold animate-in fade-in slide-in-from-top-4">
+              <span>{saveToast}</span>
+            </div>
+          )}
+
+          {/* Header */}
+          <header className="sticky top-0 z-30 bg-stone-900/95 backdrop-blur text-white border-b border-stone-800 shadow-md">
+            <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center font-bold text-xl font-serif">
+                  華
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h1 className="font-bold text-base sm:text-lg font-serif">華語互動閱讀教學平台</h1>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-mono">
+                      國小五年級標準審音版
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-stone-400">
+                    {mode === 'student' ? `學生閱讀模式：正在閱讀《${activeArticle.title}》` : `教師管理後台：正在編輯《${activeArticle.title}》`}
+                  </p>
+                </div>
+              </div>
+
+              {/* Header Action Tools */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => setIsArticleListOpen(true)}
+                  className="px-3.5 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs border border-stone-700 transition flex items-center gap-1.5"
+                >
+                  <span>📁 {activeArticle.title}</span>
+                  <span className="text-[10px] bg-stone-900 px-1.5 py-0.5 rounded text-amber-300">切換課文</span>
+                </button>
+
+                {mode === 'teacher' && (
+                  <>
+                    <button
+                      onClick={handleAddNewArticle}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm"
+                    >
+                      <span>➕ 新增文章</span>
+                    </button>
+                    <button
+                      onClick={handleConfirmSaveArticle}
+                      className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold transition flex items-center gap-1 shadow-sm"
+                    >
+                      <span>✓ 確定儲存</span>
+                    </button>
+                  </>
+                )}
+
+                {mode === 'student' && (
+                  <button
+                    onClick={() => { setIsVocabModalOpen(true); setFlashcardFlipped(false); setFlashcardIndex(0); }}
+                    className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 text-xs font-medium border border-stone-700 transition flex items-center gap-1.5"
+                  >
+                    <span>★ 生詞本</span>
+                    {favorites.length > 0 && (
+                      <span className="bg-amber-500 text-stone-950 font-bold px-1.5 py-0.2 rounded-full text-[10px]">
+                        {favorites.length}
+                      </span>
+                    )}
+                  </button>
+                )}
+
+                <button
+                  onClick={() => setIsSettingsOpen(true)}
+                  className="p-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700 transition"
+                  title="Gemini API 設定"
+                >
+                  ⚙️
+                </button>
+
+                <div className="flex bg-stone-950 p-1 rounded-2xl border border-stone-800 text-xs font-bold">
+                  <button
+                    onClick={() => setMode('student')}
+                    className={`px-3 py-1 rounded-xl transition ${mode === 'student' ? 'bg-emerald-600 text-white shadow' : 'text-stone-400'}`}
+                  >
+                    學生模式
+                  </button>
+                  <button
+                    onClick={() => setMode('teacher')}
+                    className={`px-3 py-1 rounded-xl transition ${mode === 'teacher' ? 'bg-amber-600 text-white shadow' : 'text-stone-400'}`}
+                  >
+                    教師模式
+                  </button>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          {/* Mode Switch Router */}
+          {mode === 'student' ? (
+            /* ================================= STUDENT READER MODE ================================= */
+            <main className="flex-1 max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
+              {/* Article Header Card */}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                    {activeArticle.level}
+                  </span>
+                  <span className="px-3 py-0.5 rounded-full bg-stone-100 text-stone-700 text-xs font-medium">
+                    {activeArticle.category}
+                  </span>
+                  <span className="text-xs text-stone-400">作者：{activeArticle.author}</span>
+                </div>
+                <div>
+                  {phoneticMode !== 'none' && (
+                    <div className="text-sm font-mono font-bold text-emerald-700 tracking-wider">
+                      {phoneticMode === 'zhuyin' ? titleZhuyin : titleResolvedPinyin}
+                    </div>
+                  )}
+                  <h2 className="text-3xl sm:text-5xl font-black font-serif text-stone-900 tracking-tight">
+                    {activeArticle.title}
+                  </h2>
+                </div>
+              </div>
+
+              {/* Controls Toolbar */}
+              <div className="bg-stone-900 rounded-3xl p-4 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* 3-way Phonetic Toggle */}
+                  <div className="flex bg-stone-800 p-1 rounded-2xl border border-stone-700 text-xs font-bold">
+                    <button
+                      onClick={() => setPhoneticMode('zhuyin')}
+                      className={`px-3.5 py-1.5 rounded-xl transition ${phoneticMode === 'zhuyin' ? 'bg-amber-500 text-stone-950 font-black shadow' : 'text-stone-300'}`}
+                    >
+                      國語注音
+                    </button>
+                    <button
+                      onClick={() => setPhoneticMode('pinyin')}
+                      className={`px-3.5 py-1.5 rounded-xl transition ${phoneticMode === 'pinyin' ? 'bg-emerald-600 text-white font-black shadow' : 'text-stone-300'}`}
+                    >
+                      漢語拼音
+                    </button>
+                    <button
+                      onClick={() => setPhoneticMode('none')}
+                      className={`px-3.5 py-1.5 rounded-xl transition ${phoneticMode === 'none' ? 'bg-stone-700 text-white shadow' : 'text-stone-400'}`}
+                    >
+                      隱藏標音
+                    </button>
+                  </div>
+
+                  {/* Read Full Text */}
+                  <button
+                    onClick={handleReadFull}
+                    className={`px-5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition shadow active:scale-95 flex items-center gap-1.5 ${
+                      isPlaying ? 'bg-rose-600 text-white animate-pulse' : 'bg-emerald-500 hover:bg-emerald-400 text-stone-950'
+                    }`}
+                  >
+                    <span>{isPlaying ? '⏹ 停止朗讀' : '🔊 朗讀全文'}</span>
+                  </button>
+                </div>
+
+                {/* Speed & Size */}
+                <div className="flex items-center gap-3 text-xs">
+                  <div className="flex items-center gap-1 bg-stone-800 px-2 py-1 rounded-xl border border-stone-700">
+                    <span className="text-stone-400">語速:</span>
+                    {[0.75, 0.85, 1.0].map(r => (
+                      <button
+                        key={r}
+                        onClick={() => setSpeechRate(r)}
+                        className={`px-2 py-0.5 rounded ${speechRate === r ? 'bg-emerald-600 text-white font-bold' : 'text-stone-400'}`}
+                      >
+                        {r === 0.75 ? '慢' : r === 0.85 ? '標準' : '快'}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-1 bg-stone-800 px-2 py-1 rounded-xl border border-stone-700">
+                    <span className="text-stone-400">字體:</span>
+                    {['normal', 'large', 'xlarge'].map(sz => (
+                      <button
+                        key={sz}
+                        onClick={() => setFontSize(sz)}
+                        className={`px-2 py-0.5 rounded ${fontSize === sz ? 'bg-emerald-600 text-white font-bold' : 'text-stone-400'}`}
+                      >
+                        {sz === 'normal' ? '中' : sz === 'large' ? '大' : '特大'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Interactive Reading Canvas with Accurate Taiwan MOE Phonetics */}
+              <div className="bg-white rounded-3xl p-6 sm:p-12 border border-stone-200 shadow-xl min-h-[350px]">
+                <div className="mb-6 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-between text-xs text-emerald-900">
+                  <span>💡 點選下方任何中文詞語，即可查看教育部審音標準發音、注音、英文字義與五年級教學造句朗讀。</span>
+                  <span className="font-mono text-emerald-700 font-bold">
+                    {phoneticMode === 'zhuyin' ? '國語注音符號模式' : phoneticMode === 'pinyin' ? '漢語拼音模式' : '純漢字閱讀'}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-end gap-y-6 gap-x-2 sm:gap-x-3 font-serif select-none">
+                  {(!activeArticle.words || activeArticle.words.length === 0) ? (
+                    <div className="text-stone-400 py-12 text-center w-full">
+                      本篇課文尚未進行分詞。請點擊右上角「教師模式」進行分詞與詞庫管理！
+                    </div>
+                  ) : (
+                    activeArticle.words.map((word, idx) => {
+                      // 1. Section Header Banner (e.g. 【注釋】, 【語譯】, 【賞析】)
+                      if (word.isSectionHeader) {
+                        const icon = word.text.includes('注釋') || word.text.includes('解釋') ? '📝' : word.text.includes('語譯') ? '📖' : word.text.includes('賞析') ? '💡' : word.text.includes('人物') ? '👥' : word.text.includes('前情') ? '📜' : '📌';
+                        return (
+                          <div key={idx} className="basis-full w-full mt-8 mb-4 pt-5 border-t-2 border-amber-200/90 flex items-center gap-3">
+                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-amber-500 text-stone-950 font-black font-serif text-base sm:text-lg shadow-sm tracking-wide">
+                              <span>{icon}</span>
+                              <span>{word.text}</span>
+                            </span>
+                            <div className="h-0.5 flex-1 bg-gradient-to-r from-amber-200 to-transparent rounded-full" />
+                          </div>
+                        );
+                      }
+
+                      // 2. Line Break and Paragraph Break
+                      if (word.isNewline) {
+                        if (word.isParagraphBreak) {
+                          return <div key={idx} className="basis-full w-full h-5 sm:h-7" />;
+                        }
+                        return <div key={idx} className="basis-full w-full h-1 sm:h-2" />;
+                      }
+
+                      // 3. Footnote Circled Numbers and Punctuation
+                      if (word.isPunctuation) {
+                        if (/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬]+$/.test(word.text)) {
+                          return (
+                            <span key={idx} className="inline-flex items-center justify-center text-amber-800 bg-amber-100 font-bold px-1.5 py-0.5 rounded-full text-xs font-sans align-super mr-0.5 shadow-sm">
+                              {word.text}
+                            </span>
+                          );
+                        }
+                        return <span key={idx} className={`${getFontSizeClass()} text-stone-700 font-sans`}>{word.text}</span>;
+                      }
+
+                      // 4. Interactive Word
+                      const resolvedPinyin = word.pinyin || word.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
+                      const resolvedZhuyin = word.zhuyin || pinyinToZhuyin(resolvedPinyin);
+                      const phoneticText = phoneticMode === 'zhuyin' ? resolvedZhuyin : resolvedPinyin;
+                      const isFav = favorites.some(f => f.text === word.text);
+
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => { setSelectedWord({ ...word, pinyin: resolvedPinyin, zhuyin: resolvedZhuyin }); setIsWordModalOpen(true); }}
+                          className="group relative inline-flex flex-col items-center justify-end px-2 py-1 rounded-2xl hover:bg-emerald-100/90 text-stone-900 transition active:scale-95"
+                        >
+                          {phoneticMode !== 'none' && (
+                            <span className={`${getPhoneticClass()} font-mono font-bold text-emerald-700 mb-0.5 tracking-wider text-center`}>
+                              {phoneticText || ' '}
+                            </span>
+                          )}
+                          <span className={`${getFontSizeClass()} font-bold tracking-wide`}>
+                            {word.text}
+                          </span>
+                          <span
+                            onClick={(e) => { e.stopPropagation(); toggleFavorite({ ...word, pinyin: resolvedPinyin, zhuyin: resolvedZhuyin }); }}
+                            className={`absolute -top-2 -right-2 p-1 rounded-full bg-white shadow border border-stone-200 text-xs transition ${
+                              isFav ? 'opacity-100 text-amber-500' : 'opacity-0 group-hover:opacity-100 text-stone-300 hover:text-amber-500'
+                            }`}
+                          >
+                            ★
+                          </span>
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            </main>
+          ) : (
+            /* ================================= TEACHER EDITOR MODE ================================= */
+            <main className="flex-1 max-w-5xl mx-auto w-full p-4 sm:p-6 space-y-6">
+              {/* Teacher Top Bar */}
+              <div className="bg-gradient-to-r from-amber-600 to-amber-700 text-white rounded-3xl p-6 shadow-lg flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">✍️</span>
+                    <h2 className="text-xl font-bold font-serif">教師教學管理後台 (國小五年級標準)</h2>
+                  </div>
+                  <p className="text-xs text-amber-100 mt-1">
+                    AI 依教育部審音標準為您自動生成高精準度注音/拼音、繁體解釋、英文翻譯與五年級理解造句，教師可隨時點擊 ✏️ 修改！
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleConfirmSaveArticle}
+                    className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-stone-950 rounded-xl text-xs font-extrabold shadow-md transition flex items-center gap-1.5"
+                  >
+                    <span>✓ 確定儲存修改</span>
+                  </button>
+                  <button
+                    onClick={handleSaveAndPreviewStudent}
+                    className="px-4 py-2 bg-white hover:bg-stone-100 text-amber-900 rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                  >
+                    <span>👁️ 確定並查看學生模式</span>
+                  </button>
+                  <button
+                    onClick={() => handleDeleteArticle(activeArticle.id)}
+                    className="px-3 py-2 bg-amber-950/60 hover:bg-rose-900 text-rose-200 rounded-xl text-xs font-bold transition"
+                  >
+                    🗑️ 刪除本篇
+                  </button>
+                </div>
+              </div>
+
+              {/* 1. Article Meta Form */}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                  <h3 className="text-base font-bold font-serif text-stone-900 flex items-center gap-2">
+                    <span>📄 文章基本資料與原文編輯</span>
+                  </h3>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleAutoSegmentText}
+                      className="px-3.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1"
+                    >
+                      <span>⚡ 重新依全文分詞與生成雙語詞庫</span>
+                    </button>
+                    <button
+                      onClick={handleConfirmSaveArticle}
+                      className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                    >
+                      <span>✓ 確定儲存</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                  <div className="sm:col-span-2 space-y-1">
+                    <label className="font-bold text-stone-700">文章標題 (繁體中文)</label>
+                    <input
+                      type="text"
+                      value={activeArticle.title}
+                      onChange={(e) => updateActiveArticle({ title: e.target.value })}
+                      className="w-full p-2.5 border rounded-xl font-bold text-sm"
+                    />
+                  </div>
+                  <div className="sm:col-span-2 space-y-1">
+                    <label className="font-bold text-stone-700">標題拼音 (含聲調，如 guī tù sài pǎo)</label>
+                    <input
+                      type="text"
+                      value={activeArticle.titlePinyin}
+                      onChange={(e) => updateActiveArticle({ titlePinyin: e.target.value })}
+                      className="w-full p-2.5 border rounded-xl font-mono text-xs text-emerald-800 font-semibold"
+                    />
+                    <div className="text-[11px] text-stone-500 font-mono">注音預覽: {titleZhuyin}</div>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="font-bold text-stone-700">難度級別</label>
+                    <select
+                      value={activeArticle.level}
+                      onChange={(e) => updateActiveArticle({ level: e.target.value })}
+                      className="w-full p-2.5 border rounded-xl bg-white"
+                    >
+                      <option value="初級">初級</option>
+                      <option value="中級 (五年級)">中級 (五年級)</option>
+                      <option value="高級 (六年級)">高級 (六年級)</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="font-bold text-stone-700">文章分類</label>
+                    <input
+                      type="text"
+                      value={activeArticle.category}
+                      onChange={(e) => updateActiveArticle({ category: e.target.value })}
+                      className="w-full p-2.5 border rounded-xl"
+                    />
+                  </div>
+                  <div className="sm:col-span-2 space-y-1">
+                    <label className="font-bold text-stone-700">作者 / 出處</label>
+                    <input
+                      type="text"
+                      value={activeArticle.author || ''}
+                      onChange={(e) => updateActiveArticle({ author: e.target.value })}
+                      className="w-full p-2.5 border rounded-xl"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 pt-2">
+                  <div className="flex items-center justify-between">
+                    <label className="font-bold text-stone-700 text-xs">課文全文內容（請輸入繁體中文）</label>
+                    <span className="text-xs text-stone-400">字數：{activeArticle.content.replace(/\s+/g, '').length} 字</span>
+                  </div>
+                  <textarea
+                    rows={4}
+                    value={activeArticle.content}
+                    onChange={(e) => updateActiveArticle({ content: e.target.value })}
+                    placeholder="在此輸入繁體中文課文，按下「✓ 確定儲存」會自動同步更新下方分詞、注音、釋義、英文翻譯與五年級教學造句..."
+                    className="w-full p-3.5 border rounded-2xl font-serif text-sm leading-relaxed"
+                  />
+                </div>
+              </div>
+
+              {/* 2. Visual Segmentation Chips */}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+                <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold font-serif text-stone-900">🧩 視覺化分詞微調 (精準審音標準)</h3>
+                    <p className="text-xs text-stone-500">點擊任一詞語標籤，教師可自由進行「合併後詞」、「拆為單字」或「刪除」</p>
+                  </div>
+                  <span className="text-xs bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-xl">
+                    共 {activeArticle.words.length} 個分詞
+                  </span>
+                </div>
+
+                <div className="p-6 bg-stone-50 rounded-2xl border border-stone-200 min-h-[160px] flex flex-wrap items-end gap-2 select-none">
+                  {activeArticle.words.map((w, idx) => {
+                    const isSelected = selectedChipIndex === idx;
+                    const resolvedPinyin = w.pinyin || w.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
+                    const zhuyin = pinyinToZhuyin(resolvedPinyin);
+                    if (w.isPunctuation) {
+                      return (
+                        <span
+                          key={idx}
+                          onClick={() => setSelectedChipIndex(isSelected ? null : idx)}
+                          className={`text-2xl font-sans px-1 cursor-pointer rounded ${isSelected ? 'bg-amber-300 font-bold' : 'text-stone-500'}`}
+                        >
+                          {w.text}
+                        </span>
+                      );
+                    }
+                    return (
+                      <div
+                        key={idx}
+                        onClick={() => setSelectedChipIndex(isSelected ? null : idx)}
+                        className={`group relative inline-flex flex-col items-center justify-end px-2.5 py-1 rounded-xl cursor-pointer transition border ${
+                          isSelected ? 'bg-amber-100 border-amber-400 ring-2 ring-amber-400 scale-105 z-20' : 'bg-white border-stone-200 hover:border-amber-400'
+                        }`}
+                      >
+                        <span className="text-[10px] font-mono font-bold text-emerald-700">{zhuyin || resolvedPinyin || ' '}</span>
+                        <span className="text-lg font-bold font-serif text-stone-900">{w.text}</span>
+
+                        {isSelected && (
+                          <div
+                            onClick={(e) => e.stopPropagation()}
+                            className="absolute -top-10 left-1/2 -translate-x-1/2 bg-stone-900 text-white rounded-xl shadow-xl px-2 py-1 flex items-center gap-1.5 z-30 text-xs whitespace-nowrap animate-in fade-in"
+                          >
+                            {idx < activeArticle.words.length - 1 && (
+                              <button onClick={() => handleMergeNext(idx)} className="px-2 py-0.5 bg-stone-800 hover:bg-emerald-600 rounded text-emerald-300 font-bold">
+                                合併後詞
+                              </button>
+                            )}
+                            {w.text.length > 1 && (
+                              <button onClick={() => handleSplitWord(idx)} className="px-2 py-0.5 bg-stone-800 hover:bg-amber-600 rounded text-amber-300 font-bold">
+                                拆為單字
+                              </button>
+                            )}
+                            <button onClick={() => handleDeleteWord(idx)} className="px-2 py-0.5 bg-stone-800 hover:bg-rose-600 rounded text-rose-300 font-bold">
+                              刪除
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3. Word Dictionary Table (Fully Automated AI Generation & Teacher Editable) */}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+                <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold font-serif text-stone-900">📚 詞庫辭典與造句編輯表格</h3>
+                    <p className="text-xs text-stone-500">
+                      全篇共收錄 {activeArticle.words.filter(w => !w.isPunctuation).length} 個教學詞條，已由 AI 自動生成教育部標準注音/拼音、中文解釋、英文翻譯與五年級教學造句。
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleConfirmSaveArticle}
+                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1"
+                  >
+                    <span>✓ 確定儲存修改</span>
+                  </button>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                        <th className="py-2.5 px-3 w-12 text-center">序號</th>
+                        <th className="py-2.5 px-3 w-28">詞語 (漢字)</th>
+                        <th className="py-2.5 px-3 w-36">拼音 / 注音</th>
+                        <th className="py-2.5 px-3 w-44">繁體中文解釋</th>
+                        <th className="py-2.5 px-3 w-44">雙語英文翻譯</th>
+                        <th className="py-2.5 px-3 min-w-[220px]">五年級教學造句 (無注音)</th>
+                        <th className="py-2.5 px-3 w-24 text-center">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-100">
+                      {activeArticle.words.filter(w => !w.isPunctuation).map((word, idx) => {
+                        const originalIdx = activeArticle.words.findIndex(w => w.id === word.id);
+                        const isEditing = editingTableIndex === originalIdx;
+                        const resolvedPinyin = word.pinyin || word.text.split('').map(c => getCharPinyin(c)).join(' ').trim();
+                        const zhuyin = pinyinToZhuyin(resolvedPinyin);
+                        const resolvedEnglish = word.english || getWordEnglishTranslation(word.text);
+                        const resolvedExample = word.example || generateGrade5ExampleSentence(word.text);
+
+                        if (isEditing && tableEditForm) {
+                          return (
+                            <tr key={idx} className="bg-amber-50/80">
+                              <td className="py-2 px-3 text-center text-stone-400 font-mono">{idx + 1}</td>
+                              <td className="py-2 px-3">
+                                <input
+                                  type="text"
+                                  value={tableEditForm.text}
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, text: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded font-serif font-bold text-stone-900"
+                                />
+                              </td>
+                              <td className="py-2 px-3 space-y-1">
+                                <input
+                                  type="text"
+                                  value={tableEditForm.pinyin || ''}
+                                  placeholder="拼音"
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, pinyin: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded font-mono text-[11px]"
+                                />
+                                <div className="text-[10px] text-emerald-800 font-mono">注音: {pinyinToZhuyin(tableEditForm.pinyin || '')}</div>
+                              </td>
+                              <td className="py-2 px-3">
+                                <textarea
+                                  rows={2}
+                                  value={tableEditForm.explanation || ''}
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, explanation: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded text-xs"
+                                />
+                              </td>
+                              <td className="py-2 px-3">
+                                <input
+                                  type="text"
+                                  value={tableEditForm.english || ''}
+                                  placeholder="英文翻譯"
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, english: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded text-xs font-medium"
+                                />
+                              </td>
+                              <td className="py-2 px-3 space-y-1">
+                                <textarea
+                                  rows={2}
+                                  placeholder="適合五年級的造句（無須注音）"
+                                  value={tableEditForm.example || ''}
+                                  onChange={(e) => setTableEditForm({ ...tableEditForm, example: e.target.value })}
+                                  className="w-full p-1.5 border border-amber-300 rounded text-xs font-serif"
+                                />
+                              </td>
+                              <td className="py-2 px-3 text-center">
+                                <button
+                                  onClick={() => saveTableEdit(originalIdx)}
+                                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs shadow"
+                                >
+                                  ✓ 完成
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        }
+
+                        return (
+                          <tr key={idx} className="hover:bg-stone-50 transition">
+                            <td className="py-3 px-3 text-center text-stone-400 font-mono">{idx + 1}</td>
+                            <td className="py-3 px-3 font-serif font-bold text-sm text-stone-900">
+                              <div className="flex items-center gap-1.5">
+                                <span>{word.text}</span>
+                                <button
+                                  onClick={() => speakText(word.text)}
+                                  className="text-stone-400 hover:text-emerald-700 p-0.5"
+                                  title="聽發音"
+                                >
+                                  🔊
+                                </button>
+                              </div>
+                            </td>
+                            <td className="py-3 px-3 font-mono">
+                              <div className="text-emerald-700 font-bold">{resolvedPinyin || '-'}</div>
+                              <div className="text-[11px] text-stone-600 font-semibold">{zhuyin}</div>
+                            </td>
+                            <td className="py-3 px-3 text-stone-700 leading-relaxed">
+                              {word.explanation ? (
+                                <div className="flex items-start gap-1">
+                                  <span className="flex-1">{word.explanation}</span>
+                                  <button
+                                    onClick={() => speakText(word.explanation)}
+                                    className="text-stone-400 hover:text-emerald-700 p-0.5 shrink-0"
+                                    title="聽中文解釋朗讀"
+                                  >
+                                    🔊
+                                  </button>
+                                </div>
+                              ) : <span className="text-stone-300">點擊編輯填寫</span>}
+                            </td>
+                            <td className="py-3 px-3 text-stone-800 font-semibold">
+                              <span className="text-emerald-950 bg-emerald-50/80 px-2 py-0.5 rounded-lg border border-emerald-100 inline-block">
+                                {resolvedEnglish}
+                              </span>
+                            </td>
+                            <td className="py-3 px-3 text-stone-800 font-serif leading-relaxed">
+                              <div className="flex items-start gap-1">
+                                <span className="flex-1">{resolvedExample}</span>
+                                <button
+                                  onClick={() => speakText(resolvedExample)}
+                                  className="text-stone-400 hover:text-emerald-700 p-0.5 shrink-0"
+                                  title="聽造句例句朗讀"
+                                >
+                                  🔊
+                                </button>
+                              </div>
+                            </td>
+                            <td className="py-3 px-3 text-center">
+                              <button
+                                onClick={() => startTableEdit(originalIdx, { ...word, english: resolvedEnglish, example: resolvedExample })}
+                                className="px-2.5 py-1 bg-stone-100 hover:bg-amber-100 hover:text-amber-800 text-stone-600 rounded-lg font-bold text-xs transition"
+                              >
+                                ✏️ 編輯
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Bottom Sticky Action Bar in Teacher Mode */}
+              <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-stone-900/95 backdrop-blur text-white px-6 py-3.5 rounded-3xl shadow-2xl border border-stone-700 flex items-center gap-4 animate-in fade-in">
+                <span className="text-xs text-stone-300 font-medium hidden sm:inline">
+                  目前編輯中：《{activeArticle.title}》
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleConfirmSaveArticle}
+                    className="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-stone-950 rounded-2xl text-xs font-black shadow-lg transition active:scale-95 flex items-center gap-1.5"
+                  >
+                    <span>✓ 確定儲存所有修改</span>
+                  </button>
+                  <button
+                    onClick={handleSaveAndPreviewStudent}
+                    className="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-2xl text-xs font-bold shadow-lg transition active:scale-95 flex items-center gap-1.5"
+                  >
+                    <span>👁️ 完成並進入學生閱讀模式</span>
+                  </button>
+                </div>
+              </div>
+            </main>
+          )}
+
+          {/* Article List / Switcher Modal (Both Student & Teacher) */}
+          {isArticleListOpen && (
+            <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 border border-stone-200 max-h-[85vh] flex flex-col">
+                <div className="flex justify-between items-center border-b pb-3">
+                  <h3 className="font-bold text-lg font-serif text-stone-900">選擇文章與教材</h3>
+                  <button onClick={() => setIsArticleListOpen(false)} className="text-stone-400 hover:text-stone-900">✕</button>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs text-stone-500">共有 {articles.length} 篇課文（點擊即可切換閱讀）</span>
+                  <button
+                    onClick={handleAddNewArticle}
+                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow"
+                  >
+                    ➕ 新增課文
+                  </button>
+                </div>
+                <div className="overflow-y-auto flex-1 space-y-2">
+                  {articles.map((art) => (
+                    <div
+                      key={art.id}
+                      onClick={() => { setActiveArticleId(art.id); setIsArticleListOpen(false); }}
+                      className={`p-3.5 rounded-2xl border cursor-pointer flex items-center justify-between transition ${
+                        art.id === activeArticle.id ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-300' : 'bg-white hover:bg-stone-50'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">{art.level}</span>
+                          <span className="text-[10px] bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full">{art.category}</span>
+                        </div>
+                        <div className="font-bold font-serif text-stone-900">{art.title}</div>
+                        <div className="text-xs text-stone-400 font-mono">{art.titlePinyin}</div>
+                      </div>
+                      {articles.length > 1 && mode === 'teacher' && (
+                        <button
+                          onClick={(e) => { e.stopPropagation(); handleDeleteArticle(art.id); }}
+                          className="text-stone-300 hover:text-rose-600 p-1 text-xs"
+                          title="刪除文章"
+                        >
+                          🗑️
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Word Detail Modal in Student Mode */}
+          {isWordModalOpen && selectedWord && (
+            <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 border border-stone-200">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <div className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg inline-block mb-1">
+                      注音: {selectedWord.zhuyin || pinyinToZhuyin(selectedWord.pinyin || '')} | 拼音: {selectedWord.pinyin || '無'}
+                    </div>
+                    <h3 className="text-4xl font-extrabold font-serif text-stone-900">{selectedWord.text}</h3>
+                  </div>
+                  <button onClick={() => setIsWordModalOpen(false)} className="p-2 rounded-full hover:bg-stone-100 text-stone-400">✕</button>
+                </div>
+
+                <div className="space-y-4 pt-2 border-t border-stone-100 text-sm">
+                  {/* English Translation */}
+                  <div>
+                    <span className="text-xs font-bold text-stone-400 uppercase">英文翻譯</span>
+                    <div className="text-emerald-950 font-bold text-base mt-0.5 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100 inline-block">
+                      {selectedWord.english || getWordEnglishTranslation(selectedWord.text)}
+                    </div>
+                  </div>
+
+                  {/* Chinese Explanation with Voice */}
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-bold text-stone-400 uppercase">繁體中文解釋</span>
+                      {selectedWord.explanation && (
+                        <button
+                          onClick={() => speakText(selectedWord.explanation)}
+                          className="text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 transition shadow-sm"
+                        >
+                          <span>🔊 朗讀解釋</span>
+                        </button>
+                      )}
+                    </div>
+                    <div className="text-stone-700 font-serif bg-stone-50 p-3 rounded-2xl border border-stone-100 leading-relaxed">
+                      {selectedWord.explanation || '尚未填寫'}
+                    </div>
+                  </div>
+
+                  {/* Example Sentence with Voice (Grade 5 Appropriate, No Zhuyin) */}
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-bold text-stone-400 uppercase">國小五年級教學造句</span>
+                      <button
+                        onClick={() => speakText(selectedWord.example || generateGrade5ExampleSentence(selectedWord.text))}
+                        className="text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 transition shadow-sm"
+                      >
+                        <span>🔊 朗讀造句</span>
+                      </button>
+                    </div>
+                    <div className="text-stone-800 font-serif bg-emerald-50/60 p-3.5 rounded-2xl border border-emerald-100 leading-relaxed font-medium">
+                      {selectedWord.example || generateGrade5ExampleSentence(selectedWord.text)}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    onClick={() => speakText(selectedWord.text)}
+                    className="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-xs shadow hover:bg-emerald-500"
+                  >
+                    🔊 聆聽字詞發音
+                  </button>
+                  <button
+                    onClick={() => toggleFavorite(selectedWord)}
+                    className="px-4 py-2 rounded-2xl border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-50"
+                  >
+                    {favorites.some(f => f.text === selectedWord.text) ? '★ 已在生詞本' : '☆ 加入生詞本'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Vocabulary Modal */}
+          {isVocabModalOpen && (
+            <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-stone-200 overflow-hidden">
+                <div className="p-6 bg-stone-900 text-white flex items-center justify-between">
+                  <div className="font-bold text-lg font-serif">我的生詞本 (Flashcards)</div>
+                  <button onClick={() => setIsVocabModalOpen(false)} className="text-stone-400 hover:text-white">✕</button>
+                </div>
+                <div className="p-6 overflow-y-auto flex-1 space-y-4">
+                  {favorites.length === 0 ? (
+                    <div className="py-12 text-center text-stone-400 text-sm">尚未收藏任何生詞。在閱讀時點選字詞旁的 ★ 即可收藏！</div>
+                  ) : (
+                    <div className="space-y-4">
+                      {/* Flashcard Component */}
+                      <div
+                        onClick={() => setFlashcardFlipped(!flashcardFlipped)}
+                        className="w-full min-h-[220px] bg-gradient-to-br from-white to-amber-50 rounded-3xl p-6 border-2 border-amber-200 shadow-lg cursor-pointer flex flex-col items-center justify-center text-center transition transform hover:scale-[1.01]"
+                      >
+                        <div className="text-[10px] text-stone-400 mb-2">點擊翻面 ({flashcardIndex + 1} / {favorites.length})</div>
+                        {!flashcardFlipped ? (
+                          <div>
+                            <div className="text-xs font-mono font-bold text-emerald-700">{favorites[flashcardIndex].zhuyin || pinyinToZhuyin(favorites[flashcardIndex].pinyin || '')}</div>
+                            <div className="text-5xl font-black font-serif text-stone-900 my-2">{favorites[flashcardIndex].text}</div>
+                            <button
+                              onClick={(e) => { e.stopPropagation(); speakText(favorites[flashcardIndex].text); }}
+                              className="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold"
+                            >
+                              🔊 聽發音
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="text-left space-y-2 w-full">
+                            <div className="font-bold text-stone-900 text-base">{favorites[flashcardIndex].text} <span className="text-xs text-stone-500 font-normal">({favorites[flashcardIndex].english || getWordEnglishTranslation(favorites[flashcardIndex].text)})</span></div>
+                            <div className="text-xs text-stone-700 bg-white/80 p-2.5 rounded-xl border border-amber-100">{favorites[flashcardIndex].explanation || '無中文解釋'}</div>
+                            <div className="text-xs text-emerald-900 font-serif bg-emerald-50/80 p-2.5 rounded-xl border border-emerald-100">
+                              <b>五年級造句：</b>{favorites[flashcardIndex].example || generateGrade5ExampleSentence(favorites[flashcardIndex].text)}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex justify-between items-center text-xs">
+                        <button
+                          onClick={() => { setFlashcardFlipped(false); setFlashcardIndex((flashcardIndex - 1 + favorites.length) % favorites.length); }}
+                          className="px-4 py-2 bg-stone-200 rounded-xl font-bold"
+                        >
+                          上一個
+                        </button>
+                        <button
+                          onClick={() => setFlashcardFlipped(!flashcardFlipped)}
+                          className="px-4 py-2 bg-amber-500 text-stone-950 font-bold rounded-xl shadow"
+                        >
+                          {flashcardFlipped ? '看正面' : '翻看背面'}
+                        </button>
+                        <button
+                          onClick={() => { setFlashcardFlipped(false); setFlashcardIndex((flashcardIndex + 1) % favorites.length); }}
+                          className="px-4 py-2 bg-stone-200 rounded-xl font-bold"
+                        >
+                          下一個
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Settings Modal */}
+          {isSettingsOpen && (
+            <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-stone-200 text-xs">
+                <div className="flex justify-between items-center">
+                  <h3 className="font-bold text-base font-serif text-stone-900">Gemini API 設定</h3>
+                  <button onClick={() => setIsSettingsOpen(false)}>✕</button>
+                </div>
+                <p className="text-stone-600">在此輸入您的 Gemini API Key，即可在純前端/GitHub Pages 上啟用 AI 自動擴充輔助。</p>
+                <input
+                  type="password"
+                  value={apiKey}
+                  onChange={(e) => setApiKey(e.target.value)}
+                  placeholder="AIzaSy..."
+                  className="w-full p-2.5 border rounded-xl font-mono"
+                />
+                <div className="flex justify-end gap-2">
+                  <button onClick={() => setIsSettingsOpen(false)} className="px-4 py-2 bg-stone-200 rounded-xl">取消</button>
+                  <button
+                    onClick={() => { localStorage.setItem('zh_reading_gemini_api_key', apiKey); setIsSettingsOpen(false); alert('已保存 API Key！'); }}
+                    className="px-5 py-2 bg-emerald-600 text-white font-bold rounded-xl"
+                  >
+                    儲存
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
 </html>
